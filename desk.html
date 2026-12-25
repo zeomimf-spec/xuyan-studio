@@ -6,21 +6,42 @@
 <style>:root{color-scheme:dark}body{background:radial-gradient(ellipse at 78% 0%,#1b2252,transparent 65%),#080e1c;min-height:100vh;color:#ecf5ff;font-size:14px}header{background:#0b1022dd;border-bottom-color:#273249;padding:15px 3%}header b:before,small,a,#msg,#draft{color:#8bdfe9}button,a,#list button,select{color:#cad6f8;background:#202e49}button:hover,a:hover{background:#35456b;filter:none}.go,#list .sel,.navon{background:linear-gradient(110deg,#5146d7,#3162cf);color:white}article,aside,dialog,.panel{background:#111b30ed;border:1px solid #293855;border-radius:20px;padding:20px}input,textarea,#doc,select{background:#0a1427;border-color:#293956;color:#ecf6ff}#rec{background:#93f6ee;color:#0b2139;font-weight:bold}#danger{color:#ffb2c8;background:#37213a}#nav{display:flex;gap:6px;margin:auto}#nav button{min-width:80px}header nav{margin:0}#project,#profile,#stage{max-width:1480px;margin:20px auto;padding:0 3%}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px;margin:18px 0}#cards button{padding:19px;text-align:left;border:1px solid #33415f;background:linear-gradient(125deg,#192644,#111b31);overflow-wrap:anywhere}#cards .chosen{border-color:#61e5dd;background:linear-gradient(130deg,#1d3b54,#242452)}#cards strong{font-size:20px;color:white;display:block;margin:7px 0}#cards span{display:block;min-height:24px;color:#a7b6d6}progress{display:block;width:100%;height:8px;accent-color:#55ead6;margin:14px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel input,.panel select{margin:6px 0 12px}.panel label{margin:5px 15px 5px 0;display:inline-flex;align-items:center;gap:6px}.panel input[type=checkbox]{width:auto;margin:0}.panel p{overflow-wrap:anywhere}#stage{max-width:600px;text-align:center}#stage .row{justify-content:center}#stage .orb{cursor:pointer}#stage select{max-width:360px}#profile{max-width:880px}#log{max-height:153px;overflow:auto}#log p{border-left:2px solid #60e1d2;padding-left:12px}#names{display:flex;gap:7px;flex-wrap:wrap}#names button{margin-bottom:8px}h2{margin:5px 0}#msg{min-height:19px}main{margin-top:14px}#list button{background:#17243e}#list small{color:#a7badc}.wide{flex:1;min-width:140px}#links{margin-top:0}#stage[hidden],main[hidden],#project[hidden],#profile[hidden]{display:none}#stage #rec{min-width:158px}#stage #audio{max-width:420px;margin:10px auto}#stage #draft{max-height:75px;overflow:auto}
 @media(max-width:800px){.two{grid-template-columns:1fr}#nav{order:3;width:100%}#nav button{flex:1;min-width:0}header nav{margin-left:auto}header small{display:none}header nav button,header nav a{font-size:12px;padding:7px}#cards{display:flex;overflow:auto}#cards button{min-width:240px}.panel{padding:14px}#project{margin-top:8px}#stage .orb{width:175px;height:175px}}
  
-.orb{position:relative;border-radius:50%;margin:44px auto;width:204px;height:204px;background:radial-gradient(ellipse at 29% 16%,#fff 0%,#ffffff00 30%),radial-gradient(ellipse at 24% 74%,#21f6ec,transparent 52%),radial-gradient(ellipse at 85% 79%,#fe91fa,transparent 50%),linear-gradient(145deg,#50dfff,#254aff 52%,#8934ff);box-shadow:inset 0 0 14px 4px #ffffffca,0 16px 44px #545cff3b,0 0 0 10px #ffffff66,0 0 0 11px #889fff30;animation:breathe 4.6s ease-in-out infinite}
-.orb .ring{position:absolute;inset:2%;border-radius:42% 58% 37% 63%;border:1px solid #fff9;box-shadow:inset 0 0 17px 5px #fff9;background:linear-gradient(42deg,#fff9,transparent 25%,transparent 62%,#40ffff9c);animation:turn 8s linear infinite}
-.orb .r2{inset:14% 3%;border-radius:74% 26% 68% 32%;background:linear-gradient(140deg,#ffffff9c,transparent 45%,#b9fbffad);animation:turn 5.6s linear infinite reverse}
-.orb .r3{inset:-13%;border-radius:50%;background:transparent;border:1px solid #749eff42;box-shadow:none;animation:turn 12s linear infinite}
-.r3:before,.r3:after{content:"";position:absolute;left:48%;top:-2%;width:5%;height:5%;background:#3565ff;border-radius:50%;box-shadow:0 0 10px #70ccff}
-.r3:after{left:48%;top:98%;background:#bb63ff;width:3%;height:3%}
-.signal{position:absolute;inset:33% 30%;display:flex;align-items:center;justify-content:space-between}
-.signal .bar{width:11%;background:white;border-radius:99px;box-shadow:0 2px 8px #2236aa42;height:32%;animation:voice 2.2s ease-in-out infinite alternate}
-.signal .b1{height:65%;animation-delay:-1.5s}.signal .b2{height:96%;animation-delay:-.6s}.signal .b3{height:60%;animation-delay:-1.9s}.signal .b4{animation-delay:-.9s}
-.hot.orb{animation-duration:1.4s}.hot .ring{animation-duration:2.9s}.hot .r2{animation-duration:1.8s}.hot .r3{animation-duration:4s}.hot .bar{animation-duration:.36s}.hot .b1,.hot .b3{animation-duration:.23s}.hot .b2{animation-duration:.49s}
-.still.orb,.still .bar,.still .ring{animation-play-state:paused}.still.orb{opacity:.6}
-@keyframes voice{from{transform:scaleY(.48)}to{transform:scaleY(1.12)}}
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes breathe{0%,100%{transform:translateY(2%) scale(.96)}50%{transform:translateY(-2%) scale(1.035)}}
-@media(prefers-reduced-motion:reduce){.orb,.orb .ring,.orb .bar{animation:none}}
+.orb{position:relative;width:204px;height:204px;margin:44px auto;flex-shrink:0;border-radius:50%;background:transparent;animation:drift 6.7s ease-in-out infinite}
+.orb .soul,.orb .veil,.orb .glint,.orb .orbit,.orb .focus,.orb .spark,.orb .signal{position:absolute;pointer-events:none}
+.orb .soul{left:0;top:0;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 47% 47%,#102680 0%,#2639cf 32%,transparent 63%),radial-gradient(ellipse at 18% 67%,#39fff2,transparent 53%),radial-gradient(ellipse at 78% 84%,#ffb0ff,transparent 49%),linear-gradient(140deg,#bcffff,#247bff 36%,#763aff 73%,#eedfff);box-shadow:inset 0 0 7px 2px #ffffffcf,0 14px 34px #414ff840,0 0 0 5px #ffffff61;animation:fluid 7.3s ease-in-out infinite}
+.orb .veil{left:-12%;top:-8%;width:124%;height:115%;border-radius:44% 56% 65% 35%;box-shadow:inset 0 12px 18px #cfffff,inset 0 -18px 14px #fcafffb0;border:1px solid #ffffffb0;animation:swirl 9s linear infinite}
+.orb .echo{left:3%;top:5%;width:94%;height:90%;border-radius:64% 36% 48% 52%;box-shadow:inset 1px 9px 14px #90fffba3,inset -4px -8px 15px #cf9eff82;border-color:#ffffff42;animation:swirl 13s linear infinite reverse}
+.orb .glint{left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 24% 11% at 33% 12%,#ffffffd9,transparent),radial-gradient(ellipse 30% 12% at 56% 92%,#ebffffcc,transparent);transform:rotate(-19deg)}
+.orb .orbit{left:-10%;top:-10%;width:120%;height:120%;animation:swirl 19s linear infinite}
+.orb .spark{left:11%;top:11%;width:9%;height:9%;background:radial-gradient(ellipse 20% 50%,white 36%,#78aeff 65%,transparent),radial-gradient(ellipse 50% 20%,white 36%,#78aeff 65%,transparent);animation:wink 3.1s ease-in-out infinite}
+.orb .second{left:82%;top:80%;width:12%;height:12%;animation-delay:-1.7s}
+.orb .focus{top:0;left:0;width:100%;height:100%;transition:transform .32s ease-out}
+.orb .gaze{position:absolute;left:30%;top:35%;width:40%;height:25%;display:flex;justify-content:space-between;animation:notice 10.4s ease-in-out infinite}
+.orb .eye{width:25%;height:100%;border-radius:99px;background:linear-gradient(white 54%,#aaffff);box-shadow:0 0 9px #78f9ff,0 0 19px #71deff85;animation:blink 7.9s ease-in-out infinite}
+.orb .signal{top:63%;left:34%;width:32%;height:12%;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .4s}
+.orb .bar{width:10%;height:90%;border-radius:20px;background:#aaffff;box-shadow:0 0 6px #69fcff}
+.orb.hot .signal{opacity:1}
+.orb.hot .bar{animation:voice .68s ease-in-out infinite alternate}
+.orb.hot .b1,.orb.hot .b3{animation-duration:.43s;animation-delay:-.28s}
+.orb.hot .b2{animation-duration:.34s}.orb.hot .b4{animation-delay:-.5s}
+.orb.hot .gaze{top:30%;animation:listen 5.2s ease-in-out infinite}
+.orb.hot .veil{animation-duration:4.9s}
+.orb.still,.orb.still .veil,.orb.still .orbit,.orb.still .spark,.orb.still .soul,.orb.still .gaze,.orb.still .eye{animation:none}
+.orb.still .eye{transform:scaleY(.18)}.orb.still{opacity:.78}
+.orb.thinking .gaze{animation:ponder 2.8s ease-in-out infinite}
+.orb.thinking .orbit{animation-duration:3s}
+.progress .orb{display:inline-block;vertical-align:middle;width:38px;height:38px;margin:0 16px 0 0}
+@keyframes drift{0%,100%{transform:translateY(2%) rotate(-3deg)}31%{transform:translateY(-4%) rotate(3deg)}52%{transform:translateY(-1%) rotate(1deg)}72%{transform:translateY(-3%) rotate(-5deg)}}
+@keyframes fluid{0%,100%{border-radius:51% 49% 48% 52% / 51% 53% 47% 49%}50%{border-radius:47% 53% 55% 45% / 55% 46% 54% 45%}}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes wink{0%,100%{transform:scale(.52);opacity:.48}48%{transform:scale(1.18);opacity:1}}
+@keyframes notice{0%,15%,38%,56%,87%,100%{transform:translate(0,0)}19%,31%{transform:translate(-25%,-18%) rotate(-7deg)}33%{transform:translate(-22%,-12%) rotate(-4deg)}59%,65%{transform:translate(21%,9%) rotate(5deg)}70%,78%{transform:translate(23%,-16%) rotate(8deg)}}
+@keyframes blink{0%,23%,26%,67%,70%,72%,75%,100%{transform:scaleY(1)}24.5%,68.5%,73.5%{transform:scaleY(.07)}}
+@keyframes listen{0%,100%{transform:rotate(-8deg) translateX(-6%)}38%,62%{transform:rotate(6deg) translateX(5%) scaleY(1.09)}}
+@keyframes ponder{0%,100%{transform:translate(-18%,-32%)}50%{transform:translate(20%,-25%)}}
+@keyframes voice{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.orb,.orb .soul,.orb .veil,.orb .orbit,.orb .eye,.orb .gaze,.orb .spark,.orb.hot .bar,.orb.hot .gaze,.orb.thinking .gaze{animation:none}}
+
 
 :root{color-scheme:light}body{color:#172342;background:#f6f8fd}header{background:#fff;border-color:#e6ebf5}header b:before,#draft,#percent{color:#2954fa}header nav>*{background:transparent;color:#52617c}button,a,#list button{background:#edf2ff;color:#254dcc}button:hover,a:hover{filter:brightness(.96);background:#e1eaff}
 .go,#list .sel,.navon,#rec,.enter{background:#2854fa;color:white}#danger{background:#ffeef2;color:#bf234e}article,aside,dialog,.panel,input,select,textarea,#doc{color:#162344;background:white;border-color:#dfe6f3}small,#msg,#list small,#stage p{color:#5e6c87}#list .sel small{color:white}#msg{font-size:12px;text-align:center;margin:12px auto}
@@ -53,12 +74,12 @@ body.locked>:not(#gate){display:none!important}
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
 </form><p>原有未登录数据保留在原设备，暂不归入新账号。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">◫　项目</button><button id="record">◉　录音</button><button id="me">◎　我的</button></div><nav><button id="cloudState">连接中…</button><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">访谈录音</div><div class="cue">记录对话，提炼需求</div><div class="enter">开始新访谈　→</div></div><div class="orb"><div class="ring "></div><div class="ring r2"></div><div class="ring r3"></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">访谈录音</div><div class="cue">记录对话，提炼需求</div><div class="enter">开始新访谈　→</div></div><div class="orb"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
 <div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">◉　录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb" id="ball"><div class="ring "></div><div class="ring r2"></div><div class="ring r3"></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
 <section id="profile" hidden><div class="row"><h2 class="wide" id="accountName"></h2><button id="logout">退出登录</button></div><div class="two"><div class="panel"><small>个人身份</small><input id="who" maxlength="32" placeholder="我的名字"><input id="job" maxlength="32" placeholder="我的角色"><button id="identity" class="go">保存身份</button></div><div class="panel"><small>成员名册 · 点击成员编辑</small><div id="names"></div><input id="person" maxlength="32" placeholder="成员姓名"><input id="role" maxlength="32" placeholder="项目角色"><button id="personSave">添加成员</button> <button id="remove">移除</button> <button id="reset">清空</button></div></div><p>名册用于项目分工，随账号同步，不授予其他人登录权限。</p></section>
 <div id="msg" role="status">云端工作台 · 仅同步当前账号的数据</div>
 <main><aside><button id="add" class="go">＋ 新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
@@ -467,17 +488,26 @@ on('record',()=>{if(!groups.some(z=>!z.folder))return msg('请先创建进行中
 el('target').onchange=()=>choose(groups.find(z=>z.id===field('target')))
 on('view',()=>{if(busy)return;workspace(true);tab('projects');if(!busy)document.querySelector('main').scrollIntoView()})
 el('controls').append(el('rec').parentElement,el('draft'));el('stage').append(el('audio'));el('ball').setAttribute('role','button');el('ball').setAttribute('aria-label','开始或停止录音');el('ball').tabIndex=0;el('ball').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el('ball').click()}};on('ball',()=>el('rec').click())
+for(const orb of document.querySelectorAll('.orb')){
+ const focus=orb.querySelector('.focus')
+ orb.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const r=orb.getBoundingClientRect()
+  focus.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*18+'%,'+((e.clientY-r.top)/r.height-.5)*16+'%)'
+ })
+ orb.addEventListener('pointerleave',()=>{focus.style.transform=''})
+}
 function watchVolume(stream,mr){
  if(!window.AudioContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let ctx,frame;const signal=el('ball').querySelector('.signal')
- function close(){cancelAnimationFrame(frame);signal.style.transform='';ctx?.close().catch(()=>{})}
+ function close(){cancelAnimationFrame(frame);signal.style.transform='';signal.parentElement.style.transform='';ctx?.close().catch(()=>{})}
  try{ctx=new AudioContext();mr.addEventListener('stop',close,{once:true});const meter=ctx.createAnalyser();meter.fftSize=512;ctx.createMediaStreamSource(stream).connect(meter)
  const data=new Uint8Array(512);let scale=.7
  function draw(){meter.getByteTimeDomainData(data);let power=0;for(const x of data)power+=(x-128)**2
- scale+=.24*(.65+Math.min(.85,Math.sqrt(power/512)/16)-scale);signal.style.transform='scaleY('+scale+')';frame=requestAnimationFrame(draw)}draw()
+ scale+=.24*(.65+Math.min(.85,Math.sqrt(power/512)/16)-scale);signal.parentElement.style.transform='scale('+(1+(scale-.7)*.08)+')';signal.style.transform='scaleY('+scale+')';frame=requestAnimationFrame(draw)}draw()
  }catch{close()}
 }
-function animate(v){el('target').disabled=busy;el('ball').classList.toggle('hot',!!v);if(v&&!tm){el('clock').textContent='00:00';let a=Date.now();tm=setInterval(()=>{let t=Math.floor((Date.now()-a)/1000);el('clock').textContent=[Math.floor(t/60),t%60].map(k=>String(k).padStart(2,'0')).join(':')},500)}if(!v&&tm){clearInterval(tm);tm=null}}
+function animate(v){el('target').disabled=busy;el('ball').classList.toggle('hot',!!v);el('ball').classList.toggle('thinking',!!busy&&!v);if(v&&!tm){el('clock').textContent='00:00';let a=Date.now();tm=setInterval(()=>{let t=Math.floor((Date.now()-a)/1000);el('clock').textContent=[Math.floor(t/60),t%60].map(k=>String(k).padStart(2,'0')).join(':')},500)}if(!v&&tm){clearInterval(tm);tm=null}}
 let syncing=false
 const metaKey='zl8:'+account.uid+':sync'
 const syncStatus=el('cloudState')
@@ -528,3 +558,4 @@ on('logout',async()=>{
 })
 }
 </script></body></html>
+
