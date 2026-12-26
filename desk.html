@@ -96,6 +96,88 @@ body.locked>:not(#gate){display:none!important}
 .living.still,.living.still .gaze{transform:none}
 .living.still .eye{transform:scaleY(.18)}
 @media(prefers-reduced-motion:reduce){.orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye,.living .aurora{transition:none!important;transform:none!important;opacity:1}.living .soul{border-radius:50%}}
+.orb.living .orbit,.orb.living .veil,.orb.living .glint{display:none}
+.orb.living .soul{overflow:visible;background:radial-gradient(circle at 50% 45%,#172369 15%,#3943b9 49%,#6768fc 63%,#ffffffba 72%);box-shadow:0 12px 34px #4858f22e,inset 0 0 9px #fff9}
+.living .aura{position:absolute;inset:-4%;border-radius:50%;pointer-events:none;transition:transform .42s}
+.living .plume{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:38% 62% 61% 39% / 55% 42% 58% 45%;background:radial-gradient(ellipse at 47% 52%,transparent 44%,#11ecff88 59%,#91ffff 70%,transparent 76%);box-shadow:inset 2px 3px 5px #fff9;transform:var(--oflow);transition:transform var(--oflowTime) ease-in-out;mix-blend-mode:screen}
+.living .petal{background:radial-gradient(ellipse at 51% 46%,transparent 41%,#d135fda1 59%,#fcacf9 70%);transform:var(--owave);transition-duration:var(--owaveTime);border-radius:65% 35% 53% 47% / 44% 56% 36% 64%}
+.living .focus{z-index:1}
+.living .eye{width:22%;height:90%;box-shadow:0 0 9px #6effff}
+.living .aurora{mix-blend-mode:screen}
+.living.hot .aura{transform:scale(1.11)}
+.living.still .aura{opacity:.35;transform:scale(.85)}
+.living.thinking .aura{transform:scale(.7)}
+.living .plume{mix-blend-mode:normal;background:radial-gradient(ellipse at 51% 53%,transparent 48%,#00cfff66 59%,#51faff 68%,#c0ffff 76%);box-shadow:inset 0 0 3px #76eaff}
+.living .petal{background:radial-gradient(ellipse at 54% 45%,transparent 47%,#9655ff66 58%,#ec85ff 70%,#ffe0f7 78%);box-shadow:inset 0 0 3px #dfafff}
+.living .aurora{mix-blend-mode:normal;filter:saturate(1.35)}
+.living .aura{transition:transform .45s cubic-bezier(.24,.88,.34,1.25)}
+.living .aura:after{content:"";position:absolute;inset:5%;border-radius:45% 55% 65% 35%;border-top:2px solid #ffffffbc;border-bottom:1px solid #ffffffab;transform:var(--olight);transition:transform var(--olightTime) ease-in-out}
+.living .plume{border-radius:var(--oflowCurve,50%);transition:transform var(--oflowTime,1s) cubic-bezier(.34,.15,.64,.93),border-radius var(--oflowTime,1s) ease-in-out;box-shadow:inset 0 2px 5px #baffff9e,0 0 11px #38dbff42}
+.living .petal{border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s);box-shadow:inset 0 -3px 6px #fbdfff99,0 0 13px #8b56ff36}
+.living .aura:before{content:"";position:absolute;left:2%;top:4%;width:96%;height:92%;border-radius:var(--owaveCurve,50%);transform:var(--owave);background:radial-gradient(ellipse at 43% 58%,transparent 50%,#8effe799 64%,#81fffabc 69%,transparent 74%);transition:transform var(--owaveTime,2s),border-radius var(--oflowTime,1s)}
+.living .aura:after{border-radius:var(--oflowCurve,50%);transition:transform var(--olightTime,2s),border-radius var(--owaveTime,2s)}
+.living .signal{z-index:2}
+.living.hot .aura{transform:scale(var(--pulse,1.09))}
+.living.hot .eye{height:78%}
+.living.thinking .soul{transform:scale(.86)}
+.living.thinking .aura{transform:scale(.82);opacity:.42}
+.living.thinking .orbit{display:block;transform:var(--ostar);transition-duration:var(--ostarTime)}
+.living.thinking .spark{background:#81caff;box-shadow:0 0 10px #4a90ff;border-radius:50%;opacity:1}
+.living.still .aura{transform:scale(.86);opacity:.3}
+@media(prefers-reduced-motion:reduce){.living .aura,.living .plume,.living .aura:before,.living .aura:after{transition:none!important;transform:none!important}}
+.orb.living .signal{width:49%;left:25.5%;top:61%;height:19%;border-radius:50%;transform-origin:center;pointer-events:none}
+.orb.living.tracking.hot .signal{top:66%}
+.orb.living .signal .bar{position:absolute;top:19%;left:0;width:100%;height:62%;background:transparent;border:none;border-radius:50%;box-shadow:none;border-top:2px solid #c5ffff;filter:drop-shadow(0 0 3px #15faff);animation:none}
+.orb.living .signal .b0{transform:rotate(-9deg) scaleY(.58)}
+.orb.living .signal .b1{transform:rotate(8deg) scaleY(.7);border-color:#ffa2ff}
+.orb.living .signal .b2{transform:rotate(-4deg) scaleY(-.85);border-color:#72faff}
+.orb.living .signal .b3{transform:rotate(7deg) scaleY(-.52);border-color:white}
+.orb.living .signal .b4{transform:scaleY(.17);border-color:#ffbeff}
+.orb.living.hot .signal .bar{animation:ripple 1.43s ease-in-out infinite alternate}
+.orb.living.hot .signal .b1{animation-duration:.82s;animation-delay:-.47s}
+.orb.living.hot .signal .b2{animation-duration:1.15s;animation-delay:-.28s}
+.orb.living.hot .signal .b3{animation-duration:.67s;animation-delay:-.49s}
+.orb.living.hot .signal .b4{animation-duration:1.82s;animation-delay:-1.4s}
+@keyframes ripple{0%{transform:rotate(-11deg) scaleY(.9)}50%{transform:rotate(3deg) scaleY(.16)}100%{transform:rotate(9deg) scaleY(-.85)}}
+.living .plume:before{content:"";position:absolute;left:12%;top:1%;width:74%;height:87%;border-radius:50%;border-top:3px solid #ffffffaa;filter:blur(1px);transform:rotate(32deg)}
+.living .petal:before{border-color:#ffc8fbab;transform:rotate(-44deg)}
+@media(prefers-reduced-motion:reduce){.orb.living.hot .signal .bar{animation:none}}
+#profile{max-width:620px;padding:22px 16px;margin:auto}
+.identityCard,.roster,#profile #preferences,#identityForm{background:white;border:1px solid #e6ebf7;padding:20px;border-radius:22px;margin:0 0 14px}
+.identityCard{display:flex;gap:14px;align-items:center;background:linear-gradient(122deg,#effaff,#eeedff)}
+.idBadge{background:radial-gradient(circle at 28% 20%,#a5ffff,transparent 42%),linear-gradient(145deg,#26c9ff,#3b50ea 58%,#d195ff);width:54px;height:54px;border-radius:50%;flex:none;box-shadow:inset 0 0 5px #fff9,0 5px 12px #225eee26;display:flex;align-items:center;justify-content:center;gap:6px}
+.idBadge:before,.idBadge:after{content:"";width:5px;height:12px;background:white;border-radius:10px}
+.idCopy{flex:1;min-width:0;overflow-wrap:anywhere}.idCopy h2{margin:0 0 3px;font-size:21px}.idCopy span,.idCopy small{color:#596984;font-size:13px}
+#profile button,#nav button,#create,#stage #controls button{border-radius:24px;border:0;transition:transform .15s,background .25s;min-height:42px}
+#profile button:active,#nav button:active,#stage button:active,#launch:active{transform:scale(.96)}
+#profile #editMe,#profile #addMember{color:#2854ee;background:#ffffffb8;padding:9px 14px}
+#profile #addMember{background:#edf3ff}
+#profile #preferences{display:flex;justify-content:space-between;align-items:center;width:100%;color:#192948;font-size:16px}
+#profile #preferences span{font-size:23px;color:#8293b8}
+#profile #logout{display:block;margin:24px auto;background:transparent;color:#a04451}
+#profile input{width:100%;margin:5px 0 12px}
+#profile #names{display:grid;gap:0;margin:0}
+#profile #names button{margin:0;background:transparent;text-align:left;padding:14px 0;border-top:1px solid #eff2f9;border-radius:0;overflow-wrap:anywhere}
+#profile #remove{color:#b1354a;background:#fff4f5}
+#profile [hidden]{display:none!important}
+#stage #controls .row{gap:8px}
+#stage #controls #rec{width:85%;max-width:308px;min-height:54px;background:linear-gradient(110deg,#235fff,#6742f3);color:white;box-shadow:0 8px 22px #345bff30;border-radius:32px;font-size:17px}
+#stage .orb.hot~#controls #rec{background:#dc3458}
+#stage #file,#stage #asr{background:white;color:#405377;min-width:120px}
+#stage #view{background:transparent;color:#315cef}
+#nav{border-radius:28px;padding:4px;background:#edf2fc}#nav button{color:#586988;background:transparent}#nav button.navon{background:white;box-shadow:0 2px 6px #2c459517}
+#stage .orb.hot~#controls #file,#stage .orb.hot~#controls #asr{display:none}
+#stage .orb.hot~#controls #busy{flex-basis:100%}
+#stage #controls .row{row-gap:13px}
+#profile #names button{white-space:normal;max-width:none;min-width:0}
+#profile .idCopy small{display:block}
+#profile #memberForm,#profile #identityForm{padding-top:12px}
+#profile #memberForm button,#profile #identityForm button{margin:4px}
+#profile #logout{font-size:14px}
+#profile .identityCard button{flex:none}
+#profile #preferences{padding:14px 20px}
+#profile .roster{padding:15px 20px}
+header #ai{display:none}
 </style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
@@ -108,13 +190,24 @@ body.locked>:not(#gate){display:none!important}
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">◫　项目</button><button id="record">◉　录音</button><button id="me">◎　我的</button></div><nav><button id="cloudState">连接中…</button><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
 <div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">◉　录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
-<section id="profile" hidden><div class="row"><h2 class="wide" id="accountName"></h2><button id="logout">退出登录</button></div><div class="two"><div class="panel"><small>个人身份</small><input id="who" maxlength="32" placeholder="我的名字"><input id="job" maxlength="32" placeholder="我的角色"><button id="identity" class="go">保存身份</button></div><div class="panel"><small>成员名册 · 点击成员编辑</small><div id="names"></div><input id="person" maxlength="32" placeholder="成员姓名"><input id="role" maxlength="32" placeholder="项目角色"><button id="personSave">添加成员</button> <button id="remove">移除</button> <button id="reset">清空</button></div></div><p>名册用于项目分工，随账号同步，不授予其他人登录权限。</p></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
+<section id="profile" hidden>
+<div class="identityCard">
+<div class="idBadge" aria-hidden="true"></div>
+<div class="idCopy"><h2 id="displayWho"></h2><span id="displayJob"></span><small id="accountName"></small></div>
+<button id="editMe">编辑</button></div>
+<div id="identityForm" hidden><input id="who" maxlength="32" placeholder="姓名" aria-label="姓名"><input id="job" maxlength="32" placeholder="角色" aria-label="角色"><button id="identity" class="go">保存</button><button id="cancelMe">取消</button></div>
+<div class="roster"><div class="row"><strong class="wide">项目成员 <small id="memberCount"></small></strong><button id="addMember">＋ 添加</button></div>
+<div id="names"></div>
+<div id="memberForm" hidden><input id="person" maxlength="32" placeholder="成员姓名" aria-label="成员姓名"><input id="role" maxlength="32" placeholder="项目角色" aria-label="项目角色"><button class="go" id="personSave">添加成员</button> <button id="reset">取消</button> <button id="remove">移除</button><p>仅用于分工，不授予账号权限。</p></div></div>
+<button id="preferences">AI 设置 <span>›</span></button>
+<button id="logout">退出登录</button></section>
+
 <div id="msg" role="status">云端工作台 · 仅同步当前账号的数据</div>
 <main><aside><button id="add" class="go">＋ 新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
 <article><small>访谈记录</small><input id="title" maxlength="90" placeholder="访谈标题"><div class="row"><button id="rec">● 开始录音</button><button id="file">导入音频</button><button id="asr">转写音频</button><small id="busy"></small></div><input type="file" accept="audio/*" hidden id="pick"><div id="audio"></div><div id="draft"></div>
@@ -568,9 +661,19 @@ on('create',()=>{let name=prompt('新项目名称');if(name?.trim()){const z=gro
 function storeGroup(){if(!g)return;if(g.flow?.confirmed&&(g.goal!==field('goal')||JSON.stringify(g.ids)!==JSON.stringify(Array.from(el('members').querySelectorAll(':checked'),x=>x.value)))){g.flow.confirmed='';g.flow.reviews={};g.flow.v++}Object.assign(g,{name:field('pn').trim()||g.name,goal:field('goal'),pct:+field('pct'),phase:el('phase').selectedIndex,ids:Array.from(el('members').querySelectorAll(':checked'),x=>x.value)});g.log.unshift(new Date().toLocaleDateString()+'　'+book.who+' · '+el('phase').options[g.phase].text+' '+g.pct+'%　'+field('note'));if(saveBook())msg('项目已更新');const current=p;choose(g);if(current?.group===g.id)select(current)}
 on('store',storeGroup);on('post',storeGroup)
 for(const [id,n] of [['park',1],['trash',2]])on(id,()=>{if(n===2&&!confirm('项目整体移入回收站？'))return;g.folder=n===1&&g.folder?0:n;saveBook();choose(g)})
-function people(){el('names').replaceChildren();el('who').value=book.who;el('job').value=book.job;for(let m of book.members)node('button',m.name+' · '+m.role,el('names')).onclick=()=>person(m);person()}
-function person(m){edit=m;el('person').value=m?.name||'';el('role').value=m?.role||'';el('personSave').textContent=m?'保存修改':'添加成员';el('remove').disabled=!m}
-on('identity',()=>{book.who=field('who').trim()||'我';book.job=field('job').trim()||'产品经理';if(saveBook())msg('已保存身份')})
+on('editMe',()=>{el('identityForm').hidden=false;el('who').focus()})
+on('cancelMe',()=>{el('identityForm').hidden=true;el('who').value=book.who;el('job').value=book.job})
+on('preferences',()=>el('ai').click())
+on('addMember',()=>{person();el('memberForm').hidden=false;el('person').focus()})
+function identityText(){
+ el('displayWho').textContent=book.who==='我'?account.name:book.who
+ el('displayJob').textContent=book.job+'　'
+ el('accountName').hidden=book.who==='我'||book.who===account.name
+ el('identityForm').hidden=true
+}
+function people(){identityText();el('memberCount').textContent=book.members.length;el('names').replaceChildren();el('who').value=book.who;el('job').value=book.job;for(let m of book.members)node('button',m.name+' · '+m.role,el('names')).onclick=()=>person(m);person()}
+function person(m){edit=m;el('memberForm').hidden=!m;el('remove').hidden=!m;el('person').value=m?.name||'';el('role').value=m?.role||'';el('personSave').textContent=m?'保存修改':'添加成员';el('remove').disabled=!m}
+on('identity',()=>{book.who=field('who').trim()||'我';book.job=field('job').trim()||'产品经理';if(saveBook()){identityText();msg('已保存身份')}})
 on('reset',()=>person());on('personSave',()=>{if(!field('person').trim())return;let m=edit||{id:uid()};if(!edit)book.members.push(m);m.name=field('person').trim();m.role=field('role')||'成员';saveBook();people()})
 on('remove',()=>{if(edit&&confirm('从所有项目移除此成员？')){book.members.splice(book.members.indexOf(edit),1);groups.forEach(z=>{if(z.ids.includes(edit.id)&&z.flow?.confirmed){z.flow.v++;z.flow.confirmed='';z.flow.reviews={}}z.ids=z.ids.filter(id=>id!==edit.id)});saveBook();people()}})
 on('launch',()=>el('record').click());on('returnHome',()=>workspace(false));on('me',()=>{people();tab('me')});on('projects',()=>{if(busy)return;choose(g||groups[0]);workspace(false);tab('projects')})
@@ -607,14 +710,19 @@ function orbMotion(mode,render){
    props.shape=[a,100-a,b,100-b].join('% ')+'% / '+[c,d,100-d,100-c].join('% ')+'%'
   })
   for(const key of ['flow','wave','light']){
-   change(key,live?800:1350,live?2200:3850,()=>{
-    const angle=turn(key,rnd(45,153))
+   change(key,live?520:1050,live?1430:2850,()=>{
+    const angle=turn(key,rnd(36,128))
+    if(key!=='light'){
+     const edge=()=>rnd(live?30:36,live?70:64)
+     const a=edge(),b=edge(),c=edge(),d=edge()
+     props[key+'Curve']=[a,100-a,b,100-b].join('% ')+'% / '+[c,d,100-d,100-c].join('% ')+'%'
+    }
     props[key]='translate('+rnd(-6,6)+'%,'+rnd(-6,6)+'%) rotate('+angle+'deg) scale('+rnd(87,113)/100+','+rnd(90,110)/100+')'
     if(key==='light')props.shine=rnd(38,91)/100
    })
   }
-  change('star',1700,4300,()=>{
-   props.star='rotate('+turn('star',rnd(18,104))+'deg)'
+  change('star',thinking?520:1700,thinking?830:4300,()=>{
+   props.star='rotate('+turn('star',thinking?155:rnd(18,104))+'deg)'
    props.spark=rnd(18,100)/100
   })
   change('look',210,550,()=>{
@@ -677,11 +785,14 @@ window.addEventListener('scroll',()=>{if(point&&!frameId)frameId=requestAnimatio
 function watchVolume(stream,mr){
  if(!window.AudioContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let ctx,frame;const signal=el('ball').querySelector('.signal')
- function close(){cancelAnimationFrame(frame);signal.style.transform='';signal.parentElement.style.transform='';ctx?.close().catch(()=>{})}
+ function close(){cancelAnimationFrame(frame);signal.parentElement.style.removeProperty('--pulse');signal.style.transform='';signal.parentElement.style.transform='';ctx?.close().catch(()=>{})}
  try{ctx=new AudioContext();mr.addEventListener('stop',close,{once:true});const meter=ctx.createAnalyser();meter.fftSize=512;ctx.createMediaStreamSource(stream).connect(meter)
  const data=new Uint8Array(512);let scale=.7
  function draw(){meter.getByteTimeDomainData(data);let power=0;for(const x of data)power+=(x-128)**2
- scale+=.24*(.65+Math.min(.85,Math.sqrt(power/512)/16)-scale);signal.parentElement.style.transform='scale('+(1+(scale-.7)*.08)+')';signal.style.transform='scaleY('+scale+')';frame=requestAnimationFrame(draw)}draw()
+ const goal=.65+Math.min(.85,Math.sqrt(power/512)/16)
+ scale+=(goal>scale ? .36 : .065)*(goal-scale)
+ signal.parentElement.style.setProperty('--pulse',String(.95+(scale-.65)*.26))
+ signal.parentElement.style.transform='scale('+(1+(scale-.7)*.08)+')';signal.style.transform='scaleY('+scale+')';frame=requestAnimationFrame(draw)}draw()
  }catch{close()}
 }
 function animate(v){el('target').disabled=busy;el('ball').classList.toggle('hot',!!v);el('ball').classList.toggle('thinking',!!busy&&!v);if(v&&!tm){el('clock').textContent='00:00';let a=Date.now();tm=setInterval(()=>{let t=Math.floor((Date.now()-a)/1000);el('clock').textContent=[Math.floor(t/60),t%60].map(k=>String(k).padStart(2,'0')).join(':')},500)}if(!v&&tm){clearInterval(tm);tm=null}}
@@ -758,3 +869,4 @@ on('logout',async()=>{
 }
 resume()
 </script></body></html>
+
