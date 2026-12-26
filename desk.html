@@ -178,6 +178,62 @@ body.locked>:not(#gate){display:none!important}
 #profile #preferences{padding:14px 20px}
 #profile .roster{padding:15px 20px}
 header #ai{display:none}
+body{background:radial-gradient(ellipse at 12% 0%,#e8f3ff,transparent 52%),radial-gradient(ellipse at 90% 24%,#eeeaff,transparent 46%),#f6f8fc;background-attachment:fixed}
+body header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;background:#ffffff61;border:0;padding:13px 4%;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+header b{display:inline-flex;align-items:center;gap:9px;color:#142446;font-size:18px;white-space:nowrap}
+header b:before{margin:0}
+header #nav,.glass,.row button:not(.go):not(#rec):not(#danger):not(.sel),#profile button#editMe,#profile button#addMember,#stage #controls button:not(#rec),#project #create,#returnHome{
+ background:linear-gradient(150deg,#fffffff0,#ffffff73 58%,#f5faffbd);
+ color:#254c98;border:1px solid #ffffffda;box-shadow:inset 0 1px 1px white,inset 0 -1px 2px #b8cdf543,0 4px 14px #2546780d,0 0 0 1px #335fac0d;
+ backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%);border-radius:28px
+}
+header #nav{padding:4px;gap:3px;background:linear-gradient(135deg,#ffffffc4,#c9dbfc69)}
+header #nav button{min-height:42px;min-width:104px;color:#566581;border-radius:40px}
+header #nav .navon{color:#104dda;background:linear-gradient(165deg,#fff,#ffffffab);box-shadow:inset 0 1px 2px white,0 2px 9px #31539420}
+#nav button,#profile #editMe,#profile #addMember,#project #create,#stage #rec,#add,#capture,#returnHome,#view,#make,#launch .enter,#profile .syncCmd,header b{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35}
+header b{justify-content:flex-start}
+button{transition:transform .16s ease,box-shadow .18s ease}
+button:active:not(:disabled):not(#launch){transform:scale(.966)}
+button:focus-visible{outline:3px solid #619dff;outline-offset:3px}
+#launch .enter,#stage #controls #rec,button.go,#gate button.go{
+ border-radius:32px;border:1px solid #ffffff91;color:white;background:linear-gradient(170deg,#ffffff4d,transparent 38%),linear-gradient(115deg,#0867f5,#3646ed 80%,#654ff4);box-shadow:inset 0 1px 1px #ffffff9c,inset 0 -2px 4px #132db035,0 6px 16px #2456ef2e}
+#stage .orb.hot~#controls #rec{background:linear-gradient(170deg,#ffffff52,transparent 36%),linear-gradient(125deg,#ec324d,#c12242);box-shadow:inset 0 1px 2px #ffc6c9,0 6px 17px #cb224327}
+#stage #controls #file,#stage #controls #asr{min-height:44px}
+#profile .syncCard,#profile #preferences{display:flex;align-items:center;gap:12px;width:100%;border-radius:22px;padding:17px 20px;text-align:left;background:#ffffffce;border:1px solid white;color:#172747;margin-bottom:14px;box-shadow:0 4px 20px #24376606}
+#profile #preferences{justify-content:flex-start}
+#profile #preferences:after{margin-left:auto}
+#profile .syncCopy{flex:1;min-width:0;font-size:16px}
+#cloudState{display:block;overflow-wrap:anywhere;font-weight:400;font-size:13px;color:#596b84;margin-top:3px}
+#profile .syncCmd{font-size:13px;color:#2456cc;flex:none;background:#ebf3ff;border-radius:22px;padding:10px 12px}
+#profile #preferences,#profile .syncCopy strong{font-weight:600}
+#profile #names button{display:flex;align-items:center;justify-content:space-between}
+#profile #addMember,#profile #editMe,#project #create{min-height:42px}
+#profile #remove{color:#b32a43}
+#project #resumeProject:after{margin-left:auto;color:#225fea}
+#project #cards button{display:grid}
+#controls #busy:empty{display:none}
+@media(max-width:800px){body header{display:flex;flex-wrap:wrap;padding:14px 5% 8px;justify-content:center}header nav{display:none}header #nav{width:100%;max-width:460px}header #nav button{min-width:0;flex:1;padding:9px 4px;font-size:14px}}
+@media(max-width:390px){#profile .syncCard,#profile #preferences{gap:8px;padding:15px 12px}#project #create{gap:4px}#profile .syncCmd{padding:9px}}
+@media(prefers-reduced-transparency:reduce){body header,header #nav,#profile .syncCard,button.glass{background:#f5f8ff}}
+#projects::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207V5a2%202%200%200%201%202-2h5l3%203h6a2%202%200%200%201%202%202v10a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2ZM3%209h18%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207V5a2%202%200%200%201%202-2h5l3%203h6a2%202%200%200%201%202%202v10a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2ZM3%209h18%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#record::before,#rec::before,#capture::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206a3%203%200%200%201%206%200v6a3%203%200%200%201-6%200ZM5%2011v1a7%207%200%200%200%2014%200v-1M12%2019v3%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206a3%203%200%200%201%206%200v6a3%203%200%200%201-6%200ZM5%2011v1a7%207%200%200%200%2014%200v-1M12%2019v3%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#me::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%207a4%204%200%201%200%208%200%204%204%200%201%200-8%200ZM4%2021a8%207%200%200%201%2016%200Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%207a4%204%200%201%200%208%200%204%204%200%201%200-8%200ZM4%2021a8%207%200%200%201%2016%200Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#cloudRefresh::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2019a5%205%200%200%201-1-10%206.5%206.5%200%200%201%2012.8%201A4.5%204.5%200%200%201%2018%2019Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2019a5%205%200%200%201-1-10%206.5%206.5%200%200%201%2012.8%201A4.5%204.5%200%200%201%2018%2019Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.syncCmd::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010a8%208%200%200%200-14-3L3%2010m0-5v5h5m-4%204a8%208%200%200%200%2014%203l3-3m0%205v-5h-5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010a8%208%200%200%200-14-3L3%2010m0-5v5h5m-4%204a8%208%200%200%200%2014%203l3-3m0%205v-5h-5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#addMember::before,#create::before,#add::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#returnHome::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%205l-7%207%207%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%205l-7%207%207%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#preferences::after,#names button::after{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%205l7%207-7%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%205l7%207-7%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#launch .enter::after,#resumeProject::after,#make::after,#view::after{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h16m-7-7%207%207-7%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h16m-7-7%207%207-7%207%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#preferences::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203Q11%2011%2019%2012Q11%2013%2010%2021Q9%2013%201%2012Q9%2011%2010%203ZM19%202v6M16%205h6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203Q11%2011%2019%2012Q11%2013%2010%2021Q9%2013%201%2012Q9%2011%2010%203ZM19%202v6M16%205h6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#stage .orb.hot~#controls #rec::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206h12v12H6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206h12v12H6Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+header b::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010v4m4-9v14m5-17v20m5-15v10m4-7v4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010v4m4-9v14m5-17v20m5-15v10m4-7v4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
+header b:before{height:24px;width:24px;color:#2455e9}
+#profile #preferences:before,#profile #cloudRefresh:before{width:21px;height:21px;color:#2a59d8}
+#profile .syncCmd:before{width:15px;height:15px}
+#project #resumeProject[hidden],#project:not(.opened) #returnHome,#stage .orb.hot~#controls #file,#stage .orb.hot~#controls #asr,button[hidden]{display:none!important}
+#view{margin-inline:auto}
+#gate #unlock{min-height:48px}
 </style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
@@ -189,30 +245,31 @@ header #ai{display:none}
 <p role="alert" id="feedback"></p>
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
-<header><b>智灵伴析</b><div id="nav"><button id="projects">◫　项目</button><button id="record">◉　录音</button><button id="me">◎　我的</button></div><nav><button id="cloudState">连接中…</button><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
+<header><b>智灵伴析</b><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
 <div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
-<div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">◉　录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
+<div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
 <section id="profile" hidden>
 <div class="identityCard">
 <div class="idBadge" aria-hidden="true"></div>
 <div class="idCopy"><h2 id="displayWho"></h2><span id="displayJob"></span><small id="accountName"></small></div>
 <button id="editMe">编辑</button></div>
 <div id="identityForm" hidden><input id="who" maxlength="32" placeholder="姓名" aria-label="姓名"><input id="job" maxlength="32" placeholder="角色" aria-label="角色"><button id="identity" class="go">保存</button><button id="cancelMe">取消</button></div>
-<div class="roster"><div class="row"><strong class="wide">项目成员 <small id="memberCount"></small></strong><button id="addMember">＋ 添加</button></div>
+<div class="roster"><div class="row"><strong class="wide">项目成员 <small id="memberCount"></small></strong><button id="addMember">添加</button></div>
 <div id="names"></div>
 <div id="memberForm" hidden><input id="person" maxlength="32" placeholder="成员姓名" aria-label="成员姓名"><input id="role" maxlength="32" placeholder="项目角色" aria-label="项目角色"><button class="go" id="personSave">添加成员</button> <button id="reset">取消</button> <button id="remove">移除</button><p>仅用于分工，不授予账号权限。</p></div></div>
-<button id="preferences">AI 设置 <span>›</span></button>
+<button id="cloudRefresh" class="syncCard"><span class="syncCopy"><strong>云端同步</strong><small role="status" id="cloudState">连接中…</small></span><span class="syncCmd">立即同步</span></button>
+<button id="preferences">AI 设置</button>
 <button id="logout">退出登录</button></section>
 
 <div id="msg" role="status">云端工作台 · 仅同步当前账号的数据</div>
-<main><aside><button id="add" class="go">＋ 新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
-<article><small>访谈记录</small><input id="title" maxlength="90" placeholder="访谈标题"><div class="row"><button id="rec">● 开始录音</button><button id="file">导入音频</button><button id="asr">转写音频</button><small id="busy"></small></div><input type="file" accept="audio/*" hidden id="pick"><div id="audio"></div><div id="draft"></div>
+<main><aside><button id="add" class="go">新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
+<article><small>访谈记录</small><input id="title" maxlength="90" placeholder="访谈标题"><div class="row"><button id="rec">开始录音</button><button id="file">导入音频</button><button id="asr">转写音频</button><small id="busy"></small></div><input type="file" accept="audio/*" hidden id="pick"><div id="audio"></div><div id="draft"></div>
 <pre id="otherReport" hidden style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><textarea id="raw" placeholder="直接录音或粘贴访谈原文。&#10;&#10;谁遇到了什么问题？希望如何衡量改进？"></textarea><small id="count"></small>
-<div class="row"><button id="make" class="go">生成单场草稿 →</button><button id="archive">归档</button><button id="danger">删除</button></div></article>
+<div class="row"><button id="make" class="go">生成单场草稿</button><button id="archive">归档</button><button id="danger">删除</button></div></article>
 <article id="result"><small>访谈结果</small><h3>PRD 草稿</h3><small id="state"></small><textarea id="doc" placeholder="生成后可直接编辑。&#10;&#10;01　需求背景与目标&#10;02　角色与范围&#10;03　业务流程与规则&#10;04　分歧与待确认项&#10;05　异常与验收用例&#10;06　数据指标与上线计划"></textarea><div class="row"><button id="copy">复制全文</button><button id="save">导出 Markdown</button><button id="prev">上一稿</button></div></article></main>
 <dialog id="keys"><h3>连接个人模型</h3><p>密钥仅在当前页面内存中，刷新后清除。请使用个人限额密钥，先核对服务商免费额度，勿发送机密资料。</p><label>智谱 GLM-4.7-Flash · PRD<input type="password" autocomplete="off" id="glm"></label><label>硅基流动 SenseVoiceSmall · 音频文件可选<input type="password" autocomplete="off" id="sense"></label><div class="row"><a target="_blank" rel="noopener" href="https://bigmodel.cn/">智谱平台</a><a target="_blank" rel="noopener" href="https://cloud.siliconflow.cn/">硅基流动</a><button class="go" onclick="this.closest('dialog').close()">完成</button></div></dialog>
 <dialog id="pair"><h3>双端同步</h3>两台设备使用相同账号登录。第一台创建配对码，第二台输入后连接。只共享当前项目的文字和 PRD，双方均可发送。连接需双方在线，配对码请保密。<p><input id="pairCode" placeholder="输入另一端的配对码"></p><div class="row"><button id="host">创建配对码</button><button id="join">连接</button><button id="push" class="go" disabled>发送当前项目</button></div><p id="status"></p><button id="end">断开</button> <button onclick="this.closest('dialog').close()">返回</button></dialog>
@@ -532,8 +589,8 @@ on('rec',async()=>{if(stop)return stop();if(busy||!confirm('请先取得参与�
 if(p.hasAudio||blob||p.raw||p.doc||p.folder)add(fresh('访谈 '+new Date().toLocaleString()));lock('等待授权');let stream,sr,parts=[],done=false,live=true;
 try{stream=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(stream),S=window.SpeechRecognition||window.webkitSpeechRecognition
 mr.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
-mr.onstop=async()=>{live=false;stream.getTracks().forEach(x=>x.stop());try{sr?.stop()}catch{}stop=null;lock('保存中');if(parts.length)await keep(new Blob(parts,{type:mr.mimeType}));else msg('录音为空，请检查麦克风');done=true;el('draft').textContent='';el('rec').textContent='● 开始录音';lock('')}
-stop=()=>{if(mr.state!=='inactive')mr.stop()};mr.start(1000);watchVolume(stream,mr);el('rec').textContent='■ 停止录音';lock('录音中')
+mr.onstop=async()=>{live=false;stream.getTracks().forEach(x=>x.stop());try{sr?.stop()}catch{}stop=null;lock('保存中');if(parts.length)await keep(new Blob(parts,{type:mr.mimeType}));else msg('录音为空，请检查麦克风');done=true;el('draft').textContent='';el('rec').textContent='开始录音';lock('')}
+stop=()=>{if(mr.state!=='inactive')mr.stop()};mr.start(1000);watchVolume(stream,mr);el('rec').textContent='停止录音';lock('录音中')
 try{sr=new S();sr.lang='zh-CN';sr.interimResults=true;sr.continuous=true;sr.onresult=e=>{if(done)return;let temp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)append(r[0].transcript);else temp+=r[0].transcript}el('draft').textContent=temp};sr.onerror=e=>{if(e.error!=='no-speech'){live=false;el('busy').textContent='录音中 · 实时听写不可用'}};sr.onend=()=>{if(live&&mr.state==='recording')try{sr.start()}catch{}};sr.start()}catch{el('busy').textContent='录音中 · 请结束后转写'}
 }catch{stream?.getTracks().forEach(x=>x.stop());stop=null;lock('');msg('录音启动失败，请检查麦克风权限')}})
 let peer,conn,shared,sent
@@ -637,7 +694,7 @@ function cards(){
  const resumeBtn=el('resumeProject')
  const recent=groups.find(z=>!z.folder&&z.id===window.localStorage.getItem(lastKey))
  resumeBtn.hidden=!recent||el('bucket').selectedIndex!==0
- if(recent){resumeBtn.replaceChildren();node('small','继续上次',resumeBtn);node('strong',recent.name,resumeBtn);node('small','→',resumeBtn);resumeBtn.onclick=()=>{if(!busy){choose(recent);workspace(true)}}}
+ if(recent){resumeBtn.replaceChildren();node('small','继续上次',resumeBtn);node('strong',recent.name,resumeBtn);resumeBtn.onclick=()=>{if(!busy){choose(recent);workspace(true)}}}
  el('cards').replaceChildren();el('target').replaceChildren();for(const z of groups){
 if(!z.folder)el('target').add(new Option(z.name,z.id,false,z===g))
 if(z.folder!==el('bucket').selectedIndex)continue
@@ -685,14 +742,14 @@ el('controls').append(el('rec').parentElement,el('draft'));el('stage').append(el
 function orbMotion(mode,render){
  const rnd=(lo,hi)=>Math.floor(lo+Math.random()*(hi-lo+1))
  const props={},due={},angles={},direction={}
- let timer,closed=false,lastMode='',blinking=false,double=false
+ let pausedAt=null,timer,closed=false,lastMode='',blinking=false,double=false
  function turn(k,distance){
   if(!direction[k]||Math.random()<.23)direction[k]=Math.random()<.5?-1:1
   angles[k]=(angles[k]??rnd(-150,150))+direction[k]*distance
   return angles[k]
  }
  function tick(){
-  if(closed)return
+  if(closed||pausedAt!==null)return
   const state=mode()
   if(!state){lastMode='';timer=setTimeout(tick,500);timer.unref?.();return}
   const now=Date.now(),live=state==='hot',thinking=state==='thinking'
@@ -742,7 +799,21 @@ function orbMotion(mode,render){
   if(!closed){timer=setTimeout(tick,Math.max(30,Math.min(...Object.values(due))-now));timer.unref?.()}
  }
  tick()
- return ()=>{closed=true;clearTimeout(timer)}
+ function stop(){closed=true;clearTimeout(timer)}
+ stop.pause=()=>{
+  if(closed||pausedAt!==null)return
+  pausedAt=Date.now()
+  clearTimeout(timer)
+ }
+ stop.resume=()=>{
+  if(closed||pausedAt===null)return
+  const now=Date.now()
+  // Retain the previous angles, and exclude background time from every clock.
+  for(const k of Object.keys(due))due[k]=now+Math.max(100,due[k]-pausedAt)
+  pausedAt=null
+  timer=setTimeout(tick,150);timer.unref?.()
+ }
+ return stop
 }
 
 function lookAt(x,y,r){
@@ -812,7 +883,7 @@ const cloud=syncWorkspace({
  },
  meta(v){if(v)return window.localStorage.setItem(metaKey,JSON.stringify(v));return JSON.parse(window.localStorage.getItem(metaKey)||'null')||{dirty:!!stamp}},
  status:s=>syncStatus.textContent=s,
- safe:()=>!busy&&!document.hidden&&!el('project').hidden&&!el('project').classList.contains('opened')&&!document.querySelector('dialog[open]'),
+ safe:()=>!busy&&!document.hidden&&((!el('project').hidden&&!el('project').classList.contains('opened'))||(!el('profile').hidden&&el('identityForm').hidden&&el('memberForm').hidden))&&!document.querySelector('dialog[open]'),
  local:()=>({book,items}),
  write(doc,first){
   syncing=true
@@ -821,7 +892,7 @@ const cloud=syncWorkspace({
    Object.assign(book,doc.book,{groups});groups.splice(0,groups.length,...gs)
    items=doc.items
    if(!saveBook()||!persist())throw Error('请检查本地存储')
-   if(!first){people();choose(groups.find(z=>z.id===g?.id)||groups[0]);workspace(false)}
+   if(!first){people();choose(groups.find(z=>z.id===g?.id)||groups[0]);if(el('profile').hidden)workspace(false)}
   }finally{syncing=false}
  },
  async readClip(c){const b=await audioStore('get',c.asset);if(!b)throw Error('本机录音不可用')
@@ -832,13 +903,18 @@ const cloud=syncWorkspace({
  restore(){syncing=true;try{persist()}finally{syncing=false}}
 })
 function markChanged(){if(!syncing)cloud.changed()}
-on('cloudState',()=>cloud.flush())
+on('cloudRefresh',async()=>{
+ if(!el('identityForm').hidden||!el('memberForm').hidden)return msg('请先保存或取消编辑')
+ const b=el('cloudRefresh'),cmd=b.querySelector('.syncCmd')
+ b.disabled=true;cmd.textContent='同步中'
+ try{await cloud.flush()}finally{b.disabled=false;cmd.textContent='立即同步'}
+})
 await cloud.start()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let haltMotion
 function updateMotion(){
- haltMotion?.()
- if(document.hidden||reduced.matches)return
+ if(document.hidden||reduced.matches){haltMotion?.pause();return}
+ if(haltMotion){haltMotion.resume();return}
  let target
  haltMotion=orbMotion(()=>{
   target=eyes.find(o=>o.getClientRects().length)
