@@ -81,6 +81,21 @@ body.locked>:not(#gate){display:none!important}
 .orb.tracking .gaze{animation:none;transform:scaleY(1.06)}
 .orb.tracking.hot .signal{top:70%}
 @media(prefers-reduced-motion:reduce){.orb .focus,.orb.tracking .focus{transform:none!important;transition:none}}
+.orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye{animation:none!important}
+.living{transform:var(--ofloat,none);transition:transform var(--ofloatTime,2s) ease-in-out}
+.living .soul{border-radius:var(--oshape,50%);transition:border-radius var(--ofloatTime,2s) ease-in-out,transform .12s ease-out}
+.living .veil{transform:var(--oflow,none);transition:transform var(--oflowTime,2s) cubic-bezier(.32,.14,.65,.91)}
+.living .echo{transform:var(--owave,none);transition-duration:var(--owaveTime,3s)}
+.living .aurora{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 29% 48% at 11% 48%,#55fff5,transparent),radial-gradient(ellipse 39% 29% at 73% 85%,#ff9efa,transparent),radial-gradient(ellipse 27% 14% at 56% 9%,#fff,transparent);opacity:var(--oshine,.6);transform:var(--olight,none);transition:transform var(--olightTime,2s) ease-in-out,opacity var(--olightTime,2s)}
+.living .orbit{transform:var(--ostar,none);transition:transform var(--ostarTime,3s) ease-in-out}
+.living .spark{opacity:var(--ospark,.8);transition:opacity 1s}
+.living .second{opacity:calc(1.16 - var(--ospark,.8))}
+.living .gaze{transform:var(--olook,none);transition:transform var(--olookTime,.3s) cubic-bezier(.24,.88,.34,1.09)}
+.living.tracking .gaze{transform:none;transition-duration:.14s}
+.living .eye{transform:scaleY(var(--olid,1));transition:transform .08s ease-in-out}
+.living.still,.living.still .gaze{transform:none}
+.living.still .eye{transform:scaleY(.18)}
+@media(prefers-reduced-motion:reduce){.orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye,.living .aurora{transition:none!important;transform:none!important;opacity:1}.living .soul{border-radius:50%}}
 </style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
@@ -93,12 +108,12 @@ body.locked>:not(#gate){display:none!important}
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">◫　项目</button><button id="record">◉　录音</button><button id="me">◎　我的</button></div><nav><button id="cloudState">连接中…</button><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
 <div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">◉　录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果 →</button></section>
 <section id="profile" hidden><div class="row"><h2 class="wide" id="accountName"></h2><button id="logout">退出登录</button></div><div class="two"><div class="panel"><small>个人身份</small><input id="who" maxlength="32" placeholder="我的名字"><input id="job" maxlength="32" placeholder="我的角色"><button id="identity" class="go">保存身份</button></div><div class="panel"><small>成员名册 · 点击成员编辑</small><div id="names"></div><input id="person" maxlength="32" placeholder="成员姓名"><input id="role" maxlength="32" placeholder="项目角色"><button id="personSave">添加成员</button> <button id="remove">移除</button> <button id="reset">清空</button></div></div><p>名册用于项目分工，随账号同步，不授予其他人登录权限。</p></section>
 <div id="msg" role="status">云端工作台 · 仅同步当前账号的数据</div>
 <main><aside><button id="add" class="go">＋ 新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
@@ -563,6 +578,65 @@ on('record',()=>{if(!groups.some(z=>!z.folder))return msg('请先创建进行中
 el('target').onchange=()=>choose(groups.find(z=>z.id===field('target')))
 on('view',()=>{if(busy)return;workspace(true);tab('projects');if(!busy)document.querySelector('main').scrollIntoView()})
 el('controls').append(el('rec').parentElement,el('draft'));el('stage').append(el('audio'));el('ball').setAttribute('role','button');el('ball').setAttribute('aria-label','开始或停止录音');el('ball').tabIndex=0;el('ball').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el('ball').click()}};on('ball',()=>el('rec').click())
+// The renderer interpolates between targets. Each layer chooses its own next time.
+function orbMotion(mode,render){
+ const rnd=(lo,hi)=>Math.floor(lo+Math.random()*(hi-lo+1))
+ const props={},due={},angles={},direction={}
+ let timer,closed=false,lastMode='',blinking=false,double=false
+ function turn(k,distance){
+  if(!direction[k]||Math.random()<.23)direction[k]=Math.random()<.5?-1:1
+  angles[k]=(angles[k]??rnd(-150,150))+direction[k]*distance
+  return angles[k]
+ }
+ function tick(){
+  if(closed)return
+  const state=mode()
+  if(!state){lastMode='';timer=setTimeout(tick,500);timer.unref?.();return}
+  const now=Date.now(),live=state==='hot',thinking=state==='thinking'
+  function change(key,min,max,fn,rest=0){
+   if(state===lastMode&&due[key]>now+25)return
+   const duration=rnd(min,max)
+   props[key+'Time']=duration+'ms'
+   fn()
+   due[key]=now+duration+rnd(0,rest)
+  }
+  change('float',1150,3300,()=>{
+   const lift=rnd(-6,4),s=rnd(96,104)
+   props.float='translate('+rnd(-3,3)+'%,'+lift+'%) rotate('+rnd(-7,7)+'deg) scale('+(s/100)+','+((200-s)/100)+')'
+   const a=rnd(44,56),b=rnd(43,57),c=rnd(43,57),d=rnd(43,57)
+   props.shape=[a,100-a,b,100-b].join('% ')+'% / '+[c,d,100-d,100-c].join('% ')+'%'
+  })
+  for(const key of ['flow','wave','light']){
+   change(key,live?800:1350,live?2200:3850,()=>{
+    const angle=turn(key,rnd(45,153))
+    props[key]='translate('+rnd(-6,6)+'%,'+rnd(-6,6)+'%) rotate('+angle+'deg) scale('+rnd(87,113)/100+','+rnd(90,110)/100+')'
+    if(key==='light')props.shine=rnd(38,91)/100
+   })
+  }
+  change('star',1700,4300,()=>{
+   props.star='rotate('+turn('star',rnd(18,104))+'deg)'
+   props.spark=rnd(18,100)/100
+  })
+  change('look',210,550,()=>{
+   const x=rnd(-26,26),y=thinking?rnd(-37,-14):rnd(-20,15)
+   props.look=Math.random()<.21?'translate(0%,0%) rotate(0deg)':'translate('+x+'%,'+y+'%) rotate('+Math.round(x*.25)+'deg)'
+  },live?1450:2800)
+  if(!due.blink||state!==lastMode){
+   blinking=double=false;props.lid=1;due.blink=now+rnd(1150,3900)
+  }else if(now>=due.blink){
+   blinking=!blinking
+   props.lid=blinking ? .07 : 1
+   if(blinking)due.blink=now+rnd(90,132)
+   else{double=!double&&Math.random()<.19;due.blink=now+(double?rnd(140,220):rnd(2050,6250))}
+  }
+  lastMode=state
+  render(Object.keys(props).map(k=>'--o'+k+':'+props[k]+';').join(''))
+  if(!closed){timer=setTimeout(tick,Math.max(30,Math.min(...Object.values(due))-now));timer.unref?.()}
+ }
+ tick()
+ return ()=>{closed=true;clearTimeout(timer)}
+}
+
 function lookAt(x,y,r){
  const dx=x-r.left-r.width/2,dy=y-r.top-r.height/2
  const d=Math.hypot(dx,dy,r.width*.48)
@@ -649,6 +723,21 @@ const cloud=syncWorkspace({
 function markChanged(){if(!syncing)cloud.changed()}
 on('cloudState',()=>cloud.flush())
 await cloud.start()
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let haltMotion
+function updateMotion(){
+ haltMotion?.()
+ if(document.hidden||reduced.matches)return
+ let target
+ haltMotion=orbMotion(()=>{
+  target=eyes.find(o=>o.getClientRects().length)
+  return !target?'':target.classList.contains('hot')?'hot':target.classList.contains('thinking')?'thinking':'idle'
+ },style=>{target.style.cssText=style})
+}
+reduced.addEventListener?.('change',updateMotion)
+document.addEventListener('visibilitychange',updateMotion)
+window.addEventListener('pagehide',()=>haltMotion?.())
+requestAnimationFrame(updateMotion)
 window.addEventListener('online',()=>cloud.flush())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||cloud.pending())cloud.flush()})
 window.addEventListener('pagehide',()=>cloud.stop())
