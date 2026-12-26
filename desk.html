@@ -62,7 +62,26 @@ body.locked>:not(#gate){display:none!important}
 #gate b,#toggleAuth{color:#2354ed}#gate h1{font-size:26px;margin:18px 0 6px}
 #gate label{display:block;margin-top:17px}#gate [hidden]{display:none}#gate input{margin:6px 0 0;padding:12px;width:100%}#gate button{width:100%;margin-top:10px;padding:12px}#gate p{color:#63718d;font-size:13px}#gate #feedback{color:#bb2444}#toggleAuth{background:none}#logout{color:#304fc6}
 </style>
-<body class="locked">
+<style>
+#project:not(.opened){max-width:960px;margin:0 auto;padding:0 5% 60px}
+#project #launch{margin:24px 0 14px}#launch .orb{margin:34px 0}
+#project.opened #resumeProject,#resumeProject[hidden]{display:none!important}
+#resumeProject{display:flex;align-items:center;gap:18px;width:100%;background:#fff;color:#204de9;padding:16px 20px;border:1px solid #e6ebf6;border-radius:16px}
+#resumeProject strong{flex:1;text-align:left;color:#172841;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#project>.row{margin:24px 0 14px}#project>.row h2{font-size:20px;margin:0}#project #create{background:#eef3ff;color:#2151ec}
+#project #cards{display:grid;grid-template-columns:1fr;gap:9px;overflow:visible}
+#project #cards button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;padding:17px 20px;text-align:left;border-radius:16px;min-height:0}
+#cards button strong,#cards button span{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cards button strong{font-size:17px}#cards button span{font-size:13px;grid-row:2}
+#cards button small{grid-column:2;grid-row:1/3;color:#2754ec;background:#eff4ff;border-radius:10px;padding:4px 9px}
+@media(max-width:540px){#project>.row h2{font-size:17px}#project>.row select,#project #create{padding:8px;font-size:13px}#launch .cue{font-size:12px}#project #cards button{padding:14px}#project #launch{padding:0 6%}}
+
+.orb .focus{transition:transform .48s cubic-bezier(.18,.85,.29,1)}
+.orb.tracking .focus{transition:transform .13s ease-out}
+.orb.tracking .gaze{animation:none;transform:scaleY(1.06)}
+.orb.tracking.hot .signal{top:70%}
+@media(prefers-reduced-motion:reduce){.orb .focus,.orb.tracking .focus{transform:none!important;transition:none}}
+</style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
 <p>登录后项目、访谈、报告和录音将自动同步到你的云端账号。录音前请征得参与者同意。</p>
@@ -72,9 +91,9 @@ body.locked>:not(#gate){display:none!important}
 <label hidden id="repeatLabel">确认密码<input name="repeat" type="password" autocomplete="new-password" maxlength="128" placeholder="再次输入密码"></label>
 <p role="alert" id="feedback"></p>
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
-</form><p>原有未登录数据保留在原设备，暂不归入新账号。</p></section>
+</form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">◫　项目</button><button id="record">◉　录音</button><button id="me">◎　我的</button></div><nav><button id="cloudState">连接中…</button><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">访谈录音</div><div class="cue">记录对话，提炼需求</div><div class="enter">开始新访谈　→</div></div><div class="orb"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音　→</div></div><div class="orb"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">‹　所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">＋ 新建项目</button></div><div id="cards"></div>
 <div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">◉　录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
@@ -217,6 +236,56 @@ authUI('toggleAuth').onclick=()=>{
 }
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
 window.addEventListener('pagehide',()=>document.body.classList.add('locked'))
+const ticket='zl:session:v1',day=86400000
+// Only the sealed session leaves memory. Keep the device key non-exportable.
+async function deviceKey(){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ return new Promise((ok,no)=>{
+  const q=indexedDB.open('zl-device-v1',1)
+  q.onupgradeneeded=()=>q.result.createObjectStore('keys')
+  q.onerror=q.onblocked=no
+  q.onsuccess=()=>{
+   const db=q.result,tx=db.transaction('keys','readwrite'),store=tx.objectStore('keys'),r=store.get(ticket)
+   r.onsuccess=()=>{if(!r.result)store.put(key,ticket)}
+   tx.onabort=no;tx.oncomplete=()=>ok(r.result||key);db.close()
+  }
+ })
+}
+async function remember({name,uid,vault,pair,token},until){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=new TextEncoder().encode(JSON.stringify({name,uid,vault,pair,token,until}))
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await deviceKey(),bytes)
+ window.localStorage.setItem(ticket,JSON.stringify([...iv,...new Uint8Array(data)]))
+}
+async function enter(account){
+ const vault=await openVault(account)
+ loginForm.reset()
+ authUI('accountName').textContent=account.name
+ await startDesk(account,vault)
+ authUI('gate').remove()
+ document.body.classList.remove('locked')
+}
+async function resume(){
+ let raw
+ try{raw=window.localStorage.getItem(ticket)}catch{return}
+ if(!raw)return
+ authUI('unlock').disabled=authUI('toggleAuth').disabled=true
+ authUI('feedback').textContent='正在恢复工作台…'
+ try{
+  const b=new Uint8Array(JSON.parse(raw))
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await deviceKey(),b.slice(12))
+  const a=JSON.parse(new TextDecoder().decode(plain))
+  if(!(a.until>Date.now()&&a.until<=Date.now()+day)){
+   window.localStorage.removeItem(ticket);authUI('feedback').textContent='登录已到期，请重新登录';return
+  }
+  if(window.localStorage.getItem(ticket)===raw)await enter(a)
+ }catch{
+  authUI('feedback').textContent='未能恢复登录，请刷新重试或重新登录。'
+ }finally{if(authUI('unlock'))authUI('unlock').disabled=authUI('toggleAuth').disabled=false}
+}
+window.addEventListener('storage',e=>{
+ if((e.key===ticket||e.key===null)&&!document.body.classList.contains('locked'))location.reload()
+})
 loginForm.onsubmit=async event=>{
  event.preventDefault()
  if(authUI('unlock').disabled)return
@@ -225,16 +294,15 @@ loginForm.onsubmit=async event=>{
  authUI('unlock').disabled=authUI('toggleAuth').disabled=true
  authUI('feedback').textContent=''
  try{
+  const until=Date.now()+day
   const response=await fetch('https://detailed-anglerfish-d4bhe6156a06-1307051195.ap-shanghai.app.tcloudbase.com/api/identity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,password,action:registering?'register':'login'}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
   const account=await response.json()
   if(account.error){authUI('feedback').textContent=account.error;return}
   if(!response.ok||![account.uid,account.vault,account.pair].every(s=>/^[a-f0-9]{64}$/.test(s)))throw Error()
-  const vault=await openVault(account)
-  loginForm.reset()
-  authUI('accountName').textContent=account.name
-  await startDesk(account,vault)
-  authUI('gate').remove()
-  document.body.classList.remove('locked')
+  let remembered=true
+  try{await remember(account,until)}catch{remembered=false}
+  await enter(account)
+  if(!remembered)authUI('cloudState').textContent='本机无法保留登录'
  }catch{authUI('feedback').textContent='未能解锁工作台，请检查网络或本机存储后重试。'}
  finally{if(authUI('unlock'))authUI('unlock').disabled=authUI('toggleAuth').disabled=false}
 }
@@ -456,13 +524,20 @@ function workspace(open){el('project').classList.toggle('opened',!!open);window.
 function tab(n){if(busy)return msg('请先完成当前操作');for(const [k,id] of [['projects','project'],['record','stage'],['me','profile']]){el(k).classList.toggle('navon',k===n);el(id).hidden=n!==k}document.querySelector('main').hidden=n!=='projects'||!g;if(n==='record')el('stage').append(el('audio'));else el('raw').before(el('audio'));window.scrollTo(0,0)}
 function node(t,s,parent){let v=document.createElement(t);v.textContent=s;parent.append(v);return v}
 const teamOf=z=>[book.who+' · '+book.job,...book.members.filter(m=>z.ids.includes(m.id)).map(m=>m.name+' · '+m.role)]
-function cards(){el('cards').replaceChildren();el('target').replaceChildren();for(const z of groups){
+const lastKey='zl8:'+account.uid+':last'
+function cards(){
+ const resumeBtn=el('resumeProject')
+ const recent=groups.find(z=>!z.folder&&z.id===window.localStorage.getItem(lastKey))
+ resumeBtn.hidden=!recent||el('bucket').selectedIndex!==0
+ if(recent){resumeBtn.replaceChildren();node('small','继续上次',resumeBtn);node('strong',recent.name,resumeBtn);node('small','→',resumeBtn);resumeBtn.onclick=()=>{if(!busy){choose(recent);workspace(true)}}}
+ el('cards').replaceChildren();el('target').replaceChildren();for(const z of groups){
 if(!z.folder)el('target').add(new Option(z.name,z.id,false,z===g))
 if(z.folder!==el('bucket').selectedIndex)continue
 const btn=node('button','',el('cards')),xs=items.filter(x=>x.group===z.id&&x.folder!==2&&(x.raw||x.doc||x.hasAudio||!x.empty))
-btn.onclick=()=>{if(!busy){choose(z);workspace(true)}};btn.className=z===g?'chosen':''
-node('small',el('phase').options[z.phase].text+'　/　'+z.pct+'%',btn);node('strong',z.name,btn);if(z.goal)node('span',z.goal,btn);let bar=node('progress','',btn);bar.max=100;bar.value=z.pct
-node('small',teamOf(z).length+' 位成员　·　'+xs.length+' 次访谈　·　'+xs.filter(a=>a.doc).length+' 份结果',btn)}
+btn.onclick=()=>{if(!busy){if(!z.folder)try{window.localStorage.setItem(lastKey,z.id)}catch{};choose(z);workspace(true)}};btn.className=z===g?'chosen':''
+node('strong',z.name,btn)
+node('span',el('phase').options[z.phase].text+'　·　'+xs.length+' 次访谈　·　'+xs.filter(a=>a.doc).length+' 份结果',btn)
+node('small',z.pct+'%',btn)}
 if(!el('cards').children.length)node('small','此处暂时没有项目',el('cards'))}
 function choose(z){if(busy)return;g=z;el('info').hidden=!z;el('info').style.display=z?'grid':'none';if(z)el('bucket').selectedIndex=z.folder;cards();flow();document.querySelector('main').hidden=!z||el('project').hidden;if(!z)return
 el('pn').value=z.name;el('goal').value=z.goal;el('pct').value=z.pct;el('pct').oninput();el('phase').selectedIndex=z.phase;el('capture').disabled=!!z.folder;el('note').value=''
@@ -488,15 +563,43 @@ on('record',()=>{if(!groups.some(z=>!z.folder))return msg('请先创建进行中
 el('target').onchange=()=>choose(groups.find(z=>z.id===field('target')))
 on('view',()=>{if(busy)return;workspace(true);tab('projects');if(!busy)document.querySelector('main').scrollIntoView()})
 el('controls').append(el('rec').parentElement,el('draft'));el('stage').append(el('audio'));el('ball').setAttribute('role','button');el('ball').setAttribute('aria-label','开始或停止录音');el('ball').tabIndex=0;el('ball').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el('ball').click()}};on('ball',()=>el('rec').click())
-for(const orb of document.querySelectorAll('.orb')){
- const focus=orb.querySelector('.focus')
- orb.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-  const r=orb.getBoundingClientRect()
-  focus.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*18+'%,'+((e.clientY-r.top)/r.height-.5)*16+'%)'
- })
- orb.addEventListener('pointerleave',()=>{focus.style.transform=''})
+function lookAt(x,y,r){
+ const dx=x-r.left-r.width/2,dy=y-r.top-r.height/2
+ const d=Math.hypot(dx,dy,r.width*.48)
+ return 'translate('+Math.round(dx/d*19)+'%,'+Math.round(dy/d*14)+'%) rotate('+Math.round(dx/d*7)+'deg)'
 }
+const eyes=Array.from(document.querySelectorAll('.orb'))
+let point,frameId,relaxTimer
+function follow(){
+ frameId=0
+ if(!point)return
+ for(const orb of eyes){
+  const r=orb.getBoundingClientRect()
+  if(!r.width||r.bottom<0||r.top>innerHeight)continue
+  orb.classList.add('tracking')
+  orb.querySelector('.focus').style.transform=lookAt(point.x,point.y,r)
+ }
+}
+function relax(){
+ point=null;clearTimeout(relaxTimer)
+ for(const orb of eyes){
+  orb.classList.remove('tracking')
+  orb.querySelector('.focus').style.transform=''
+ }
+}
+function track(e){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!e.isPrimary)return
+ clearTimeout(relaxTimer)
+ point={x:e.clientX,y:e.clientY}
+ if(!frameId)frameId=requestAnimationFrame(follow)
+}
+document.addEventListener('pointermove',track,{passive:true})
+document.addEventListener('pointerdown',track,{passive:true})
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')relaxTimer=setTimeout(relax,450)})
+document.addEventListener('pointercancel',relax)
+document.documentElement.addEventListener('pointerleave',relax)
+window.addEventListener('blur',relax)
+window.addEventListener('scroll',()=>{if(point&&!frameId)frameId=requestAnimationFrame(follow)},{passive:true})
 function watchVolume(stream,mr){
  if(!window.AudioContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  let ctx,frame;const signal=el('ball').querySelector('.signal')
@@ -515,7 +618,12 @@ const endpoint='https://detailed-anglerfish-d4bhe6156a06-1307051195.ap-shanghai.
 const cloud=syncWorkspace({
  send:async data=>{
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,token:account.token}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)})
-  return r.json()
+  const result=await r.json()
+  if(result.expired){
+   window.localStorage.removeItem(ticket)
+   if(!document.body.classList.contains('locked')&&!busy&&!stop)location.reload()
+  }
+  return result
  },
  meta(v){if(v)return window.localStorage.setItem(metaKey,JSON.stringify(v));return JSON.parse(window.localStorage.getItem(metaKey)||'null')||{dirty:!!stamp}},
  status:s=>syncStatus.textContent=s,
@@ -552,10 +660,12 @@ on('logout',async()=>{
  if(cloud.pending()&&!await cloud.flush()&&!confirm('仍有未上传的改动，将保留在本设备。确定退出？'))return
  if(!await localStorage.flush()&&!confirm('尚有未保存的内容，仍要退出？'))return
  if(url)URL.revokeObjectURL(url)
+ window.localStorage.removeItem(ticket)
+ document.body.classList.add('locked')
  await cloud.logout()
  document.body.replaceChildren()
  location.reload()
 })
 }
+resume()
 </script></body></html>
-
