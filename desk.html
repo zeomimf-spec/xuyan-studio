@@ -234,6 +234,28 @@ header b:before{height:24px;width:24px;color:#2455e9}
 #project #resumeProject[hidden],#project:not(.opened) #returnHome,#stage .orb.hot~#controls #file,#stage .orb.hot~#controls #asr,button[hidden]{display:none!important}
 #view{margin-inline:auto}
 #gate #unlock{min-height:48px}
+#project:not(.opened) #followBoard,#followBoard[hidden],#pinBar[hidden],#followBox[hidden],#matches[hidden],#followForm[hidden],#workExport[hidden]{display:none!important}
+#followBoard,#followBox{padding:18px;border:1px solid #e2eafe;border-radius:20px;background:linear-gradient(132deg,#fff,#eef5ff);overflow-wrap:anywhere;margin:14px 0}
+#followBoard summary{cursor:pointer;font-size:17px;font-weight:650}
+#workCounts{display:inline-block;margin-left:16px;color:#2954bd;font-size:14px}
+#workRows>div{border-top:1px solid #d9e3f6;padding:14px 0;margin-top:10px}
+#workRows small,#matches small{display:block;margin:8px 0;color:#596984}
+#workRows small.late{color:#bd3547}
+#workRows blockquote{margin:10px 0;padding-left:12px;border-left:3px solid #9db7ff;color:#596984}
+#workRows button{margin:4px}#workRows .complete{float:right;margin-left:12px}
+#workRows button,#pinBar button,#matches button,#newFollow,#abortFollow,#audio button.pinSeek{background:#e8efff;color:#1c4ebd;border-radius:18px;overflow-wrap:anywhere;white-space:normal}
+#pinBar{margin:8px auto 20px}
+#pinButtons{display:flex;justify-content:center;gap:10px;margin:12px 0}
+#pinButtons button,#audio button.pinSeek{background:white;box-shadow:0 2px 9px #2e62f11a;min-height:42px}
+#pinButtons button:active{background:#ccdcff}
+#matches button{display:block;width:100%;padding:12px;margin:8px 0;text-align:left;border-radius:14px}
+#matches strong{margin-right:10px}
+#matches span{color:#1e3052}
+#followBox textarea,#workExport{height:108px;min-height:80px}
+#followBox input{width:100%;min-width:0;margin:8px 0}
+#followForm label{font-size:13px;color:#51617b}
+#audio button{margin:4px}
+@media(max-width:560px){#workCounts{margin:8px 0 0;display:block}#followBox{padding:12px}}
 </style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
@@ -247,11 +269,11 @@ header b:before{height:24px;width:24px;color:#2455e9}
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
 <section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
-<div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
+<details id="followBoard"><summary>访谈跟进<span id="workCounts"></span></summary><div id="workRows"></div><button id="copyWork" class="go">复制项目跟进清单</button><textarea id="workExport" hidden readonly></textarea></details><div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
 <section id="profile" hidden>
 <div class="identityCard">
 <div class="idBadge" aria-hidden="true"></div>
@@ -269,6 +291,8 @@ header b:before{height:24px;width:24px;color:#2455e9}
 <main><aside><button id="add" class="go">新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
 <article><small>访谈记录</small><input id="title" maxlength="90" placeholder="访谈标题"><div class="row"><button id="rec">开始录音</button><button id="file">导入音频</button><button id="asr">转写音频</button><small id="busy"></small></div><input type="file" accept="audio/*" hidden id="pick"><div id="audio"></div><div id="draft"></div>
 <pre id="otherReport" hidden style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><textarea id="raw" placeholder="直接录音或粘贴访谈原文。&#10;&#10;谁遇到了什么问题？希望如何衡量改进？"></textarea><small id="count"></small>
+ <div id="followBox"><div class="row"><strong class="wide">提取跟进项</strong><button id="newFollow">手动添加</button></div><div id="matches"></div>
+ <form hidden id="followForm" data-index="-1"><textarea id="taskText" required maxlength="500" placeholder="需要确认或落实什么？"></textarea><input id="taskOwner" maxlength="32" placeholder="负责人（选填）"><label>截止日期（选填）<input id="taskDue" type="date"></label><div class="row"><button type="button" id="abortFollow">取消</button><button class="go">加入跟进</button></div></form></div>
 <div class="row"><button id="make" class="go">生成单场草稿</button><button id="archive">归档</button><button id="danger">删除</button></div></article>
 <article id="result"><small>访谈结果</small><h3>PRD 草稿</h3><small id="state"></small><textarea id="doc" placeholder="生成后可直接编辑。&#10;&#10;01　需求背景与目标&#10;02　角色与范围&#10;03　业务流程与规则&#10;04　分歧与待确认项&#10;05　异常与验收用例&#10;06　数据指标与上线计划"></textarea><div class="row"><button id="copy">复制全文</button><button id="save">导出 Markdown</button><button id="prev">上一稿</button></div></article></main>
 <dialog id="keys"><h3>连接个人模型</h3><p>密钥仅在当前页面内存中，刷新后清除。请使用个人限额密钥，先核对服务商免费额度，勿发送机密资料。</p><label>智谱 GLM-4.7-Flash · PRD<input type="password" autocomplete="off" id="glm"></label><label>硅基流动 SenseVoiceSmall · 音频文件可选<input type="password" autocomplete="off" id="sense"></label><div class="row"><a target="_blank" rel="noopener" href="https://bigmodel.cn/">智谱平台</a><a target="_blank" rel="noopener" href="https://cloud.siliconflow.cn/">硅基流动</a><button class="go" onclick="this.closest('dialog').close()">完成</button></div></dialog>
@@ -514,12 +538,177 @@ async function startDesk(account,localStorage){
 
 const el=id=>document.getElementById(id),on=(id,fn)=>el(id).onclick=fn,msg=s=>el('msg').textContent=s,uid=()=>crypto.randomUUID(),key='zl:desk6',field=id=>el(id).value;
 let items=JSON.parse(localStorage.getItem(key)||'[]'),p,busy=false,last=localStorage.getItem(key),blob,url,stop;
+// Store the original sentence alongside each confirmed follow-up, never a derived offset.
+function interviewTools(){
+ function mark(list,ms,tag){
+  const sec=Math.max(0,Math.floor(ms/1000))
+  if(!Number.isFinite(sec)||list.some(m=>m.sec===sec&&m.tag===tag))return
+  list.push({sec,tag,label:[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':')})
+ }
+ function suggest(row){
+  const used=new Set((row.followups||[]).map(f=>f.quote))
+  const result=[]
+  for(const line of (row.raw||'').match(/[^。！？；;!?\n]+[。！？；;!?]?/g)||[]){
+   const quote=line.trim()
+   if(!quote||used.has(quote)||quote.length>500)continue
+   const kind=/是否|待定|待确认|怎么|怎么办|如何|谁来|[？?]/.test(quote)?'待确认':
+    /风险|担心|阻塞|无法|冲突|超时|失败|做不到|限制/.test(quote)?'风险':
+    /负责|跟进|提供|交付|给出|补充|确认一下|承诺|截止|需要|必须/.test(quote)?'行动':''
+   if(kind){used.add(quote);result.push({quote,kind})}
+   if(result.length>=8)break
+  }
+  return result
+ }
+ function create(text,owner,due,from){
+  const title=text.trim()
+  if(!title)return null
+  return {title:title.slice(0,500),owner:owner.trim().slice(0,32),due:due||'',quote:from?.quote||'',kind:from?.kind||'行动',done:false}
+ }
+ function today(){
+  const d=new Date()
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ }
+ function board(items,group,now=today()){
+  const tasks=[],unwritten=[]
+  for(const x of items){
+   if(x.group!==group||x.folder)continue
+   if(x.clips?.length&&!x.raw.trim())unwritten.push({id:x.id,title:x.title})
+   for(const [index,f] of (x.followups||[]).entries()){
+    const changed=!!f.quote&&!x.raw.includes(f.quote)
+    const late=!f.done&&!!f.due&&f.due<now
+    tasks.push({...f,workKey:x.id+"_"+index,index,id:x.id,source:x.title,late,changed,info:[f.kind,f.owner||'未分配',f.due||'',late?'已逾期':'',changed?'原文已变更':''].filter(Boolean).join(' · ')})
+   }
+  }
+  tasks.sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'))
+  return {tasks,unwritten,pending:tasks.filter(x=>!x.done).length,late:tasks.filter(x=>x.late).length}
+ }
+ function summary(name,b){
+  return [name+' · 访谈跟进','待办 '+b.pending+' 项，逾期 '+b.late+' 项，待补原文 '+b.unwritten.length+' 场',
+   ...b.tasks.map(t=>(t.done?'[完成] ':'[待办] ')+t.title+'\n'+t.info+' ｜ '+t.source+(t.quote?'\n原句：'+t.quote:'')),
+   ...b.unwritten.map(x=>'[待补原文] '+x.title)].join('\n\n')
+ }
+ return {mark,suggest,create,board,summary}
+}
+const interviewKit=interviewTools()
+let pins=[],pinStart=0,chosenLine=null,followTimer
+function pinsView(){
+ el('pinBar').hidden=!stop
+ const last=pins.at(-1)
+ el('markState').textContent=last?last.label+' · '+last.tag+'　已标 '+pins.length+' 处':'标记原话，回听时提前 3 秒播放'
+}
+for(const tag of ['重点','疑问','决策']){
+ const b=document.createElement('button')
+ b.textContent=tag
+ b.onclick=()=>{if(!stop)return;interviewKit.mark(pins,performance.now()-pinStart,tag);pinsView()}
+ el('pinButtons').append(b)
+}
+function taskEdit(line,index=-1){
+ if(!p||p.folder||g.folder||busy)return
+ chosenLine=line
+ el('followForm').dataset.index=index
+ el('followForm').querySelector('.go').textContent=index<0?'加入跟进':'保存修改'
+  el('followForm').reset()
+ el('followForm').hidden=false
+ el('matches').hidden=true
+ el('taskText').value=index<0?(line?.quote||''):line.title
+ el('taskOwner').value=line?.owner||''
+ el('taskDue').value=line?.due||''
+ el('taskText').focus()
+}
+function closeTask(){
+ chosenLine=null;el('followForm').hidden=true;el('matches').hidden=false
+}
+on('newFollow',()=>taskEdit(null))
+on('abortFollow',closeTask)
+el('followForm').onsubmit=e=>{
+ e.preventDefault()
+ if(busy||p.folder||g.folder)return
+ const ix=Number(el('followForm').dataset.index)
+ if(ix<0&&chosenLine&&!p.raw.includes(chosenLine.quote))return msg('原句已修改，请重新选择')
+ const f=interviewKit.create(field('taskText'),field('taskOwner'),field('taskDue'),chosenLine)
+ if(!f)return msg('请填写要跟进的事项')
+ const old=(p.followups||[]).slice()
+ if(ix>=0){
+  if(p.followups[ix]!==chosenLine)return msg('清单有变化，请重新打开')
+  p.followups[ix]={...f,done:chosenLine.done}
+ }else (p.followups||=[]).push(f)
+ if(!persist()){p.followups=old;return}
+ closeTask();suggestLines();drawBoard()
+ el('followBoard').open=true
+ msg(ix>=0?'已更新跟进项':'已加入项目跟进')
+}
+function suggestLines(){
+ if(!p)return
+ el('followBox').hidden=!!(g.folder||p.folder)
+ const host=el('matches')
+ host.replaceChildren()
+ const lines=interviewKit.suggest(p)
+ node('small',lines.length?'本地匹配原句，点选并确认后加入项目':'输入疑问、风险或分工，自动匹配候选句。',host)
+ for(const line of lines){
+  const b=node('button','',host)
+  node('strong',line.kind,b);node('span',line.quote,b)
+  b.onclick=()=>taskEdit(line)
+ }
+}
+function drawBoard(){
+ if(!g)return
+ const board=interviewKit.board(items,g.id),host=el('workRows')
+ el('followBoard').hidden=!!g.folder
+ el('workCounts').textContent=board.pending+' 待办　'+board.late+' 逾期　'+board.unwritten.length+' 待补原文'
+ host.replaceChildren()
+ function source(id){
+  const x=items.find(r=>r.id===id&&r.group===g.id&&!r.folder)
+  if(!x||busy)return
+  select(x)
+  el('title').scrollIntoView({block:'center'})
+ }
+ for(const t of board.tasks){
+  const row=node('div','',host)
+  const b=node('button',t.done?'重新打开':'完成',row)
+  b.className='complete'
+  b.onclick=()=>{
+   if(busy)return
+   const f=items.find(x=>x.id===t.id&&x.group===g.id&&!x.folder)?.followups?.[t.index]
+   if(!f)return
+   f.done=!f.done;if(!persist())f.done=!f.done
+   drawBoard()
+  }
+  node(t.done?'s':'strong',t.title,row)
+  node('small',t.info,row).className=t.late?'late':''
+  if(t.quote)node('blockquote',t.quote,row)
+  node('button','回看 · '+t.source,row).onclick=()=>source(t.id)
+  node('button','编辑',row).onclick=()=>{
+   if(busy)return
+   source(t.id);taskEdit(p.followups[t.index],t.index)
+   el('followBox').scrollIntoView({block:'center'})
+  }
+  node('button','移除',row).onclick=()=>{
+   const x=items.find(y=>y.id===t.id&&y.group===g.id&&!y.folder)
+   if(!x||busy||!confirm('移除该跟进项？访谈和录音仍将保留。'))return
+   const [removed]=x.followups.splice(t.index,1)
+   if(!persist()){x.followups.splice(t.index,0,removed);return}
+   if(removed===chosenLine)closeTask()
+   drawBoard();suggestLines()
+  }
+ }
+ for(const x of board.unwritten)node('button','待补原文 · '+x.title,host).onclick=()=>source(x.id)
+ const empty=!board.tasks.length&&!board.unwritten.length
+ if(empty)node('small','打开访谈，从原文选取问题或手动添加行动项。',host)
+ el('copyWork').hidden=empty
+ el('workExport').hidden=true
+}
+on('copyWork',async()=>{
+ const text=interviewKit.summary(g.name,interviewKit.board(items,g.id))
+ try{await navigator.clipboard.writeText(text);msg('已复制项目跟进清单')}
+ catch{const a=el('workExport');a.hidden=false;a.value=text;a.select()}
+})
+
 function fresh(title='新访谈',raw=''){return {id:uid(),title,raw,clips:[],sections:[],doc:'',folder:0,rev:uid(),time:Date.now()}}
 function persist(){try{if(localStorage.getItem(key)!==last)throw Error();const s=JSON.stringify(items);localStorage.setItem(key,s);last=s;markChanged();return true}catch{msg('保存失败，可能另一窗口已修改或空间不足。请先复制文字备份。');return false}}
 function list(){const l=el('list');l.replaceChildren();for(let x of items.filter(x=>x.group===g?.id&&x.folder===el('folder').selectedIndex&&(x.title+x.raw).includes(field('search'))).sort((a,b)=>b.time-a.time)){const b=document.createElement('button'),s=document.createElement('small');b.textContent=x.title||'未命名';s.textContent=new Date(x.time).toLocaleDateString()+' · '+x.raw.length+' 字'+(x.doc?' · 有结果':'');b.append(s);if(x===p)b.className='sel';b.onclick=()=>select(x);l.append(b)}if(!l.children.length)l.textContent='暂无匹配项目'}
-function meta(){el('count').textContent=p.raw.length+' 字 · '+['进行中','归档','回收站'][p.folder];el('state').textContent=p.stale?'原文有变更，请重新核对草稿':p.doc?'可编辑 · 请核对事实与待确认项':'生成前请核对访谈原文';el('prev').disabled=!p.prev;list()}
+function meta(){clearTimeout(followTimer);followTimer=setTimeout(()=>{if(!el('followBox'))return;suggestLines();drawBoard()},240);el('count').textContent=p.raw.length+' 字 · '+['进行中','归档','回收站'][p.folder];el('state').textContent=p.stale?'原文有变更，请重新核对草稿':p.doc?'可编辑 · 请核对事实与待确认项':'生成前请核对访谈原文';el('prev').disabled=!p.prev;list()}
 function update(){p.rev=uid();p.time=Date.now();if(g&&stage===0&&document.activeElement!==el('raw')&&document.activeElement!==el('title'))flow();if(persist())msg('已保存到此浏览器 · '+new Date().toLocaleTimeString());meta();cards()}
-function select(x){if(busy)return msg('请先完成当前操作');p=x;for(const id of ['title','raw','doc'])el(id).value=p[id];el('folder').selectedIndex=p.folder;el('archive').textContent=p.folder?'恢复访谈':'归档访谈';el('danger').textContent=p.folder===2?'永久删除':'删除访谈';meta();audioLoad()}
+function select(x){if(busy)return msg('请先完成当前操作');p=x;for(const id of ['title','raw','doc'])el(id).value=p[id];el('folder').selectedIndex=p.folder;el('archive').textContent=p.folder?'恢复访谈':'归档访谈';el('danger').textContent=p.folder===2?'永久删除':'删除访谈';closeTask();meta();suggestLines();drawBoard();audioLoad()}
 function add(x){if(busy)return;x.group=g?.id;items.push(x);el('search').value='';select(x);update()}
 for(const id of ['title','raw','doc'])el(id).oninput=()=>{p[id]=field(id);if(id==='raw'&&p.doc)p.stale=true;update()}
 on('add',()=>add(fresh()));el('raw').onblur=()=>{if(stage===0)flow()};el('search').oninput=el('folder').onchange=list
@@ -551,7 +740,13 @@ async function audioLoad(){
  el('otherReport').hidden=!el('otherReport').textContent
  for(const [i,c] of (x.clips||[]).entries()){
   const btn=node('button','回听第 '+(i+1)+' 段 · '+(c.time||'录音'),host)
-  btn.onclick=async()=>{
+  for(const mark of c.marks||[]){
+   const jump=node('button',mark.label+' · '+mark.tag,host)
+   jump.className='pinSeek'
+   jump.onclick=()=>{if(!btn.disabled)loadClip(Math.max(0,mark.sec-3))}
+  }
+  btn.onclick=()=>loadClip(0)
+  async function loadClip(offset){
    btn.disabled=true
    try{
     let b=await audioStore('get',c.asset)
@@ -567,18 +762,25 @@ async function audioLoad(){
     for(const old of host.querySelectorAll('audio,.clipDownload'))old.remove()
     a.controls=true;a.src=url=URL.createObjectURL(b);d.className='clipDownload';d.textContent='下载原音'
     d.onclick=()=>download(b,x.title+'-'+(i+1)+(/mpeg/.test(b.type)?'.mp3':/mp4/.test(b.type)?'.m4a':'.webm'))
-    host.append(a,d);a.play().catch(()=>{})
+    host.append(a,d)
+    if(offset)a.currentTime=offset
+    a.play().catch(()=>msg('请点击播放回听标记'))
    }catch{msg('录音读取失败，请检查网络后重试')}finally{btn.disabled=false}
   }
  }
 }
-async function keep(b){
- const x=p,c={asset:uid(),type:b.type||'audio/webm',time:'录音'}
+async function keep(b,marks=[]){
+ const x=p,c={marks,asset:uid(),type:b.type||'audio/webm',time:'录音'}
  showAudio(b)
  try{
   await audioStore('put',c.asset,b)
   if(x!==p)return
-  x.hasAudio=true;(x.clips||=[]).push(c);update();msg('录音已保存，正在同步到账号')
+  x.hasAudio=true;(x.clips||=[]).push(c);update();drawBoard()
+  for(const mark of marks){
+   const jump=node('button',mark.label+' · '+mark.tag,el('audio'));jump.className='pinSeek'
+   jump.onclick=()=>{const a=el('audio').querySelector('audio');if(a){a.currentTime=Math.max(0,mark.sec-3);a.play().catch(()=>msg('请点击播放'))}}
+  }
+  msg('录音已保存，正在同步到账号')
  }catch{msg('音频保存失败，请立即下载原音')}
 }
 on('file',()=>{el('pick').click()})
@@ -586,13 +788,21 @@ el('pick').onchange=async e=>{const f=e.target.files[0];if(!f||busy)return;if(p.
 on('asr',async()=>{if(!blob)return msg('请先导入或录制音频');if(!field('sense'))return el('keys').showModal();if(blob.size>50000000)return msg('请选用 50MB 以内文件');if(!confirm('将音频发送给硅基流动转写并追加至原文？请确认所有参与者同意，且当前模型免费。'))return;lock('正在转写…');try{let f=new FormData();f.append('file',blob,blob.name||(/mp4/.test(blob.type)?'voice.m4a':'voice.webm'));f.append('model','FunAudioLLM/SenseVoiceSmall');const r=await request('https://api.siliconflow.cn/v1/audio/transcriptions',field('sense').trim(),f);if(!r.text?.trim())throw Error('未识别到文字');append(r.text)}catch(e){msg('转写失败，已保留原音 · '+e.message)}finally{lock('')}})
 function append(t){p.raw=el('raw').value=(p.raw+'\n'+t).trim();p.stale=!!p.doc;update()}
 on('rec',async()=>{if(stop)return stop();if(busy||!confirm('请先取得参与者同意。录音和文字会同步到云端账号。浏览器实时听写可能将语音发往浏览器服务商。继续吗？'))return
-if(p.hasAudio||blob||p.raw||p.doc||p.folder)add(fresh('访谈 '+new Date().toLocaleString()));lock('等待授权');let stream,sr,parts=[],done=false,live=true;
-try{stream=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(stream),S=window.SpeechRecognition||window.webkitSpeechRecognition
+const needsNew=p.hasAudio||blob||p.raw||p.doc||p.folder||p.followups?.length
+lock('正在启动麦克风…');el('rec').textContent='正在启动…';let stream,sr,parts=[],done=false,live=true;
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(document.hidden)throw Error('hidden');const mr=new MediaRecorder(stream),S=window.SpeechRecognition||window.webkitSpeechRecognition
 mr.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
-mr.onstop=async()=>{live=false;stream.getTracks().forEach(x=>x.stop());try{sr?.stop()}catch{}stop=null;lock('保存中');if(parts.length)await keep(new Blob(parts,{type:mr.mimeType}));else msg('录音为空，请检查麦克风');done=true;el('draft').textContent='';el('rec').textContent='开始录音';lock('')}
-stop=()=>{if(mr.state!=='inactive')mr.stop()};mr.start(1000);watchVolume(stream,mr);el('rec').textContent='停止录音';lock('录音中')
+mr.onstop=async()=>{live=false;stream.getTracks().forEach(x=>x.stop());try{sr?.stop()}catch{}stop=null;pinsView();lock('保存中');if(parts.length)await keep(new Blob(parts,{type:mr.mimeType}),pins);else msg('录音为空，请检查麦克风');done=true;el('draft').textContent='';el('rec').textContent='开始录音';lock('')}
+mr.onstart=()=>{
+ if(done)return
+ stop=()=>{if(mr.state!=='inactive')mr.stop()}
+ pins=[];pinStart=performance.now();pinsView();el('rec').textContent='停止录音';lock('录音中')
+ watchVolume(stream,mr)
+ }
+ mr.start(150)
+ if(needsNew){busy=false;try{add(fresh('访谈 '+new Date().toLocaleString()))}finally{busy=true}}
 try{sr=new S();sr.lang='zh-CN';sr.interimResults=true;sr.continuous=true;sr.onresult=e=>{if(done)return;let temp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)append(r[0].transcript);else temp+=r[0].transcript}el('draft').textContent=temp};sr.onerror=e=>{if(e.error!=='no-speech'){live=false;el('busy').textContent='录音中 · 实时听写不可用'}};sr.onend=()=>{if(live&&mr.state==='recording')try{sr.start()}catch{}};sr.start()}catch{el('busy').textContent='录音中 · 请结束后转写'}
-}catch{stream?.getTracks().forEach(x=>x.stop());stop=null;lock('');msg('录音启动失败，请检查麦克风权限')}})
+}catch{stream?.getTracks().forEach(x=>x.stop());stop=null;pinsView();el('rec').textContent='开始录音';lock('');msg('录音启动失败，请检查麦克风权限')}})
 let peer,conn,shared,sent
 const status=s=>el('status').textContent=s
 function end(){peer?.destroy();peer=conn=shared=null;el('push').disabled=true;status('未连接')}
@@ -704,7 +914,7 @@ node('strong',z.name,btn)
 node('span',el('phase').options[z.phase].text+'　·　'+xs.length+' 次访谈　·　'+xs.filter(a=>a.doc).length+' 份结果',btn)
 node('small',z.pct+'%',btn)}
 if(!el('cards').children.length)node('small','此处暂时没有项目',el('cards'))}
-function choose(z){if(busy)return;g=z;el('info').hidden=!z;el('info').style.display=z?'grid':'none';if(z)el('bucket').selectedIndex=z.folder;cards();flow();document.querySelector('main').hidden=!z||el('project').hidden;if(!z)return
+function choose(z){if(busy)return;if(g!==z)el('followBoard').open=false;g=z;el('info').hidden=!z;el('info').style.display=z?'grid':'none';if(z)el('bucket').selectedIndex=z.folder;cards();flow();document.querySelector('main').hidden=!z||el('project').hidden;if(!z)return
 el('pn').value=z.name;el('goal').value=z.goal;el('pct').value=z.pct;el('pct').oninput();el('phase').selectedIndex=z.phase;el('capture').disabled=!!z.folder;el('note').value=''
 el('members').replaceChildren();el('team').textContent=teamOf(z).join('　/　')
 for(let m of book.members){let l=node('label','',el('members')),c=node('input','',l);c.type='checkbox';c.value=m.id;c.checked=z.ids.includes(m.id);node('span',m.name+' · '+m.role,l)}
@@ -939,7 +1149,7 @@ on('logout',async()=>{
  window.localStorage.removeItem(ticket)
  document.body.classList.add('locked')
  await cloud.logout()
- document.body.replaceChildren()
+ clearTimeout(followTimer);document.body.replaceChildren()
  location.reload()
 })
 }
