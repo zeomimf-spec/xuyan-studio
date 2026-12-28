@@ -86,7 +86,12 @@ body.locked>:not(#gate){display:none!important}
 .living .soul{border-radius:var(--oshape,50%);transition:border-radius var(--ofloatTime,2s) ease-in-out,transform .12s ease-out}
 .living .veil{transform:var(--oflow,none);transition:transform var(--oflowTime,2s) cubic-bezier(.32,.14,.65,.91)}
 .living .echo{transform:var(--owave,none);transition-duration:var(--owaveTime,3s)}
-.living .aurora{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 29% 48% at 11% 48%,#55fff5,transparent),radial-gradient(ellipse 39% 29% at 73% 85%,#ff9efa,transparent),radial-gradient(ellipse 27% 14% at 56% 9%,#fff,transparent);opacity:var(--oshine,.6);transform:var(--olight,none);transition:transform var(--olightTime,2s) ease-in-out,opacity var(--olightTime,2s)}
+.living .aurora{position:absolute;left:4%;top:4%;width:92%;height:92%;overflow:hidden;border-radius:50%;pointer-events:none;opacity:var(--oshine,.6);transition:opacity var(--olightTime,2s) ease-in-out}
+.living .aurora:before,.living .aurora:after{content:"";position:absolute;left:-17%;top:-17%;width:134%;height:134%;transition-property:transform,border-radius;transition-timing-function:cubic-bezier(.36,.08,.58,.97)}
+.living .aurora:before{background:radial-gradient(ellipse 77% 57% at 33% 23%,transparent 54%,#33ddff18 68%,#39eeff80 83%,#69faff38 92%,transparent 100%);transform:var(--olight,none);border-radius:var(--oflowCurve,50%);transition-duration:var(--olightTime,2s),var(--oflowTime,2s)}
+.living .aurora:after{background:radial-gradient(ellipse 65% 78% at 81% 73%,transparent 52%,#746fff24 67%,#ba88ff70 81%,#609dff2b 91%,transparent 100%);transform:var(--owave,none);border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s)}
+.living.still .aurora{opacity:.18}
+@media(prefers-reduced-motion:reduce){.living .aurora:before,.living .aurora:after{transition:none!important;transform:none!important}}
 .living .orbit{transform:var(--ostar,none);transition:transform var(--ostarTime,3s) ease-in-out}
 .living .spark{opacity:var(--ospark,.8);transition:opacity 1s}
 .living .second{opacity:calc(1.16 - var(--ospark,.8))}
@@ -103,13 +108,11 @@ body.locked>:not(#gate){display:none!important}
 .living .petal{background:radial-gradient(ellipse at 51% 46%,transparent 41%,#d135fda1 59%,#fcacf9 70%);transform:var(--owave);transition-duration:var(--owaveTime);border-radius:65% 35% 53% 47% / 44% 56% 36% 64%}
 .living .focus{z-index:1}
 .living .eye{width:22%;height:90%;box-shadow:0 0 9px #6effff}
-.living .aurora{mix-blend-mode:screen}
 .living.hot .aura{transform:scale(1.11)}
 .living.still .aura{opacity:.35;transform:scale(.85)}
 .living.thinking .aura{transform:scale(.7)}
 .living .plume{mix-blend-mode:normal;background:radial-gradient(ellipse at 51% 53%,transparent 48%,#00cfff66 59%,#51faff 68%,#c0ffff 76%);box-shadow:inset 0 0 3px #76eaff}
 .living .petal{background:radial-gradient(ellipse at 54% 45%,transparent 47%,#9655ff66 58%,#ec85ff 70%,#ffe0f7 78%);box-shadow:inset 0 0 3px #dfafff}
-.living .aurora{mix-blend-mode:normal;filter:saturate(1.35)}
 .living .aura{transition:transform .45s cubic-bezier(.24,.88,.34,1.25)}
 .living .aura:after{content:"";position:absolute;inset:5%;border-radius:45% 55% 65% 35%;border-top:2px solid #ffffffbc;border-bottom:1px solid #ffffffab;transform:var(--olight);transition:transform var(--olightTime) ease-in-out}
 .living .plume{border-radius:var(--oflowCurve,50%);transition:transform var(--oflowTime,1s) cubic-bezier(.34,.15,.64,.93),border-radius var(--oflowTime,1s) ease-in-out;box-shadow:inset 0 2px 5px #baffff9e,0 0 11px #38dbff42}
