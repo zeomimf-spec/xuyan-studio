@@ -21,9 +21,6 @@
 .orb .signal{top:63%;left:34%;width:32%;height:12%;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .4s}
 .orb .bar{width:10%;height:90%;border-radius:20px;background:#aaffff;box-shadow:0 0 6px #69fcff}
 .orb.hot .signal{opacity:1}
-.orb.hot .bar{animation:voice .68s ease-in-out infinite alternate}
-.orb.hot .b1,.orb.hot .b3{animation-duration:.43s;animation-delay:-.28s}
-.orb.hot .b2{animation-duration:.34s}.orb.hot .b4{animation-delay:-.5s}
 .orb.hot .gaze{top:30%;animation:listen 5.2s ease-in-out infinite}
 .orb.hot .veil{animation-duration:4.9s}
 .orb.still,.orb.still .veil,.orb.still .orbit,.orb.still .spark,.orb.still .soul,.orb.still .gaze,.orb.still .eye{animation:none}
@@ -39,7 +36,6 @@
 @keyframes blink{0%,23%,26%,67%,70%,72%,75%,100%{transform:scaleY(1)}24.5%,68.5%,73.5%{transform:scaleY(.07)}}
 @keyframes listen{0%,100%{transform:rotate(-8deg) translateX(-6%)}38%,62%{transform:rotate(6deg) translateX(5%) scaleY(1.09)}}
 @keyframes ponder{0%,100%{transform:translate(-18%,-32%)}50%{transform:translate(20%,-25%)}}
-@keyframes voice{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.orb,.orb .soul,.orb .veil,.orb .orbit,.orb .eye,.orb .gaze,.orb .spark,.orb.hot .bar,.orb.hot .gaze,.orb.thinking .gaze{animation:none}}
 
 
@@ -79,7 +75,6 @@ body.locked>:not(#gate){display:none!important}
 .orb .focus{transition:transform .48s cubic-bezier(.18,.85,.29,1)}
 .orb.tracking .focus{transition:transform .13s ease-out}
 .orb.tracking .gaze{animation:none;transform:scaleY(1.06)}
-.orb.tracking.hot .signal{top:70%}
 @media(prefers-reduced-motion:reduce){.orb .focus,.orb.tracking .focus{transform:none!important;transition:none}}
 .orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye{animation:none!important}
 .living{transform:var(--ofloat,none);transition:transform var(--ofloatTime,2s) ease-in-out}
@@ -128,20 +123,12 @@ body.locked>:not(#gate){display:none!important}
 .living.thinking .spark{background:#81caff;box-shadow:0 0 10px #4a90ff;border-radius:50%;opacity:1}
 .living.still .aura{transform:scale(.86);opacity:.3}
 @media(prefers-reduced-motion:reduce){.living .aura,.living .plume,.living .aura:before,.living .aura:after{transition:none!important;transform:none!important}}
-.orb.living .signal{width:49%;left:25.5%;top:61%;height:19%;border-radius:50%;transform-origin:center;pointer-events:none}
-.orb.living.tracking.hot .signal{top:66%}
-.orb.living .signal .bar{position:absolute;top:19%;left:0;width:100%;height:62%;background:transparent;border:none;border-radius:50%;box-shadow:none;border-top:2px solid #c5ffff;filter:drop-shadow(0 0 3px #15faff);animation:none}
-.orb.living .signal .b0{transform:rotate(-9deg) scaleY(.58)}
-.orb.living .signal .b1{transform:rotate(8deg) scaleY(.7);border-color:#ffa2ff}
-.orb.living .signal .b2{transform:rotate(-4deg) scaleY(-.85);border-color:#72faff}
-.orb.living .signal .b3{transform:rotate(7deg) scaleY(-.52);border-color:white}
-.orb.living .signal .b4{transform:scaleY(.17);border-color:#ffbeff}
-.orb.living.hot .signal .bar{animation:ripple 1.43s ease-in-out infinite alternate}
-.orb.living.hot .signal .b1{animation-duration:.82s;animation-delay:-.47s}
-.orb.living.hot .signal .b2{animation-duration:1.15s;animation-delay:-.28s}
-.orb.living.hot .signal .b3{animation-duration:.67s;animation-delay:-.49s}
-.orb.living.hot .signal .b4{animation-duration:1.82s;animation-delay:-1.4s}
-@keyframes ripple{0%{transform:rotate(-11deg) scaleY(.9)}50%{transform:rotate(3deg) scaleY(.16)}100%{transform:rotate(9deg) scaleY(-.85)}}
+.orb.living.hot{transform:none}
+.orb.living .signal,.orb.living.tracking.hot .signal{left:25%;top:63%;width:50%;height:20%;display:flex;align-items:center;justify-content:space-between;pointer-events:none;border-radius:0;transform:none;overflow:visible}
+.orb.living .signal .bar{position:static;flex:0 0 3.8%;width:3.8%;height:8%;min-height:2px;border:0;margin:0;padding:0;border-radius:99px;box-shadow:0 0 3px #6cf6ff88;background:#ccffff;animation:none;transform:none;transition:height 58ms linear}
+.orb.living .signal .bar:nth-child(n+11){background:#ecdbff}
+@media(prefers-reduced-motion:reduce){.orb.living .signal .bar{transition:none}}
+.orb.living.hot .gaze{top:24%}
 .living .plume:before{content:"";position:absolute;left:12%;top:1%;width:74%;height:87%;border-radius:50%;border-top:3px solid #ffffffaa;filter:blur(1px);transform:rotate(32deg)}
 .living .petal:before{border-color:#ffc8fbab;transform:rotate(-44deg)}
 @media(prefers-reduced-motion:reduce){.orb.living.hot .signal .bar{animation:none}}
@@ -285,7 +272,7 @@ header b:before{height:24px;width:24px;color:#2455e9}
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
-<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
+<section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
 <details id="radar"><summary>需求雷达 <span>跨访谈分析</span></summary>
 <div class="rRow"><small id="rMeta"></small><button id="rDemo">看示例</button></div>
 <form id="rFind" class="rRow"><input id="rInput" maxlength="60" placeholder="输入主题或同义词，用空格分开"><button class="go">分析</button></form>
@@ -294,7 +281,7 @@ header b:before{height:24px;width:24px;color:#2455e9}
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
 <section id="profile" hidden>
 <div class="identityCard">
 <div class="idBadge" aria-hidden="true"></div>
@@ -1182,17 +1169,67 @@ document.addEventListener('pointercancel',relax)
 document.documentElement.addEventListener('pointerleave',relax)
 window.addEventListener('blur',relax)
 window.addEventListener('scroll',()=>{if(point&&!frameId)frameId=requestAnimationFrame(follow)},{passive:true})
+// Time-domain envelope. Remove DC and ignore low room noise before drawing.
+function voiceLevels(){
+ const idle=Array(17).fill(8)
+ let floor=.002,active=false
+ return function(samples){
+  if(!samples||samples.length<34){active=false;floor=.002;return idle}
+  let sum=0
+  for(const v of samples)sum+=v
+  const mean=sum/samples.length,energy=Array(17).fill(0)
+  let power=0
+  for(let i=0;i<samples.length;i++){
+   const q=(samples[i]-mean)**2
+   energy[Math.floor(i*17/samples.length)]+=q
+   power+=q
+  }
+  const rms=Math.sqrt(power/samples.length)
+  if(rms<.009)floor+=(rms-floor)*(rms<floor ? .24:.055)
+  const gate=Math.max(.006,floor*2.2)
+  active=rms>(active ? .76:1)*gate
+  if(!active)return idle
+  return energy.map((v,i)=>{
+   const amp=Math.max(0,Math.sqrt(v*17/samples.length)-gate*.55)
+   return 8+Math.round(86*Math.min(1,Math.log1p(amp*25)/2.2)*(1-.46*((i-8)/8)**2))
+  })
+ }
+}
 function watchVolume(stream,mr){
- if(!window.AudioContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return
- let ctx,frame;const signal=el('ball').querySelector('.signal')
- function close(){cancelAnimationFrame(frame);signal.parentElement.style.removeProperty('--pulse');signal.style.transform='';signal.parentElement.style.transform='';ctx?.close().catch(()=>{})}
- try{ctx=new AudioContext();mr.addEventListener('stop',close,{once:true});const meter=ctx.createAnalyser();meter.fftSize=512;ctx.createMediaStreamSource(stream).connect(meter)
- const data=new Uint8Array(512);let scale=.7
- function draw(){meter.getByteTimeDomainData(data);let power=0;for(const x of data)power+=(x-128)**2
- const goal=.65+Math.min(.85,Math.sqrt(power/512)/16)
- scale+=(goal>scale ? .36 : .065)*(goal-scale)
- signal.parentElement.style.setProperty('--pulse',String(.95+(scale-.65)*.26))
- signal.parentElement.style.transform='scale('+(1+(scale-.7)*.08)+')';signal.style.transform='scaleY('+scale+')';frame=requestAnimationFrame(draw)}draw()
+ const signal=el('ball').querySelector('.signal'),bars=Array.from(signal.children),levels=voiceLevels()
+ let ctx,frame,source,closed=false,last=0
+ function paint(samples){
+  const values=levels(samples)
+  bars.forEach((b,i)=>{const h=values[i]+'%';if(b.style.height!==h)b.style.height=h})
+ }
+ function close(){
+  if(closed)return
+  closed=true;cancelAnimationFrame(frame);paint();source?.disconnect();ctx?.close().catch(()=>{})
+ }
+ paint()
+ const Audio=window.AudioContext||window.webkitAudioContext
+ if(!Audio)return
+ try{
+  ctx=new Audio()
+  mr.addEventListener('stop',close,{once:true})
+  mr.addEventListener('error',close,{once:true})
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  const meter=ctx.createAnalyser()
+  meter.fftSize=2048
+  source=ctx.createMediaStreamSource(stream);source.connect(meter)
+  const samples=new Float32Array(meter.fftSize)
+  function draw(now){
+   if(closed)return
+   if(mr.state==='inactive')return close()
+   if(now-last>=42){
+    last=now
+    if(mr.state==='recording'&&ctx.state==='running'){
+     meter.getFloatTimeDomainData(samples);paint(samples)
+    }else paint()
+   }
+   frame=requestAnimationFrame(draw)
+  }
+  frame=requestAnimationFrame(draw)
  }catch{close()}
 }
 function animate(v){el('target').disabled=busy;el('ball').classList.toggle('hot',!!v);el('ball').classList.toggle('thinking',!!busy&&!v);if(v&&!tm){el('clock').textContent='00:00';let a=Date.now();tm=setInterval(()=>{let t=Math.floor((Date.now()-a)/1000);el('clock').textContent=[Math.floor(t/60),t%60].map(k=>String(k).padStart(2,'0')).join(':')},500)}if(!v&&tm){clearInterval(tm);tm=null}}
