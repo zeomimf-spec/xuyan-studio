@@ -236,6 +236,20 @@ header b:before{height:24px;width:24px;color:#2455e9}
 #gate #unlock{min-height:48px}
 #project:not(.opened) #followBoard,#followBoard[hidden],#pinBar[hidden],#followBox[hidden],#matches[hidden],#followForm[hidden],#workExport[hidden]{display:none!important}
 #followBoard,#followBox{padding:18px;border:1px solid #e2eafe;border-radius:20px;background:linear-gradient(132deg,#fff,#eef5ff);overflow-wrap:anywhere;margin:14px 0}
+#project:not(.opened) #radar,#radar[hidden]{display:none!important}
+#radar{margin:14px 0;border:1px solid #dae6ff;border-radius:20px;padding:18px;background:linear-gradient(135deg,#edf5ff,#fff 75%);overflow-wrap:anywhere;color:#183361}
+#radar summary{font-size:17px;font-weight:650;cursor:pointer}
+#radar summary span{font-size:13px;color:#185de4;margin-left:8px}
+#radar .rRow{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:12px 0}
+#radar input{flex:1;min-width:0;margin:0}
+#radar button{margin:0;width:auto;font-size:14px;white-space:nowrap}
+#radar .rTags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#radar .rTags button{padding:8px 12px;border-radius:24px;color:#26508b;background:#e6efff}
+#radar .rTags .active{background:#215ff6;color:white}
+#radar .rBar{height:6px;background:#e1eafe;margin:10px 0;border-radius:8px}
+#radar .rBar div{background:#215ff6;height:100%;border-radius:8px}
+#radar .rQuote{border-bottom:1px solid #dfeaff;padding:12px 0}
+#radar p{line-height:1.65;margin:8px 0}
 #followBoard summary{cursor:pointer;font-size:17px;font-weight:650}
 #workCounts{display:inline-block;margin-left:16px;color:#2954bd;font-size:14px}
 #workRows>div{border-top:1px solid #d9e3f6;padding:14px 0;margin-top:10px}
@@ -269,6 +283,10 @@ header b:before{height:24px;width:24px;color:#2455e9}
 </form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
 <header><b>智灵伴析</b><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">AI 设置</button></nav></header>
 <section id="project"><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar b0"></div><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div></div></div></div></button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
+<details id="radar"><summary>需求雷达 <span>跨访谈分析</span></summary>
+<div class="rRow"><small id="rMeta"></small><button id="rDemo">看示例</button></div>
+<form id="rFind" class="rRow"><input id="rInput" maxlength="60" placeholder="输入主题或同义词，用空格分开"><button class="go">分析</button></form>
+<div id="rResult"></div></details>
 <details id="followBoard"><summary>访谈跟进<span id="workCounts"></span></summary><div id="workRows"></div><button id="copyWork" class="go">复制项目跟进清单</button><textarea id="workExport" hidden readonly></textarea></details><div class="two" id="info"><div class="panel"><small>项目概览</small><input id="pn" placeholder="项目名称" maxlength="60"><input id="goal" placeholder="业务目标，例如到店等待 ≤ 3 分钟"><div class="row"><select id="phase" class="wide"><option>需求调研</option><option>方案评审</option><option>开发中</option><option>验收中</option><option>已上线</option></select><strong id="percent"></strong></div><input id="pct" type="range" min="0" max="100"><div id="members"></div><div class="row"><button id="store">保存项目</button><button id="park">归档</button><button id="trash">删除</button></div></div>
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
@@ -650,7 +668,105 @@ function suggestLines(){
   b.onclick=()=>taskEdit(line)
  }
 }
+// Topic coverage is counted by interview, never by sentence or person.
+function demandRadar(items,group,query='',demo=false,filter='',limit=6){
+ const samples=['店长｜商圈店','店员｜社区店','运营｜区域'].map((title,i)=>({title,id:String(i),group,raw:[
+ '高峰期排队太久，顾客等不及就走了。希望能预约取餐。预约取餐最好能限制每个时段的单量。',
+ '等餐特别慢，希望支持提前点单。小票容易漏打。',
+ '不建议开放预约取餐，担心集中到店。小票经常丢失。'][i]}))
+ const rows=(demo?samples:items).filter(x=>x.group===group&&!x.folder&&x.raw?.trim())
+ const groups=['预约取餐 预约 预订 预定 提前点单','等待时间 排队 等餐 等待 等太久','小票 打印 漏打','优惠券 用券 券包 核销','退款 退单 退钱','支付 付款 收款','库存 缺货 售罄','配送 外卖 骑手','通知 提醒 消息推送','登录 登陆 验证码','录音 麦克风 收音','转写 转文字 听写','同步 云端 备份','权限 授权','导出 下载','搜索 查找 检索','审批 审核','性能 卡顿 闪退 加载','报表 看板','价格 定价 收费','订单 下单','会员 积分','培训 上手','数据安全 隐私 泄露']
+ const topics=groups.map(x=>x.split(' ')),units=[]
+ const terms=query.trim().split(/[\s,，、]+/).filter(Boolean).slice(0,8)
+ for(const x of rows){
+  for(const quote of new Set(x.raw.split(/[^\S\n]*[\n\r]+|[。！？；!?;]+/).map(v=>v.trim()).filter(Boolean))){
+   units.push({x,quote,low:quote.toLowerCase()})
+   const m=quote.match(/(?:希望|需要|建议|想要)(?:可以|能够|支持|增加|新增|提供|能|有)?([一-龥a-zA-Z0-9]{2,10})(?:[，,]|$)/)
+   if(m&&topics.length<80&&!topics.some(t=>t.some(k=>m[1].includes(k))))topics.push([m[1]])
+  }
+ }
+ const candidates=topics.map(keys=>{
+  const seen=new Set()
+  for(const u of units)if(!seen.has(u.x.id)&&keys.some(k=>u.low.includes(k.toLowerCase())))seen.add(u.x.id)
+  return {name:keys[0],n:seen.size,keys}
+ }).filter(t=>t.n).sort((a,b)=>b.n-a.n).slice(0,5)
+ const chosen=candidates.find(t=>t.name===query.trim())
+ const keys=chosen?.keys||(terms.length?terms:candidates[0]?.keys||[])
+ const name=chosen?.name||(terms.length?terms.join(' / '):candidates[0]?.name||'')
+ const found=[],seen=new Set(),kinds=['诉求','阻力','痛点','提及']
+ for(const {x,quote,low} of units){
+  if(!keys.some(k=>low.includes(k.toLowerCase())))continue
+  const kind=/不建议|不需要|不希望|没必要|反对|担心|不愿|不支持|顾虑|风险/.test(quote)?'阻力':/希望|需要|建议|想要|最好|期待|能否|能不能/.test(quote)?'诉求':/太久|慢|漏|丢失|麻烦|无法|不便|困难|经常|繁琐|失败|太贵|卡顿|缺少|容易|不够/.test(quote)?'痛点':'提及'
+  seen.add(x.id)
+  found.push({id:x.id,title:x.title||'未命名访谈',kind,quote,excerpt:quote.length>320?quote.slice(0,320)+'…':quote})
+ }
+ const counts=kinds.map(label=>({label,n:new Set(found.filter(r=>r.kind===label).map(r=>r.id)).size}))
+ const mixed=counts[0].n&&counts[1].n
+ const lead=!rows.length?'等待访谈原文':!name?'输入一个想验证的主题':!seen.size?'未找到匹配原句':mixed?'诉求与顾虑并存':seen.size===1?'仅一场提及，建议补访':seen.size+' 场共同提及'
+ const question='关于「'+name+'」，'+(mixed?'什么情况下你愿意使用？哪些情况会让你放弃？':counts[2].n?'上一次遇到这个问题时，你怎么解决？花了多久？':'上一次接触它是什么时候？如果没有它会怎样？')
+ const summary=(demo?'示例 · ':'')+name+' · '+seen.size+'/'+rows.length+' 场提及'
+ const filtered=found.filter(x=>!filter||x.kind===filter)
+ const report=[summary,lead,counts.map(x=>x.label+' '+x.n+' 场').join(' ｜ '),'按进行中有原文的访谈去重，分类可重叠。规则初筛，请核对。','建议追问：'+question,...found.map(x=>'【'+x.kind+'】'+x.title+'「'+x.quote+'」')].join('\n\n')
+ return {name,summary,lead,question,counts,topics:candidates.map(({name,n})=>({name,n})),total:rows.length,hits:seen.size,pct:Math.round(seen.size*100/(rows.length||1)),filter,more:filtered.length>limit,lines:filtered.slice(0,limit).map(({quote,...r})=>r),report}
+}
+let rDemo=false,rQuery='',rFilter='',rLimit=6
+function resetRadar(){
+ el('radar').open=false
+ el('rResult').replaceChildren()
+ rDemo=false;rQuery='';rFilter='';rLimit=6;el('rInput').value=''
+}
+function changeTopic(q){
+ rQuery=q;rFilter='';rLimit=6;el('rInput').value=q;drawRadar()
+}
+el('radar').ontoggle=drawRadar
+el('rDemo').onclick=()=>{rDemo=!rDemo;changeTopic('')}
+el('rFind').onsubmit=e=>{e.preventDefault();changeTopic(field('rInput'))}
+function drawRadar(){
+ if(!g||!el('radar').open||g.folder)return
+ const r=demandRadar(items,g.id,rQuery,rDemo,rFilter,rLimit)
+ const host=el('rResult')
+ host.replaceChildren()
+ el('rMeta').textContent=rDemo?'示例 · 不计入项目':'进行中 · '+r.total+' 场有原文'
+ el('rDemo').textContent=rDemo?'返回项目':'看示例'
+ function box(c,parent=host){const d=node('div','',parent);d.className=c;return d}
+ function btn(parent,title,fn,style=''){const b=node('button',title,parent);b.type='button';b.onclick=fn;b.className=style}
+ const tags=box('rTags')
+ r.topics.forEach(t=>btn(tags,t.name+' · '+t.n,()=>changeTopic(t.name),t.name===r.name?'active':''))
+ node('h3',r.lead,host)
+ if(!r.total)node('p','添加访谈原文，或点「看示例」体验分析。',host)
+ if(!r.hits)return
+ node('strong',r.summary,host)
+ box('',box('rBar')).style.width=r.pct+'%'
+ node('small','按场去重 · 本地规则初筛，分类可重叠。点分类筛选，再点取消。',host)
+ const kinds=box('rTags')
+ r.counts.forEach(t=>btn(kinds,t.label+' '+t.n,()=>{rFilter=t.label===rFilter?'':t.label;rLimit=6;drawRadar()},t.label===rFilter?'active':''))
+ if(!r.lines.length)node('p','此分类暂无原句',host)
+ for(const u of r.lines){
+  const card=box('rQuote')
+  node('small',u.kind+' · '+u.title,card)
+  node('p',u.excerpt,card)
+  if(rDemo)continue
+  const actions=box('rRow',card)
+  function open(task){
+   const x=items.find(x=>x.id===u.id&&x.group===g.id&&!x.folder)
+   const quote=u.excerpt.slice(0,320)
+   if(busy||!x||!x.raw.includes(quote))return msg('请稍后重新分析')
+   select(x)
+   if(task){taskEdit({quote,kind:'待确认'});el('taskText').value=r.question}
+   else{const a=el('raw'),i=x.raw.indexOf(quote);a.focus();a.setSelectionRange(i,i+quote.length);a.scrollIntoView({block:'center'})}
+  }
+  btn(actions,'回看访谈',()=>open(false))
+  btn(actions,'追问并跟进',()=>open(true))
+ }
+ if(r.more)btn(host,'更多原句',()=>{rLimit+=6;drawRadar()})
+ node('p','建议追问 · '+r.question,host)
+ btn(host,'复制完整主题简报',async()=>{
+  try{await navigator.clipboard.writeText(r.report);msg('已复制主题简报')}
+  catch{const a=node('textarea','',host);a.value=r.report;a.select()}
+ },'go')
+}
 function drawBoard(){
+ el('radar').hidden=!!g?.folder;drawRadar()
  if(!g)return
  const board=interviewKit.board(items,g.id),host=el('workRows')
  el('followBoard').hidden=!!g.folder
@@ -710,7 +826,7 @@ function meta(){clearTimeout(followTimer);followTimer=setTimeout(()=>{if(!el('fo
 function update(){p.rev=uid();p.time=Date.now();if(g&&stage===0&&document.activeElement!==el('raw')&&document.activeElement!==el('title'))flow();if(persist())msg('已保存到此浏览器 · '+new Date().toLocaleTimeString());meta();cards()}
 function select(x){if(busy)return msg('请先完成当前操作');p=x;for(const id of ['title','raw','doc'])el(id).value=p[id];el('folder').selectedIndex=p.folder;el('archive').textContent=p.folder?'恢复访谈':'归档访谈';el('danger').textContent=p.folder===2?'永久删除':'删除访谈';closeTask();meta();suggestLines();drawBoard();audioLoad()}
 function add(x){if(busy)return;x.group=g?.id;items.push(x);el('search').value='';select(x);update()}
-for(const id of ['title','raw','doc'])el(id).oninput=()=>{p[id]=field(id);if(id==='raw'&&p.doc)p.stale=true;update()}
+for(const id of ['title','raw','doc'])el(id).oninput=()=>{p[id]=field(id);if(id==='raw'){el('matches').replaceChildren();el('rResult').replaceChildren()}if(id==='raw'&&p.doc)p.stale=true;update()}
 on('add',()=>add(fresh()));el('raw').onblur=()=>{if(stage===0)flow()};el('search').oninput=el('folder').onchange=list
 on('sample',()=>add(fresh('早餐预约 · 示例','运营希望到店等待不超过3分钟。产品建议每半小时20单，店长反馈只能做15单。首期只支持自取。研发周五提供接口清单。')))
 on('archive',()=>{if(!busy){p.folder=p.folder?0:1;update();select(p)}})
@@ -914,7 +1030,7 @@ node('strong',z.name,btn)
 node('span',el('phase').options[z.phase].text+'　·　'+xs.length+' 次访谈　·　'+xs.filter(a=>a.doc).length+' 份结果',btn)
 node('small',z.pct+'%',btn)}
 if(!el('cards').children.length)node('small','此处暂时没有项目',el('cards'))}
-function choose(z){if(busy)return;if(g!==z)el('followBoard').open=false;g=z;el('info').hidden=!z;el('info').style.display=z?'grid':'none';if(z)el('bucket').selectedIndex=z.folder;cards();flow();document.querySelector('main').hidden=!z||el('project').hidden;if(!z)return
+function choose(z){if(busy)return;if(g!==z){resetRadar();el('followBoard').open=false};g=z;el('info').hidden=!z;el('info').style.display=z?'grid':'none';if(z)el('bucket').selectedIndex=z.folder;cards();flow();document.querySelector('main').hidden=!z||el('project').hidden;if(!z)return
 el('pn').value=z.name;el('goal').value=z.goal;el('pct').value=z.pct;el('pct').oninput();el('phase').selectedIndex=z.phase;el('capture').disabled=!!z.folder;el('note').value=''
 el('members').replaceChildren();el('team').textContent=teamOf(z).join('　/　')
 for(let m of book.members){let l=node('label','',el('members')),c=node('input','',l);c.type='checkbox';c.value=m.id;c.checked=z.ids.includes(m.id);node('span',m.name+' · '+m.role,l)}
