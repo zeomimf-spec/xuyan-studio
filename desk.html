@@ -429,7 +429,16 @@ function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
   return r
  }
  const copy=v=>JSON.parse(JSON.stringify(v))
+ function removeDeleted(doc,extra=[]){
+  const ids=new Set([...(doc.book.removedProjects||[]),...extra])
+  if(!ids.size)return ids
+  doc.book.removedProjects=[...ids]
+  doc.book.groups=doc.book.groups.filter(g=>!ids.has(g.id))
+  doc.items=doc.items.filter(x=>!ids.has(x.group))
+  return ids
+ }
  function normalize(doc){
+  removeDeleted(doc)
   for(const g of doc.book.groups){
    if(g.flow){const f=g.flow
     f.metrics||=[];f.fields||={};f.reviews||={};f.tasks||=[]
@@ -463,9 +472,11 @@ function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
   if(dirty){
    const mine=local()
    if(JSON.stringify(strip(mine))!==JSON.stringify(strip(remote))){
+    const removed=removeDeleted(remote,mine.book.removedProjects)
     const suffix='-copy-'+Date.now().toString(36)
     for(const m of mine.book.members)if(!remote.book.members.some(a=>a.id===m.id))remote.book.members.push(m)
     for(const g of mine.book.groups){
+     if(removed.has(g.id))continue
      const list=mine.items.filter(x=>x.group===g.id),other=remote.book.groups.find(a=>a.id===g.id)
      if(other&&JSON.stringify(other)===JSON.stringify(g)&&JSON.stringify(strip({items:list}))===JSON.stringify(strip({items:remote.items.filter(x=>x.group===g.id)})))continue
      const id=g.id+suffix
@@ -1656,7 +1667,7 @@ window.addEventListener('online',()=>cloud.flush())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||cloud.pending())cloud.flush()})
 window.addEventListener('pagehide',()=>{clearInterval(autoTimer);cloud.stop()})
 
-document.querySelector('header').after(el('msg'));attach();if(!groups.length){group('我的首个项目');saveBook()}people();choose(groups.find(z=>z.id===window.localStorage.getItem(lastKey)&&!z.folder)||groups[0]);tab('projects');desktopLayout()
+document.querySelector('header').after(el('msg'));attach();if(!groups.length&&!book.removedProjects?.length&& !stamp){group('我的首个项目');saveBook()}people();choose(groups.find(z=>z.id===window.localStorage.getItem(lastKey)&&!z.folder)||groups[0]);tab('projects');desktopLayout()
 on('logout',async()=>{
  if(busy||stop)return msg('请先完成当前操作')
  end()
