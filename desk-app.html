@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.16.2-web"><title>智灵伴析 · 个人与工作空间</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.16.3-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#20243a;font:15px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#fff;padding:16px 4%;border-bottom:1px solid #e7e8ef}b{font-size:19px}header b:before{content:'❚❙❘';color:#6355ce;margin-right:12px}small,a,#msg{font-size:13px;color:#696d86}button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;border:0;padding:9px 14px;border-radius:11px;background:#eff0fa;color:#50499a;text-decoration:none;font-weight:550}button:hover{filter:brightness(.96)}button:disabled{opacity:.55}.go{background:#594ac9;color:white}main{max-width:1550px;margin:24px auto;display:grid;grid-template-columns:245px 1fr 1fr;gap:18px;padding:0 3%}article,aside,dialog{min-width:0;background:white;border:1px solid #e8e9f0;border-radius:21px;padding:20px;box-shadow:0 6px 25px #24266205}dialog{width:min(440px,95vw);color:inherit}dialog::backdrop{background:#13123066}h3{margin:0 0 16px}textarea,input,select{width:100%;padding:12px;border:1px solid #e5e6ef;border-radius:12px;background:#fafbfe;outline-color:#6655cc}textarea{line-height:1.85;resize:vertical;height:50vh;margin:14px 0}#title{padding:8px 0;font-weight:bold;font-size:22px;background:white;border:0}#list{max-height:58vh;overflow:auto}#list button{display:block;text-align:left;width:100%;background:white;color:#323249;margin-top:6px;overflow-wrap:anywhere}#list .sel{background:#efedff;color:#594ac9}#list small{display:block;font-weight:400}#msg{max-width:1550px;margin:16px auto -10px;padding:0 4%;color:#595191}#rec{background:#ffedea;color:#b02b37}#doc{height:57vh;background:#fff}audio{width:100%}#draft{color:#685aca}#status{overflow-wrap:anywhere}#add{width:100%;margin-bottom:14px}header nav{margin-left:auto}.row{margin-top:10px}#danger{color:#a03946;background:white}#folder{width:auto;margin:9px 0;font-size:14px}#pairCode{letter-spacing:1px}#busy{color:#b52d43}#links{margin-top:18px}
 @media(max-width:1030px){main{grid-template-columns:215px 1fr}#result{grid-column:2}}@media(max-width:720px){main{display:block}article,aside{margin-bottom:12px;padding:15px}#list{display:flex;max-height:100px}#list button{min-width:150px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header nav{margin:0}button,a{padding:8px 10px;font-size:14px}#add,#search{width:48%;margin:0}textarea{height:36vh}#doc{height:45vh}#folder{padding:6px}}
@@ -402,7 +402,15 @@ body.inPersonal header nav{display:none}
 #sayForm{width:min(740px,100%);margin:auto}
 .composer{padding:12px 13px 12px 21px;background:#ffffffed;box-shadow:0 10px 40px #395c9920;border:1px solid #dae5fa;border-radius:25px}
 .composer:focus-within{border-color:#91b6fe}
-#sayInput{flex:1;min-width:0;resize:none;font:16px/24px system-ui;min-height:26px;max-height:96px;height:26px;background:none;outline:none;box-shadow:none;border:0;padding:0;margin:0;color:#172a50}
+.sayField{position:relative;flex:1;min-width:0;cursor:text}
+#sayInput,#sayHint{font:400 16px/24px system-ui;letter-spacing:normal;text-align:left}
+#sayInput{display:block;box-sizing:border-box;width:100%;resize:none;min-height:24px;max-height:96px;height:24px;background:transparent;outline:none;box-shadow:none;border:0;border-radius:0;padding:0 2px;margin:0;color:#172a50;caret-color:#175ce3;overflow-y:auto}
+#sayInput::placeholder{color:transparent;opacity:0}
+#sayHint{display:none;position:absolute;inset:0 2px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;color:#748199}
+#sayInput:placeholder-shown+#sayHint{display:block}
+#sayInput:focus:placeholder-shown+#sayHint{left:8px}
+#sendPersonal{flex-shrink:0}
+@media(forced-colors:active){#sayHint{color:GrayText}#sayInput{caret-color:CanvasText}}
 #sendPersonal{height:40px;min-height:40px;width:40px;display:grid;place-items:center;border:0;border-radius:50%;background:#245fec;color:#fff;padding:0;cursor:pointer}
 #sendPersonal:disabled{opacity:.38}
 .chatFoot{justify-content:space-between;color:#647493;font-size:12px;padding:7px 8px 0}
@@ -550,7 +558,7 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
    <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#587297" hidden>天气数据 · Open-Meteo</a><button id="memoryNotice" hidden></button>
   </div>
   <form id="sayForm">
-   <div class="composer"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+   <div class="composer"><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
    <div class="chatFoot"><button type="button" id="chatService">对话服务</button><span id="talkSync" role="status"></span><span>Enter 发送 · Shift + Enter 换行</span></div>
   </form>
  </div>
@@ -2207,7 +2215,21 @@ function contour(form,t,seed=0){
   if(p!==state()&&!persistTalk({...p,contextAfter:stamp()}))return
   editing=false;show('');reply(greeting(book))
  }
- input.oninput=()=>{input.style.height='26px';input.style.height=Math.min(96,input.scrollHeight)+'px';el('sendPersonal').disabled=sending||!input.value.trim()}
+ el('sayHint').textContent=input.placeholder
+ function fitMessage(){
+  if(!input.clientWidth)return
+  const scroll=input.scrollTop
+  input.style.height='24px'
+  const height=input.value?Math.min(96,input.scrollHeight):24
+  input.style.height=height+'px'
+  input.scrollTop=height<96?0:input.selectionEnd===input.value.length?input.scrollHeight:scroll
+ }
+ input.oninput=()=>{fitMessage();el('sendPersonal').disabled=sending||!input.value.trim()}
+ let lastWidth=0
+ if(window.ResizeObserver)new ResizeObserver(([entry])=>{
+  if(entry.contentRect.width!==lastWidth){lastWidth=entry.contentRect.width;fitMessage()}
+ }).observe(input)
+ el('sayForm').querySelector('.composer').addEventListener('click',e=>{if(e.target===e.currentTarget)input.focus()})
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();el('sayForm').requestSubmit()}}
  document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'&&!document.querySelector('dialog[open]'))show('')})
  document.addEventListener('visibilitychange',()=>{
