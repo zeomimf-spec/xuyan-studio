@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.15.0-web"><title>智灵伴析 · 个人与工作空间</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.16.0-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#20243a;font:15px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#fff;padding:16px 4%;border-bottom:1px solid #e7e8ef}b{font-size:19px}header b:before{content:'❚❙❘';color:#6355ce;margin-right:12px}small,a,#msg{font-size:13px;color:#696d86}button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;border:0;padding:9px 14px;border-radius:11px;background:#eff0fa;color:#50499a;text-decoration:none;font-weight:550}button:hover{filter:brightness(.96)}button:disabled{opacity:.55}.go{background:#594ac9;color:white}main{max-width:1550px;margin:24px auto;display:grid;grid-template-columns:245px 1fr 1fr;gap:18px;padding:0 3%}article,aside,dialog{min-width:0;background:white;border:1px solid #e8e9f0;border-radius:21px;padding:20px;box-shadow:0 6px 25px #24266205}dialog{width:min(440px,95vw);color:inherit}dialog::backdrop{background:#13123066}h3{margin:0 0 16px}textarea,input,select{width:100%;padding:12px;border:1px solid #e5e6ef;border-radius:12px;background:#fafbfe;outline-color:#6655cc}textarea{line-height:1.85;resize:vertical;height:50vh;margin:14px 0}#title{padding:8px 0;font-weight:bold;font-size:22px;background:white;border:0}#list{max-height:58vh;overflow:auto}#list button{display:block;text-align:left;width:100%;background:white;color:#323249;margin-top:6px;overflow-wrap:anywhere}#list .sel{background:#efedff;color:#594ac9}#list small{display:block;font-weight:400}#msg{max-width:1550px;margin:16px auto -10px;padding:0 4%;color:#595191}#rec{background:#ffedea;color:#b02b37}#doc{height:57vh;background:#fff}audio{width:100%}#draft{color:#685aca}#status{overflow-wrap:anywhere}#add{width:100%;margin-bottom:14px}header nav{margin-left:auto}.row{margin-top:10px}#danger{color:#a03946;background:white}#folder{width:auto;margin:9px 0;font-size:14px}#pairCode{letter-spacing:1px}#busy{color:#b52d43}#links{margin-top:18px}
 @media(max-width:1030px){main{grid-template-columns:215px 1fr}#result{grid-column:2}}@media(max-width:720px){main{display:block}article,aside{margin-bottom:12px;padding:15px}#list{display:flex;max-height:100px}#list button{min-width:150px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header nav{margin:0}button,a{padding:8px 10px;font-size:14px}#add,#search{width:48%;margin:0}textarea{height:36vh}#doc{height:45vh}#folder{padding:6px}}
@@ -424,58 +424,56 @@ body.inPersonal header nav{display:none}
 @media(max-width:980px){#chatPanel{position:absolute;inset:0 0 0 auto;width:min(440px,100%);z-index:8;box-shadow:-10px 0 50px #192e541a;background:white}#pcCompanion{padding:12px 16px}#personalNav{gap:0}#personalNav button{padding:8px;font-size:13px}#modeBrand{gap:4px}#modeBrand b,.chatFoot span:last-child{display:none}}
 @media(max-height:620px){#talkCenter{gap:5px}#personalDesk #pcCompanion #chatOrb{width:18vh;margin-bottom:4px}#answerText{max-height:20vh;font-size:16px}#pcCompanion{padding-block:6px}}
 
-/* Only explicitly selected personal shapes may use polygon clipping.
-   The recording and project orbs retain their independent blue surface. */
-#chatOrb .orb.living.form-circle .soul,#chatOrb .orb.living.form-circle .aura,#chatOrb .orb.living.form-circle .aurora{border-radius:50%;transition-property:transform,opacity}
-#chatOrb .orb.living.form-circle .plume,#chatOrb .orb.living.form-circle .aura:after,#chatOrb .orb.living.form-circle .aurora:before{border-radius:47% 53% 48% 52%;transition-property:transform}
-#chatOrb .orb.living.form-circle .petal,#chatOrb .orb.living.form-circle .aura:before,#chatOrb .orb.living.form-circle .aurora:after{border-radius:54% 46% 53% 47%;transition-property:transform}
-#chatOrb .orb.living.form-circle .soul{left:4%;top:4%;width:92%;height:92%;background:radial-gradient(circle at 48% 48%,var(--core) 12%,var(--edge) 56%,var(--light) 75%);box-shadow:0 6px 18px #4858f22e,inset 0 0 10px var(--light)}
-#chatOrb .orb.living.form-circle .gaze{left:29%;width:41%;top:32%}
-#chatOrb .orb.living.form-circle.hot .gaze{top:24%}
-#chatOrb .orb.living.form-circle .plume{background:radial-gradient(ellipse at 48% 52%,transparent 43%,var(--light) 69%,white 79%);opacity:.83}
-#chatOrb .orb.living.form-circle .petal{background:radial-gradient(ellipse at 54% 45%,transparent 46%,var(--accent) 69%,white 79%);opacity:.8}
-#chatOrb .orb.living.form-circle .eye{box-shadow:0 0 5px var(--light),0 0 12px #81faff80}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora{border-radius:50%;transition-property:transform,opacity}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .plume,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora:before{border-radius:47% 53% 48% 52%;transition-property:transform}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .petal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura:before,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora:after{border-radius:54% 46% 53% 47%;transition-property:transform}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .soul{left:4%;top:4%;width:92%;height:92%;background:radial-gradient(circle at 48% 48%,var(--core) 12%,var(--edge) 56%,var(--light) 75%);box-shadow:0 6px 18px #4858f22e,inset 0 0 10px var(--light)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .gaze{left:29%;width:41%;top:32%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle.hot .gaze{top:24%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .plume{background:radial-gradient(ellipse at 48% 52%,transparent 43%,var(--light) 69%,white 79%);opacity:.83}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .petal{background:radial-gradient(ellipse at 54% 45%,transparent 46%,var(--accent) 69%,white 79%);opacity:.8}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .eye{box-shadow:0 0 5px var(--light),0 0 12px #81faff80}
 /* Separate sibling planes. Only the face clips its own internal light. */
-#chatOrb .orb .film{display:none;pointer-events:none;position:absolute}
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex){overflow:visible;filter:drop-shadow(0 3px 6px #394d9c38)}
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .film,#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .soul{
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .film{display:none;pointer-events:none;position:absolute}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex){overflow:visible;filter:drop-shadow(0 3px 6px #394d9c38)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .film,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .soul{
  display:block;box-shadow:none;border-radius:0;
  -webkit-clip-path:var(--outline);clip-path:var(--outline);
  transition:clip-path var(--obodyTime,560ms) linear,transform var(--obodyTime,560ms) linear
 }
-#chatOrb .orb .farFilm{inset:-1%;transform:var(--farFilm,rotate(30deg));background:linear-gradient(143deg,var(--light) 12%,var(--edge) 55%,var(--accent));opacity:.70}
-#chatOrb .orb .midFilm{inset:1%;transform:var(--midFilm,rotate(-17deg));background:linear-gradient(35deg,var(--light),var(--edge) 52%,var(--accent) 90%);opacity:.78}
-#chatOrb .orb .nearFilm{inset:3%;transform:var(--nearFilm,rotate(9deg));background:linear-gradient(145deg,var(--accent),var(--light) 62%,var(--edge));opacity:.84}
-#chatOrb .orb .film:before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#ffffffa6,transparent 28%,transparent 74%,#ffffff66)}
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .soul{
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .farFilm{inset:-1%;transform:var(--farFilm,rotate(30deg));background:linear-gradient(143deg,var(--light) 12%,var(--edge) 55%,var(--accent));opacity:.70}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .midFilm{inset:1%;transform:var(--midFilm,rotate(-17deg));background:linear-gradient(35deg,var(--light),var(--edge) 52%,var(--accent) 90%);opacity:.78}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .nearFilm{inset:3%;transform:var(--nearFilm,rotate(9deg));background:linear-gradient(145deg,var(--accent),var(--light) 62%,var(--edge));opacity:.84}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .film:before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#ffffffa6,transparent 28%,transparent 74%,#ffffff66)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .soul{
  left:7%;top:7%;width:86%;height:86%;overflow:hidden;
  background:radial-gradient(ellipse at 48% 47%,var(--core) 13%,var(--edge) 54%,var(--light) 77%)
 }
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .aura{inset:-13%;opacity:.74}
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .plume{opacity:.74}
-#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .aura:after,#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .plume:before{display:none}
-@media(prefers-reduced-motion:reduce){#chatOrb .orb.living:is(.form-square,.form-star,.form-hex) .film{transition:none;transform:none}}
-#chatOrb .orb.living .focus{z-index:3}
-#chatOrb .orb.living.form-star .focus{left:23%;top:23%;width:54%;height:54%}
-#chatOrb .orb.living.form-star .gaze{left:27%;width:46%;height:30%;top:38%}
-#chatOrb .orb.living.form-star.hot .gaze,#chatOrb .orb.living.form-star.still .gaze{top:31%;left:30%;width:40%;height:25%}
-#chatOrb .orb.living.form-star .signal,#chatOrb .orb.living.form-star.tracking.hot .signal{left:32%;width:36%;top:56%;height:14%}
-#chatOrb .orb.living.form-hex .focus{inset:8%;width:84%;height:84%}
-#chatOrb .orb.living.thinking .soul{transform:none}
-#chatOrb .orb.living .ornament{position:absolute;z-index:5;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;top:var(--crest,6%);transition:top var(--obodyTime,560ms) linear,transform var(--obodyTime,560ms) linear;transform-origin:50% 88%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .aura{inset:-13%;opacity:.74}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .plume{opacity:.74}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .plume:before{display:none}
+@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .film{transition:none;transform:none}}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .focus{z-index:3}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .focus{left:23%;top:23%;width:54%;height:54%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .gaze{left:27%;width:46%;height:30%;top:38%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.hot .gaze,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.still .gaze{top:31%;left:30%;width:40%;height:25%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .signal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.tracking.hot .signal{left:32%;width:36%;top:56%;height:14%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-hex .focus{inset:8%;width:84%;height:84%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .soul{transform:none}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament{position:absolute;z-index:5;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;top:var(--crest,6%);transition:top var(--obodyTime,560ms) linear,transform var(--obodyTime,560ms) linear;transform-origin:50% 88%}
 .ornament.gala{width:55%;height:46%;left:36%;transform:translateY(-63%) rotate(calc(14deg + var(--bank,0deg)))}
 .ornament.silk{width:74%;height:51%;left:11%;transform:translateY(-44%) rotate(calc(-7deg + var(--bank,0deg)))}
 .ornament.jadeMoon{width:75%;height:47%;left:13%;transform:translateY(-33%) rotate(var(--bank,0deg))}
 .form-star .ornament.gala{left:23%;transform:translateY(-49%) rotate(calc(-8deg + var(--bank,0deg)))}
 .form-star .ornament.silk{transform:translateY(-25%) rotate(var(--bank,0deg))}
 .form-star .ornament.jadeMoon{transform:translateY(-12%) rotate(var(--bank,0deg))}
-#chatOrb .orb.living .ornament.shades{top:31%;left:10%;width:80%;height:35%;transform:rotate(-4deg)}
-#chatOrb .orb.living.form-star .ornament.shades{left:21%;top:39%;width:58%;height:26%}
-#chatOrb .orb.living.hot .ornament.shades{top:20%}
-#chatOrb .orb.living.hot.form-star .ornament.shades{top:30%}
-#chatOrb .orb.living.thinking .orbit{display:none}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament.shades{top:31%;left:10%;width:80%;height:35%;transform:rotate(-4deg)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .ornament.shades{left:21%;top:39%;width:58%;height:26%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.hot .ornament.shades{top:20%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.hot.form-star .ornament.shades{top:30%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .orbit{display:none}
 
-@media(prefers-reduced-motion:reduce){#chatOrb .orb.living .soul,#chatOrb .orb.living .ornament{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament{transition:none}}
 /* Ornaments */
 .ornament.gala{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20130%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22i%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23514999%22%2F%3E%3Cstop%20offset%3D%220.167%22%20stop-color%3D%22%2387dff8%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23efffff%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%238581df%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23e4c8fa%22%2F%3E%3Cstop%20offset%3D%220.833%22%20stop-color%3D%22%23f6ffff%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%235271bf%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22n%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23111d48%22%2F%3E%3Cstop%20offset%3D%220.250%22%20stop-color%3D%22%23324582%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23162557%22%2F%3E%3Cstop%20offset%3D%220.750%22%20stop-color%3D%22%23445a94%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%230b1133%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23639efa%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23d2fafa%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23a696ff%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%236462ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%22104%22%20rx%3D%2276%22%20ry%3D%2219%22%20fill%3D%22%23142152%22%20opacity%3D%22.38%22%2F%3E%3Cpath%20d%3D%22M4%2098Q10%2078%2080%2078T156%2098V103Q155%20120%2080%20120T4%20103Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2298%22%20rx%3D%2276%22%20ry%3D%2218%22%20fill%3D%22url%28%23n%29%22%20stroke%3D%22url%28%23i%29%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M27%2022Q39%2069%2034%2095Q80%20111%20126%2095Q121%2069%20133%2022Z%22%20fill%3D%22url%28%23n%29%22%20stroke%3D%22url%28%23i%29%22%20stroke-width%3D%222%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2222%22%20rx%3D%2253%22%20ry%3D%2213%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2222%22%20rx%3D%2249%22%20ry%3D%2210%22%20fill%3D%22%23252c5e%22%2F%3E%3Cpath%20d%3D%22M39%2034L47%2071L60%2074L56%2037Z%22%20fill%3D%22%23b7d9ff%22%20opacity%3D%22.24%22%2F%3E%3Cpath%20d%3D%22M34%2075Q80%2089%20126%2075L126%2094Q80%20110%2034%2094Z%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%23ffffffaa%22%2F%3E%3Cpath%20d%3D%22M102%2059L106%2079L123%2084L106%2089L102%20107L97%2089L82%2084L97%2079Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23ccfaff%22%2F%3E%3Cpath%20d%3D%22M130%201L132%2012L143%2015L132%2018L130%2030L127%2018L116%2015L127%2012Z%22%20fill%3D%22%23f2ffff%22%2F%3E%3C%2Fsvg%3E")}
 .ornament.silk{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20135%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23640b22%22%2F%3E%3Cstop%20offset%3D%220.250%22%20stop-color%3D%22%23ba112c%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23fe4f40%22%2F%3E%3Cstop%20offset%3D%220.750%22%20stop-color%3D%22%23c71123%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%2378091d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22g%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23885019%22%2F%3E%3Cstop%20offset%3D%220.167%22%20stop-color%3D%22%23f4bc59%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23fff9cf%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23b97923%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23f8d574%22%2F%3E%3Cstop%20offset%3D%220.833%22%20stop-color%3D%22%23fffada%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%23bd7315%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22j%22%20cx%3D%22.34%22%20cy%3D%22.24%22%20r%3D%22.78%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23a4ffdf%22%2F%3E%3Cstop%20offset%3D%22.78%22%20stop-color%3D%22%23128d8a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23074152%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22band%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23481020%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%2385232e%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%234e0d1a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2298%22%20cy%3D%2291%22%20rx%3D%2287%22%20ry%3D%2219%22%20fill%3D%22%233e122e%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M15%2083Q18%2025%2097%2020Q176%2023%20181%2083Z%22%20fill%3D%22url%28%23r%29%22%2F%3E%3Cpath%20d%3D%22M97%2021Q51%2024%2046%2080M97%2021Q128%2027%20139%2079M97%2021Q75%2042%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23ffcb65%22%20stroke-width%3D%222%22%20opacity%3D%22.74%22%2F%3E%3Cpath%20d%3D%22M12%2076Q92%2054%20184%2076L181%20100Q100%2082%2014%20100Z%22%20fill%3D%22url%28%23band%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M20%2085Q93%2066%20175%2085%22%20stroke%3D%22%23e6a44c%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2217%22%20r%3D%2213%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%2297%22%20cy%3D%2210%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23fff3c6%22%2F%3E%3Cpath%20d%3D%22M96%2056L121%2077L96%20101L70%2077Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2278%22%20r%3D%2213%22%20fill%3D%22url%28%23j%29%22%20stroke%3D%22%23fff0a9%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M176%2087Q188%2092%20188%20106%22%20stroke%3D%22%23ecba63%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M188%20102L198%20130L176%20129Z%22%20fill%3D%22url%28%23r%29%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22104%22%20r%3D%226%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E")}
@@ -491,10 +489,25 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 #guestNote input{width:auto;min-height:0;display:inline-block;vertical-align:middle;margin:0 6px 0 0}
 .guestDesk #gate{margin-top:5vh}
 @media(max-height:830px){#gate{margin:22px auto;padding:20px 26px}#gate label{margin-top:9px}}
+</style><style>
+#myPhoto,#avatarSample,#photoList .idBadge{padding:0;border:0;overflow:hidden;aspect-ratio:1;min-height:0}
+.picOnly:before,.picOnly:after{display:none}.idBadge img{width:100%;height:100%;object-fit:cover}
+#appearance{grid-column:1;display:flex;align-items:center;text-align:left;gap:10px;padding:16px;background:white;border:1px solid #e6ebf7;border-radius:20px;margin-bottom:14px}
+#appearanceLabel{margin-left:auto;font-size:13px;color:#586987}
+#photoList,#paintList,#shapeList{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+#photoList button,#paintList button,#styleChip,#photoList .idBadge{width:32px;height:32px;min-height:0;padding:0;border:none;border-radius:50%;margin:0!important}
+#defaultPic{float:right}#avatarSample{margin:8px auto}
+#picCrop{display:block;margin:auto;border-radius:50%;touch-action:none;cursor:grab;width:160px}
+#paintList button,#styleChip,.facePreset{background:radial-gradient(circle at 35% 25%,var(--light),var(--edge) 48%,var(--core) 85%)!important;box-shadow:inset -3px 0 6px var(--accent)}
+#photoList [aria-pressed=true],#orbPicker [aria-pressed=true]{outline:2px solid #3766ec;outline-offset:3px}
+#orbPicker{width:min(480px,94vw);text-align:center;padding:24px;border:0;border-radius:24px}
+#styleScene .orb{margin:18px auto 26px;width:148px;height:148px}
+#shapeList button{padding:9px 12px;font-size:14px}
+@media(max-width:520px){#paintList{display:grid;grid-template-columns:repeat(5,32px)}#shapeList{display:grid;grid-template-columns:1fr 1fr}#personalNav button{padding:4px;font-size:12px}#photoList{gap:6px}}
 </style><body class="locked">
 <section id="gate">
 <b>智灵伴析</b><h1 id="authTitle">登录工作台</h1>
-<p>登录后个人档案、会话、项目、访谈、报告和录音将自动同步到你的云端账号。录音前请征得参与者同意。</p>
+<p>登录后个人档案、会话、项目、访谈、报告和录音将自动同步到你的云端账号。管理员可只读查看账号、项目、访谈原文、个人档案与会话。录音前请征得参与者同意。</p>
 <button type="button" id="tryGuest">免登录体验</button>
 <p class="trialHint">体验数据仅存于此浏览器。登录后不会自动导入，清除网站数据将丢失体验内容。</p>
 <form id="authForm">
@@ -503,8 +516,8 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 <label hidden id="repeatLabel">确认密码<input name="repeat" type="password" autocomplete="new-password" maxlength="128" placeholder="再次输入密码"></label>
 <p role="alert" id="feedback"></p>
 <button id="unlock" class="go">登录</button><button type="button" id="toggleAuth">没有账号？注册</button>
-</form><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
-<header><div id="modeBrand"><b>智灵伴析</b><div id="modeSwitch" role="group" aria-label="切换模式"><button type="button" id="workMode" aria-pressed="true">工作</button><button type="button" id="personalMode" aria-pressed="false">个人</button></div></div><div hidden id="personalNav"><button id="openBio">个人档案</button><button id="openLog">会话记录</button></div><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">服务设置</button></nav></header>
+</form><a href="./owner.html" target="_blank" rel="noopener noreferrer" style="display:block;color:#426298;font-size:13px;margin:12px">管理员入口</a><p>本机登录后 24 小时内免登录。共用设备请在使用后退出。</p></section>
+<header><div id="modeBrand"><b>智灵伴析</b><div id="modeSwitch" role="group" aria-label="切换模式"><button type="button" id="workMode" aria-pressed="true">工作</button><button type="button" id="personalMode" aria-pressed="false">个人</button></div></div><div hidden id="personalNav"><button id="stylePersonal">外观</button><button id="openBio">个人档案</button><button id="openLog">会话记录</button></div><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">服务设置</button></nav></header>
 <div id="personalDesk" hidden>
  <div id="pcCompanion">
   <div id="talkCenter">
@@ -540,17 +553,17 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 <section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
 <section id="profile" hidden>
 <div class="identityCard">
-<div class="idBadge" aria-hidden="true"></div>
+<button id="myPhoto" class="idBadge" aria-label="编辑头像"></button>
 <div class="idCopy"><h2 id="displayWho"></h2><span id="displayJob"></span><small id="accountName"></small></div>
 <button id="editMe">编辑</button></div>
-<div id="identityForm" hidden><input id="who" maxlength="32" placeholder="姓名" aria-label="姓名"><input id="job" maxlength="32" placeholder="角色" aria-label="角色"><button id="identity" class="go">保存</button><button id="cancelMe">取消</button></div>
+<div id="identityForm" hidden><button id="defaultPic">恢复默认</button><div id="avatarSample"></div><div hidden id="cropTools"><canvas id="picCrop" width="240" height="240"></canvas><input id="photoZoom" aria-label="缩放头像" type="range" min="1" max="3" step=".02"></div><div id="photoList"></div><label>上传头像<input type="file" id="newPhoto" accept="image/jpeg,image/png,image/webp"></label><input id="who" maxlength="32" placeholder="姓名" aria-label="姓名"><input id="job" maxlength="32" placeholder="角色" aria-label="角色"><button id="cancelMe">取消</button><button id="identity" class="go">保存</button></div><button id="appearance"><span id="styleChip"></span>灵动球外观<span id="appearanceLabel"></span> ›</button>
 <div class="roster"><div class="row"><strong class="wide">项目成员 <small id="memberCount"></small></strong><button id="addMember">添加</button></div>
 <div id="names"></div>
 <div id="memberForm" hidden><input id="person" maxlength="32" placeholder="成员姓名" aria-label="成员姓名"><input id="role" maxlength="32" placeholder="项目角色" aria-label="项目角色"><button class="go" id="personSave">添加成员</button> <button id="reset">取消</button> <button id="remove">移除</button><p>仅用于分工，不授予账号权限。</p></div></div>
 <button id="cloudRefresh" class="syncCard"><span class="syncCopy"><strong>云端同步</strong><small role="status" id="cloudState">连接中…</small></span><span class="syncCmd">立即同步</span></button>
 <button id="preferences">服务设置</button>
 <div id="guestNote" hidden><strong>本机体验</strong><p>登录后进入独立账号空间。再次选择免登录体验，可查看此浏览器保留的数据。</p><label><input id="liveDictation" type="checkbox">允许使用浏览器在线听写</label></div>
-<button id="logout">退出登录</button></section>
+<a href="./owner.html" target="_blank" rel="noopener noreferrer" style="grid-column:1;color:#426298;padding:12px;font-size:14px">管理员入口</a><button id="logout">退出登录</button></section>
 
 <div id="msg" role="status">云端工作台 · 仅同步当前账号的数据</div>
 <main><aside><button id="add" class="go">新增文字访谈</button> <input id="search" placeholder="搜索访谈"><select id="folder"><option>进行中</option><option>归档</option><option>回收站</option></select><div id="list"></div><div class="row"><button id="sample">试用示例</button></div></aside>
@@ -560,10 +573,11 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
  <form hidden id="followForm" data-index="-1"><textarea id="taskText" required maxlength="500" placeholder="需要确认或落实什么？"></textarea><input id="taskOwner" maxlength="32" placeholder="负责人（选填）"><label>截止日期（选填）<input id="taskDue" type="date"></label><div class="row"><button type="button" id="abortFollow">取消</button><button class="go">加入跟进</button></div></form></div>
 <div class="row"><button id="make" class="go">生成单场草稿</button><button id="archive">归档</button><button id="danger">删除</button></div></article>
 <article id="result"><small>访谈结果</small><h3>PRD 草稿</h3><small id="state"></small><textarea id="doc" placeholder="生成后可直接编辑。&#10;&#10;01　需求背景与目标&#10;02　角色与范围&#10;03　业务流程与规则&#10;04　分歧与待确认项&#10;05　异常与验收用例&#10;06　数据指标与上线计划"></textarea><div class="row"><button id="copy">复制全文</button><button id="save">导出 Markdown</button><button id="prev">上一稿</button></div></article></main>
-<dialog id="keys"><h3>连接对话与文档服务</h3><p>密钥仅在当前页面内存中，刷新后清除。请使用个人限额密钥，先核对服务商免费额度，勿发送机密资料。</p><label>智谱 GLM-4.7-Flash · 个人对话与 PRD<input type="password" autocomplete="off" id="glm"></label><div class="row"><a target="_blank" rel="noopener" href="https://bigmodel.cn/">智谱平台</a><a target="_blank" rel="noopener" href="https://cloud.siliconflow.cn/">硅基流动</a><button class="go" onclick="this.closest('dialog').close()">完成</button></div></dialog>
+<dialog id="orbPicker"><div id="styleScene"></div><strong id="swatchName"></strong><div id="paintList"></div><div id="shapeList"></div><button id="dropStyle">取消</button> <button class="go" id="useStyle">保存外观</button></dialog><dialog id="keys"><h3>连接对话与文档服务</h3><p>密钥仅在当前页面内存中，刷新后清除。请使用个人限额密钥，先核对服务商免费额度，勿发送机密资料。</p><label>智谱 GLM-4.7-Flash · 个人对话与 PRD<input type="password" autocomplete="off" id="glm"></label><div class="row"><a target="_blank" rel="noopener" href="https://bigmodel.cn/">智谱平台</a><a target="_blank" rel="noopener" href="https://cloud.siliconflow.cn/">硅基流动</a><button class="go" onclick="this.closest('dialog').close()">完成</button></div></dialog>
 <dialog id="pair"><h3>双端同步</h3>两台设备使用相同账号登录。第一台创建配对码，第二台输入后连接。只共享当前项目的文字和 PRD，双方均可发送。连接需双方在线，配对码请保密。<p><input id="pairCode" placeholder="输入另一端的配对码"></p><div class="row"><button id="host">创建配对码</button><button id="join">连接</button><button id="push" class="go" disabled>发送当前项目</button></div><p id="status"></p><button id="end">断开</button> <button onclick="this.closest('dialog').close()">返回</button></dialog>
 <script>
 'use strict';
+// Shared by the app and desk.html. Never send a device path or an owner id.
 // Shared by the app and desk.html. Never send a device path or an owner id.
 // Shared by the app and desk.html. Never send a device path or an owner id.
 function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
@@ -620,6 +634,16 @@ function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
    const mine=local()
    if(JSON.stringify(strip(mine))!==JSON.stringify(strip(remote))){
     const removed=removeDeleted(remote,mine.book.removedProjects)
+    // Resolve only the settings edited on this device. Missing timestamps
+    // on older clients must never overwrite an explicitly saved reset.
+    const theirs=remote.book.prefAt||{},ours=mine.book.prefAt||{}
+    for(const k of syncWorkspace.preferenceKeys){
+     if((ours[k]||0)>(theirs[k]||0)||(!(k in remote.book)&&k in mine.book&&!theirs[k])){
+      remote.book[k]=mine.book[k]
+      if(ours[k])theirs[k]=ours[k]
+     }
+    }
+    if(Object.keys(theirs).length)remote.book.prefAt=theirs
     if(mine.book.personal){
      const a=mine.book.personal,b=remote.book.personal||{},clear=Math.max(a.clear||0,b.clear||0)
      const fields={...b.fields}
@@ -650,7 +674,7 @@ function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
  async function start(){
   await pull(true)
   if(dirty)queue(900)
-  poll=setInterval(()=>{if(!closed&&!expired&&safe())flush()},60000)
+  poll=setInterval(()=>{if(!closed&&!expired&&safe())flush()},20000)
  }
  async function run(){
   if(!dirty){if(safe())await pull(false);return}
@@ -694,7 +718,14 @@ function syncWorkspace({send,local,write,meta,status,safe,restore,readClip}){
  function stop(){closed=true;clearTimeout(timer);clearInterval(poll)}
  return {start,changed,flush,download,stop,pending:()=>dirty,logout(){stop();return send({action:'logout'}).catch(()=>{})}}
 }
+syncWorkspace.preferenceKeys=['who','job','avatar','skin','orbShape']
+syncWorkspace.touch=(book,previous)=>{
+ const times={...book.prefAt}
+ for(const k of syncWorkspace.preferenceKeys)if((book[k]??'')!==(previous[k]??''))times[k]=Math.max(Date.now(),(times[k]||0)+1)
+ if(Object.keys(times).length)book.prefAt=times
+}
 if(typeof module!=='undefined')module.exports=syncWorkspace
+
 const authUI=id=>document.getElementById(id)
 const loginForm=authUI('authForm')
 let registering=false
@@ -1569,11 +1600,10 @@ on('create',()=>{let name=prompt('新项目名称');if(name?.trim()){const z=gro
 function storeGroup(){if(!g)return;if(g.flow?.confirmed&&(g.goal!==field('goal')||JSON.stringify(g.ids)!==JSON.stringify(Array.from(el('members').querySelectorAll(':checked'),x=>x.value)))){g.flow.confirmed='';g.flow.reviews={};g.flow.v++}Object.assign(g,{name:field('pn').trim()||g.name,goal:field('goal'),pct:+field('pct'),phase:el('phase').selectedIndex,ids:Array.from(el('members').querySelectorAll(':checked'),x=>x.value)});g.log.unshift(new Date().toLocaleDateString()+'　'+book.who+' · '+el('phase').options[g.phase].text+' '+g.pct+'%　'+field('note'));if(saveBook())msg('项目已更新');const current=p;choose(g);if(current?.group===g.id)select(current)}
 on('store',storeGroup);on('post',storeGroup)
 for(const [id,n] of [['park',1],['trash',2]])on(id,()=>{if(n===2&&!confirm('项目整体移入回收站？'))return;g.folder=n===1&&g.folder?0:n;saveBook();choose(g)})
-on('editMe',()=>{el('identityForm').hidden=false;el('who').focus()})
-on('cancelMe',()=>{el('identityForm').hidden=true;el('who').value=book.who;el('job').value=book.job})
 on('preferences',()=>el('ai').click())
 on('addMember',()=>{person();el('memberForm').hidden=false;el('person').focus()})
 function identityText(){
+ el('who').value=book.who;el('job').value=book.job
  el('displayWho').textContent=book.who==='我'?account.name:book.who
  el('displayJob').textContent=book.job+'　'
  el('accountName').hidden=book.who==='我'||book.who===account.name
@@ -1581,10 +1611,9 @@ function identityText(){
 }
 function people(){identityText();el('memberCount').textContent=book.members.length;el('names').replaceChildren();el('who').value=book.who;el('job').value=book.job;for(let m of book.members)node('button',m.name+' · '+m.role,el('names')).onclick=()=>person(m);person()}
 function person(m){edit=m;el('memberForm').hidden=!m;el('remove').hidden=!m;el('person').value=m?.name||'';el('role').value=m?.role||'';el('personSave').textContent=m?'保存修改':'添加成员';el('remove').disabled=!m}
-on('identity',()=>{book.who=field('who').trim()||'我';book.job=field('job').trim()||'产品经理';if(saveBook()){identityText();msg('已保存身份')}})
 on('reset',()=>person());on('personSave',()=>{if(!field('person').trim())return;let m=edit||{id:uid()};if(!edit)book.members.push(m);m.name=field('person').trim();m.role=field('role')||'成员';saveBook();people()})
 on('remove',()=>{if(edit&&confirm('从所有项目移除此成员？')){book.members.splice(book.members.indexOf(edit),1);groups.forEach(z=>{if(z.ids.includes(edit.id)&&z.flow?.confirmed){z.flow.v++;z.flow.confirmed='';z.flow.reviews={}}z.ids=z.ids.filter(id=>id!==edit.id)});saveBook();people()}})
-on('launch',()=>el('record').click());on('returnHome',()=>workspace(false));on('me',()=>{people();tab('me')});on('projects',()=>{if(busy)return;choose(g||groups[0]);workspace(false);tab('projects')})
+on('launch',()=>el('record').click());on('returnHome',()=>workspace(false));on('me',()=>{people();tab('me');cloud.flush()});on('projects',()=>{if(busy)return;choose(g||groups[0]);workspace(false);tab('projects')})
 on('record',()=>{if(!groups.some(z=>!z.folder))return msg('请先创建进行中的项目');cards();if(!g||g.folder)choose(groups.find(z=>!z.folder));tab('record')});on('capture',()=>{if(g.folder)return msg('请先恢复项目');el('record').click()})
 el('target').onchange=()=>choose(groups.find(z=>z.id===field('target')))
 on('view',()=>{if(busy)return;workspace(true);tab('projects');if(!busy)(el('editor')||document.querySelector('main')).scrollIntoView({block:'nearest'})})
@@ -1918,15 +1947,147 @@ function contour(form,t,seed=0){
  const state=()=>read(book)
  let active=false,panel='',sending=false,editing=false,away=0,lastReply='',permission=false
  const seed=Math.random()*100
- function paint(){
-  const f=shape(book.orbShape)
-  orb.className='orb living form-'+f+(sending?' thinking':'')
-  el('chatOrb').style.cssText=skin(book.skin).paint+contour(f,0,seed)
-  orb.querySelectorAll('.ornament').forEach(x=>x.remove())
-  for(const [festival,cls] of [['newyear','gala'],['spring','silk'],['moon','jadeMoon'],['national','shades']]){
-   if(holiday()===festival||holiday()==='double'&&['moon','national'].includes(festival))node('div','',orb).className='ornament '+cls
+ const preview=orb.cloneNode(true)
+ el('styleScene').append(preview)
+ let previewMotion,choice,cropImage,selectedPhoto='',drag,photoSerial=0
+ const camera=el('picCrop'),ctx=camera.getContext('2d')
+ const presets=skins.slice(0,6)
+ function portrait(dst,v){
+  dst.replaceChildren()
+  dst.className='idBadge'
+  dst.style.cssText=''
+  if(typeof v==='string'&&v.length<=65536&&/^data:image\/(jpeg|png);base64,[a-zA-Z0-9+/]+={0,2}$/.test(v)){
+   const img=node('img','',dst);img.alt='头像';img.src=v;dst.classList.add('picOnly')
+  }else if(presets.some(x=>x.id===v)){
+   dst.style.cssText=skin(v).paint
+   dst.classList.add('facePreset',v)
   }
  }
+ function renderOrb(target,source){
+  const f=shape(source.orbShape),s=skin(source.skin)
+  for(const item of shapes)target.classList.toggle('form-'+item.id,item.id===f)
+  target.dataset.skin=s.id
+  if(!target.querySelector('.film')){
+   for(const name of ['farFilm','midFilm','nearFilm']){
+    const film=document.createElement('div')
+    film.className='film '+name
+    target.querySelector('.soul').before(film)
+   }
+  }
+  target.style.cssText=s.paint+contour(f,0,seed)
+  target.querySelectorAll('.ornament').forEach(x=>x.remove())
+  const event=holiday()
+  for(const [festival,cls] of [['newyear','gala'],['spring','silk'],['moon','jadeMoon'],['national','shades']]){
+   if(event===festival||event==='double'&&['moon','national'].includes(festival))node('div','',target).className='ornament '+cls
+  }
+ }
+ function paint(){
+  for(const target of eyes)renderOrb(target,book)
+  portrait(el('myPhoto'),book.avatar)
+  el('appearanceLabel').textContent=skin(book.skin).name+' · '+shapes.find(x=>x.id===shape(book.orbShape)).name
+  el('styleChip').style.cssText=skin(book.skin).paint
+ }
+ function commitPrefs(next){
+  const prev={...book}
+  Object.assign(book,next);syncWorkspace.touch(book,prev)
+  if(!saveBook()){
+   for(const k of [...Object.keys(next),'prefAt'])book[k]=prev[k]
+   alert('保存失败，请检查是否在其他窗口编辑过。')
+   return false
+  }
+  paint()
+  cloud.flush()
+  return true
+ }
+ function updatePicker(){
+  renderOrb(preview,choice)
+  el('swatchName').textContent=skin(choice.skin).name
+  for(const b of el('paintList').children)b.setAttribute('aria-pressed',String(choice.skin===b.dataset.id))
+  for(const b of el('shapeList').children)b.setAttribute('aria-pressed',String(choice.orbShape===b.dataset.id))
+ }
+ for(const s of skins){
+  const b=node('button','',el('paintList'));b.dataset.id=s.id;b.title=s.name;b.setAttribute('aria-label',s.name);b.style.cssText=s.paint
+  b.onclick=()=>{choice.skin=s.id;updatePicker()}
+ }
+ for(const f of shapes){
+  const b=node('button',f.name,el('shapeList'));b.dataset.id=f.id
+  b.onclick=()=>{choice.orbShape=f.id;updatePicker()}
+ }
+ function openPicker(){
+  if(busy||sending)return
+  choice={skin:skin(book.skin).id,orbShape:shape(book.orbShape)}
+  updatePicker()
+  el('orbPicker').showModal()
+  if(!reduced.matches)previewMotion=orbMotion(()=>document.hidden?'':'idle',(style,t)=>{
+   preview.style.cssText=skin(choice.skin).paint+contour(choice.orbShape,t,seed)+style
+  })
+ }
+ on('appearance',openPicker);on('stylePersonal',openPicker)
+ on('dropStyle',()=>el('orbPicker').close())
+ on('useStyle',()=>{if(commitPrefs(choice))el('orbPicker').close()})
+ el('orbPicker').onclose=()=>{previewMotion?.();previewMotion=null}
+ function setPhoto(v){
+  photoSerial++;selectedPhoto=v;cropImage=null;drag=null
+  el('newPhoto').value=''
+  el('cropTools').hidden=true;el('avatarSample').hidden=false
+  portrait(el('avatarSample'),v)
+  el('identity').disabled=false
+  for(const b of el('photoList').children)b.setAttribute('aria-pressed',String(b.dataset.id===v))
+ }
+ for(const s of presets){
+  const b=node('button','',el('photoList'));b.type='button';b.dataset.id=s.id;b.setAttribute('aria-label',s.name+'头像')
+  portrait(node('span','',b),s.id);b.onclick=()=>setPhoto(s.id)
+ }
+ on('defaultPic',()=>setPhoto(''))
+ on('myPhoto',()=>el('editMe').click())
+ on('editMe',()=>{setPhoto(book.avatar||'');el('identityForm').hidden=false;el('who').focus()})
+ on('cancelMe',()=>{setPhoto(book.avatar||'');identityText()})
+ function drawPhoto(){
+  if(!cropImage)return
+  const {img}=cropImage,side=camera.width,scale=side/Math.min(img.width,img.height)*Number(field('photoZoom'))
+  const w=img.width*scale,h=img.height*scale
+  cropImage.x=Math.min((w-side)/2,Math.max((side-w)/2,cropImage.x))
+  cropImage.y=Math.min((h-side)/2,Math.max((side-h)/2,cropImage.y))
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,side,side)
+  ctx.drawImage(img,(side-w)/2+cropImage.x,(side-h)/2+cropImage.y,w,h)
+ }
+ camera.onpointerdown=e=>{camera.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY}}
+ camera.onpointermove=e=>{
+  if(!drag||!cropImage)return
+  const ratio=camera.width/camera.clientWidth
+  cropImage.x+=(e.clientX-drag.x)*ratio;cropImage.y+=(e.clientY-drag.y)*ratio
+  drag={x:e.clientX,y:e.clientY};drawPhoto()
+ }
+ camera.onlostpointercapture=camera.onpointercancel=camera.onpointerup=()=>drag=null
+ el('photoZoom').oninput=drawPhoto
+ el('newPhoto').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024)return alert('请选择 12 MB 以内的 JPG、PNG 或 WebP 图片。')
+  const serial=++photoSerial,img=new Image(),uri=URL.createObjectURL(file)
+  el('identity').disabled=true
+  try{
+   img.src=uri;await img.decode()
+   if(serial!==photoSerial)return
+   cropImage={img,x:0,y:0};el('photoZoom').value='1';drawPhoto()
+   el('cropTools').hidden=false;el('avatarSample').hidden=true
+   for(const b of el('photoList').children)b.setAttribute('aria-pressed','false')
+  }catch{if(serial===photoSerial)alert('图片无法打开，请换一张。')}
+  finally{URL.revokeObjectURL(uri);if(serial===photoSerial)el('identity').disabled=false}
+ }
+ on('identity',()=>{
+  let avatar=selectedPhoto
+  if(cropImage){
+   for(const quality of [.9,.78,.6,.4]){
+    avatar=camera.toDataURL('image/jpeg',quality)
+    if(avatar.length<=65536)break
+   }
+   if(avatar.length>65536)return alert('头像过大，请更换图片。')
+  }
+  if(commitPrefs({who:field('who').trim()||'我',job:field('job').trim()||'产品经理',avatar})){
+   setPhoto(avatar);identityText();msg('已保存个人信息')
+  }
+ })
  function reply(text,question='',saved=''){
   el('lastAsk').hidden=!question;el('lastAsk').textContent=question
   el('answerText').textContent=text;el('answerText').scrollTop=0
@@ -1990,8 +2151,8 @@ function contour(form,t,seed=0){
   else if(!initial){desktopLayout();pcState()}
  }
  function refresh(){
-  if(!active)return
   paint()
+  if(!active)return
   if(!lastReply)reply(greeting(book))
   if(panel==='log')history()
   if(panel==='bio'&&!editing)bio()
@@ -2057,9 +2218,9 @@ function contour(form,t,seed=0){
   if(panel==='bio')bio()
   input.oninput()
  }
- return {init:()=>enter(window.localStorage.getItem(pref)==='personal',true),refresh,
+ return {init:()=>{paint();enter(window.localStorage.getItem(pref)==='personal',true)},refresh,
   get active(){return active},get safe(){return !editing&&!sending},
-  motion:(target,t)=>target===orb?contour(shape(book.orbShape),t,seed):''}
+  motion:(target,t)=>skin(book.skin).paint+contour(shape(book.orbShape),t,seed)}
 })()
 
 const cloud=account.guest?{
@@ -2094,6 +2255,7 @@ const cloud=account.guest?{
   try{
    const gs=doc.book.groups
    if(!doc.book.personal)delete book.personal
+   for(const k of ['avatar','skin','orbShape','prefAt'])if(!(k in doc.book))delete book[k]
    Object.assign(book,doc.book,{groups});groups.splice(0,groups.length,...gs)
    items=doc.items
    if(!saveBook()||!persist())throw Error('请检查本地存储')
