@@ -569,25 +569,30 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 #talkTop{display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;min-width:0}
 #talkTop #talkModel{max-width:min(56%,360px);height:38px;text-overflow:ellipsis;padding:0 12px}
 #talkTop #chatService{padding:6px 12px;background:#fff;border:1px solid #e0e9fc;border-radius:22px}
-#recLabel{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;font-size:14px;color:#324968}
-#recLabel.recording:before{content:"";width:8px;height:8px;border-radius:50%;background:#ed4156;box-shadow:0 0 0 4px #ed415616}
-#personalDesk #sayForm #stopTalk,#personalDesk #sayForm #speakNow{background:#225ced;color:#fff;min-height:46px;border-radius:26px;padding:0 18px;font-size:15px}
-#personalDesk #sayForm #toggleInput.endCall{background:#fff1f3;color:#b02342;min-height:44px;border-radius:25px}
-#personalDesk #sayForm #stopTalk:hover,#personalDesk #sayForm #speakNow:hover{background:#184bce;color:white}
-@media(max-width:380px){#personalDesk #sayForm #stopTalk{padding:0 10px}#sayForm .composer{gap:5px}}
+#personalDesk #sayForm .composer{box-sizing:border-box;padding:7px;gap:10px;align-items:center}
+#personalDesk #sayForm #speakNow,#personalDesk #sayForm #toggleInput,#personalDesk #sayForm #sendPersonal{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;height:48px;border-radius:24px;padding:0 18px;font:500 15px/22px system-ui;white-space:nowrap
+}
+#personalDesk #sayForm #speakNow{touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;background:#225ced;color:white;font-weight:600}
+#personalDesk #sayForm #speakNow.holding{background:#153fc6;box-shadow:0 0 0 4px #2359ff20}
+#personalDesk #sayForm #speakNow.discard{background:#bd3048}
+#personalDesk #sayForm #toggleInput{background:#edf3ff;color:#2352ab;min-width:72px}
+#personalDesk #sayForm #sendPersonal{width:48px;padding:0}
+#personalDesk #sayForm.byVoice #sendPersonal,#personalDesk #sayForm:not(.byVoice) #speakNow{display:none}
+#personalDesk #talkTop #chatService,#personalDesk #talkTop #talkModel,#personalNav button{height:44px;min-height:44px;box-sizing:border-box;padding-block:0}
 </style>
 <header><div id="modeBrand"><b>智灵伴析</b><div id="modeSwitch" role="group" aria-label="切换模式"><button type="button" id="workMode" aria-pressed="true">工作</button><button type="button" id="personalMode" aria-pressed="false">个人</button></div></div><div hidden id="personalNav"><button id="stylePersonal">外观</button><button id="openBio">个人档案</button><button id="openLog">会话记录</button></div><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">服务设置</button></nav></header>
 <div id="personalDesk" hidden>
  <div id="pcCompanion">
   <div id="talkTop"><button type="button" id="chatService">对话服务</button><select hidden id="talkModel" aria-label="切换对话模型"></select></div>
   <div id="talkCenter">
-   <button id="chatOrb" aria-label="开始对话"><div class="orb living form-circle"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="film farFilm"></div><div class="film midFilm"></div><div class="film nearFilm"></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus" ><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div></div></div></button>
+   <button id="chatOrb" aria-label="聚焦对话输入"><div class="orb living form-circle"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="film farFilm"></div><div class="film midFilm"></div><div class="film nearFilm"></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus" ><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div></div></div></button>
    <div id="lastAsk" hidden></div>
    <div id="answerText" aria-live="polite"></div>
    <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#587297" hidden>天气数据 · Open-Meteo</a><button id="memoryNotice" hidden></button>
   </div>
   <form id="sayForm" class="byVoice">
-   <div class="composer"><button type="button" id="speakNow">开始对话</button><span id="recLabel" role="status" hidden>录制中</span><button type="button" id="stopTalk" hidden>发送</button><button type="button" id="toggleInput">打字</button><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+   <div class="composer"><button type="button" id="speakNow" title="按住说话，松手发送，上滑取消">长按对话</button><button type="button" id="toggleInput">打字</button><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
    <div class="chatFoot"><span id="talkSync" role="status"></span><span>Enter 发送 · Shift + Enter 换行</span></div>
   </form>
  </div>
@@ -2424,32 +2429,21 @@ function speakLines(text,paint,limit=14){
  on('openBio',()=>show(panel==='bio'?'':'bio'))
  on('memoryNotice',()=>show('bio'))
  on('closePersonal',()=>show(''));on('cancelBio',()=>{editing=false;show('')})
- let recognizer=null,voiceApproved=false,voiceTimeout,stopText,sessionStart=0,call=null,quietTimer
- const recLabel=el('recLabel'),stopTalk=el('stopTalk')
+ let voiceApproved=false,stopText,sessionStart=0,call=null
  const speechButton=el('speakNow'),toggle=el('toggleInput'),form=el('sayForm')
  function voiceStatus(label){
-  speechButton.hidden=!!label
-  recLabel.hidden=!label;recLabel.textContent=label
-  recLabel.classList.toggle('recording',label==='录制中')
-  stopTalk.hidden=label!=='录制中'
-  toggle.textContent=call?'结束对话':form.classList.contains('byVoice')?'打字':'语音'
-  toggle.classList.toggle('endCall',!!call)
+  speechButton.textContent=label||(sending?'回复中…':'长按对话')
+  speechButton.classList.toggle('holding',label==='松手发送')
+  speechButton.classList.toggle('discard',label==='松手取消')
+  toggle.disabled=!!label
   if(form.isConnected)for(const control of [el('talkModel'),el('chatService')])if(control)control.disabled=!!label||sending||sfBusy
  }
- stopTalk.onclick=()=>{
-  if(!recognizer||stopTalk.hidden)return
-  voiceStatus('正在识别…')
-  clearTimeout(quietTimer);clearTimeout(voiceTimeout)
-  voiceTimeout=setTimeout(()=>{resetVoice();msg('识别超时，请重试')},10000)
-  try{recognizer.stop()}catch{resetVoice();msg('录音已中断')}
- }
  function resetVoice(){
-  clearTimeout(voiceTimeout);clearTimeout(quietTimer)
-  const rec=recognizer
-  recognizer=null;call=null
+  const session=call
+  call=null
+  clearTimeout(session?.timer)
   voiceStatus('')
-  speechButton.textContent=sending?'正在思考…':'开始对话'
-  if(rec)try{rec.abort()}catch{}
+  if(session)try{session.rec.abort()}catch{}
  }
  function useKeys(on){
   resetVoice()
@@ -2457,71 +2451,86 @@ function speakLines(text,paint,limit=14){
   toggle.textContent=on?'语音':'打字'
   if(on){fitMessage();input.focus()}
  }
- function talk(){
-  if(call||!active||sending||editing||sfBusy||document.hidden)return
+ function beginHold(id,y){
+  if(call||!active||sending||editing||sfBusy||document.hidden||!form.classList.contains('byVoice'))return
   if(panel)show('')
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
   if(input.value.trim()){useKeys(true);return msg('请先发送或清空草稿')}
   if(!Recognition){useKeys(true);return msg('此浏览器不支持语音，请使用键盘')}
-  if(!voiceApproved&&!confirm('开启后，说完稍停即发送，回复后自动继续收音。浏览器可能将语音交给识别服务处理，模型调用可能消耗余额。点击结束对话或离开页面即可停止。'))return
-  voiceApproved=true
-  call={Recognition,account,empty:0}
-  listen(call)
- }
- function listen(session){
-  if(!session||session!==call)return
-  if(!active||sending||document.hidden||!form.isConnected||account!==session.account)return resetVoice()
+  if(!voiceApproved){
+   voiceApproved=confirm('按住说话，松手后自动发送文字。浏览器可能将语音交给识别服务处理，模型调用可能消耗余额。允许后请再次按住说话。')
+   return
+  }
   try{
-   const rec=recognizer=new session.Recognition()
+   const rec=new Recognition()
+   const session=call={rec,id,y,down:performance.now(),account,held:true}
    rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true
    voiceStatus('正在启动…')
+   session.timer=setTimeout(()=>{if(call===session){resetVoice();msg('单次限 45 秒，未发送')}},45000)
    rec.onstart=()=>{
-    if(rec!==recognizer)return
-    voiceStatus('录制中')
-    voiceTimeout=setTimeout(()=>{if(rec===recognizer)stopTalk.click()},45000)
+    if(call!==session||!session.held)return
+    session.ready=true
+    voiceStatus(session.discard?'松手取消':'松手发送')
    }
-   let transcript='',started=Date.now()
+   let transcript=''
    rec.onresult=e=>{
-    if(rec!==recognizer)return
-    const results=Array.from(e.results)
-    transcript=results.filter(x=>x.isFinal).map(x=>x[0].transcript).join('').trim().slice(0,500)
-    clearTimeout(quietTimer)
-    if(transcript&&results.every(x=>x.isFinal)){
-     quietTimer=setTimeout(()=>{if(rec===recognizer)stopTalk.click()},650)
-    }
+    if(call!==session)return
+    transcript=Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join('').trim().slice(0,500)
    }
-   rec.onspeechstart=()=>{if(rec===recognizer)clearTimeout(quietTimer)}
    rec.onerror=e=>{
-    if(rec!==recognizer||e.error==='no-speech')return
-    useKeys(true);msg('无法识别，请检查麦克风和网络，或打字发送')
+    if(call!==session)return
+    resetVoice()
+    msg(e.error==='no-speech'?'没有听清，请重新长按':'录音失败，请检查麦克风和网络')
    }
    rec.onend=async()=>{
-    if(rec!==recognizer||session!==call)return
-    clearTimeout(quietTimer);clearTimeout(voiceTimeout)
-    recognizer=null
-    if(!active||document.hidden)return resetVoice()
-    if(!transcript){
-     if(Date.now()-started<1000&&++session.empty>=2){resetVoice();return msg('录音中断，请重试')}
-     voiceStatus('正在启动…')
-     voiceTimeout=setTimeout(()=>listen(session),250)
-     return
+    if(call!==session)return
+    clearTimeout(session.timer)
+    if(session.held||!active||document.hidden||account!==session.account||!transcript){
+     resetVoice()
+     return msg('未收到完整语音，请重新长按')
     }
-    session.empty=0
-    voiceStatus('回复中…')
     input.value=transcript;input.oninput()
     try{
      const sent=await submitTalk(session)
-     if(session!==call)return
-     if(sent!==true){useKeys(true);return}
-     listen(session)
+     if(session===call){if(sent)resetVoice();else useKeys(true)}
     }catch{if(session===call){resetVoice();msg('对话中断，请重试')}}
    }
    rec.start()
   }catch{useKeys(true);msg('无法打开麦克风，请检查浏览器权限')}
  }
- toggle.onclick=()=>call?resetVoice():useKeys(form.classList.contains('byVoice'))
- speechButton.onclick=talk
- on('chatOrb',()=>form.classList.contains('byVoice')?talk():input.focus())
+ function releaseHold(id){
+  if(call?.id!==id||!call.held)return
+  const session=call
+  session.held=false
+  if(session.discard||!session.ready||performance.now()-session.down<300)return resetVoice()
+  clearTimeout(session.timer)
+  voiceStatus('正在转写…')
+  session.timer=setTimeout(()=>{if(session===call){resetVoice();msg('识别超时，请重试')}},10000)
+  try{session.rec.stop()}catch{resetVoice();msg('录音已中断')}
+ }
+ toggle.onclick=()=>useKeys(form.classList.contains('byVoice'))
+ speechButton.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||call)return
+  e.preventDefault()
+  speechButton.setPointerCapture(e.pointerId)
+  beginHold(e.pointerId,e.clientY)
+ }
+ window.addEventListener('pointermove',e=>{
+  if(call?.id!==e.pointerId||!call.held)return
+  const discard=call.y-e.clientY>=56
+  if(discard!==call.discard){call.discard=discard;if(call.ready)voiceStatus(discard?'松手取消':'松手发送')}
+ },true)
+ window.addEventListener('pointerup',e=>{
+  if(call?.id!==e.pointerId||!call.held)return
+  call.discard=call.y-e.clientY>=56
+  releaseHold(e.pointerId)
+ },true)
+ speechButton.onpointercancel=speechButton.onlostpointercapture=e=>{if(call?.id===e.pointerId&&call.held)resetVoice()}
+ speechButton.oncontextmenu=e=>e.preventDefault()
+ speechButton.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)beginHold(e.key,0)}}
+ speechButton.onkeyup=e=>releaseHold(e.key)
+ window.addEventListener('blur',()=>{if(call?.held)resetVoice()})
+ on('chatOrb',()=>form.classList.contains('byVoice')?speechButton.focus():input.focus())
  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetVoice()})
  window.addEventListener('pagehide',resetVoice)
  on('answerText',()=>{if(lastReply)show('log')})
@@ -2633,7 +2642,7 @@ function speakLines(text,paint,limit=14){
   const learned=Object.keys(fields).filter(k=>value(p,k)!==value(old,k)).map(k=>fields[k]).join('、')
   const turn={id,q,at,a:'',failed:true}
   if(!persistTalk({...p,turns:trim([...p.turns,turn])}))return
-  speechButton.disabled=true;speechButton.textContent='正在思考…'
+  speechButton.disabled=true;speechButton.textContent='回复中…'
   sending=true;el('talkModel').disabled=el('chatService').disabled=true;input.value='';input.oninput();mode.inert=true
   el('chatProfile').inert=true;el('clearChat').disabled=true
   orb.classList.add('thinking');reply('正在思考…',q)
@@ -2648,7 +2657,7 @@ function speakLines(text,paint,limit=14){
   if(failed&&!input.value){input.value=q;useKeys(true)}
   const latest=state()
   const ok=persistTalk({...latest,turns:latest.turns.map(m=>m.id===id?{...m,a,failed}:m)})
-  speechButton.disabled=false;speechButton.textContent='开始对话'
+  speechButton.disabled=false;speechButton.textContent='长按对话'
   sending=false;el('talkModel').disabled=el('chatService').disabled=false;mode.inert=false;el('chatProfile').inert=false;el('clearChat').disabled=false
   orb.classList.remove('thinking')
   reply(a,q,ok&&learned?'已记住 · '+learned+'  ›':'')
