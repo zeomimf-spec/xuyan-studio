@@ -572,7 +572,7 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 #recLabel{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;font-size:14px;color:#324968}
 #recLabel.recording:before{content:"";width:8px;height:8px;border-radius:50%;background:#ed4156;box-shadow:0 0 0 4px #ed415616}
 #personalDesk #sayForm #stopTalk,#personalDesk #sayForm #speakNow{background:#225ced;color:#fff;min-height:46px;border-radius:26px;padding:0 18px;font-size:15px}
-#personalDesk #sayForm #stopTalk:before{content:"";display:inline-block;vertical-align:1px;background:white;width:10px;height:10px;border-radius:2px;margin-right:7px}
+#personalDesk #sayForm #toggleInput.endCall{background:#fff1f3;color:#b02342;min-height:44px;border-radius:25px}
 #personalDesk #sayForm #stopTalk:hover,#personalDesk #sayForm #speakNow:hover{background:#184bce;color:white}
 @media(max-width:380px){#personalDesk #sayForm #stopTalk{padding:0 10px}#sayForm .composer{gap:5px}}
 </style>
@@ -587,7 +587,7 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
    <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#587297" hidden>天气数据 · Open-Meteo</a><button id="memoryNotice" hidden></button>
   </div>
   <form id="sayForm" class="byVoice">
-   <div class="composer"><button type="button" id="speakNow">点击说话</button><span id="recLabel" role="status" hidden>录制中</span><button type="button" id="stopTalk" hidden>停止录制</button><button type="button" id="toggleInput">打字</button><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+   <div class="composer"><button type="button" id="speakNow">开始对话</button><span id="recLabel" role="status" hidden>录制中</span><button type="button" id="stopTalk" hidden>发送</button><button type="button" id="toggleInput">打字</button><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
    <div class="chatFoot"><span id="talkSync" role="status"></span><span>Enter 发送 · Shift + Enter 换行</span></div>
   </form>
  </div>
@@ -2424,30 +2424,31 @@ function speakLines(text,paint,limit=14){
  on('openBio',()=>show(panel==='bio'?'':'bio'))
  on('memoryNotice',()=>show('bio'))
  on('closePersonal',()=>show(''));on('cancelBio',()=>{editing=false;show('')})
- let recognizer=null,voiceApproved=false,voiceTimeout,stopText,sessionStart=0
+ let recognizer=null,voiceApproved=false,voiceTimeout,stopText,sessionStart=0,call=null,quietTimer
  const recLabel=el('recLabel'),stopTalk=el('stopTalk')
+ const speechButton=el('speakNow'),toggle=el('toggleInput'),form=el('sayForm')
  function voiceStatus(label){
   speechButton.hidden=!!label
   recLabel.hidden=!label;recLabel.textContent=label
   recLabel.classList.toggle('recording',label==='录制中')
   stopTalk.hidden=label!=='录制中'
+  toggle.textContent=call?'结束对话':form.classList.contains('byVoice')?'打字':'语音'
+  toggle.classList.toggle('endCall',!!call)
   if(form.isConnected)for(const control of [el('talkModel'),el('chatService')])if(control)control.disabled=!!label||sending||sfBusy
  }
  stopTalk.onclick=()=>{
   if(!recognizer||stopTalk.hidden)return
   voiceStatus('正在识别…')
-  clearTimeout(voiceTimeout)
+  clearTimeout(quietTimer);clearTimeout(voiceTimeout)
   voiceTimeout=setTimeout(()=>{resetVoice();msg('识别超时，请重试')},10000)
   try{recognizer.stop()}catch{resetVoice();msg('录音已中断')}
  }
- const speechButton=el('speakNow'),toggle=el('toggleInput'),form=el('sayForm')
  function resetVoice(){
-  clearTimeout(voiceTimeout)
+  clearTimeout(voiceTimeout);clearTimeout(quietTimer)
   const rec=recognizer
-  recognizer=null
+  recognizer=null;call=null
   voiceStatus('')
-  speechButton.textContent=sending?'正在思考…':'点击说话'
-  toggle.textContent=form.classList.contains('byVoice')?'打字':'语音'
+  speechButton.textContent=sending?'正在思考…':'开始对话'
   if(rec)try{rec.abort()}catch{}
  }
  function useKeys(on){
@@ -2457,16 +2458,21 @@ function speakLines(text,paint,limit=14){
   if(on){fitMessage();input.focus()}
  }
  function talk(){
-  if(!active||sending||editing||sfBusy)return
-  if(panel==='log')show('')
-  if(recognizer)return
+  if(call||!active||sending||editing||sfBusy||document.hidden)return
+  if(panel)show('')
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
   if(input.value.trim()){useKeys(true);return msg('请先发送或清空草稿')}
   if(!Recognition){useKeys(true);return msg('此浏览器不支持语音，请使用键盘')}
-  if(!voiceApproved&&!confirm('浏览器可能将语音交给其识别服务处理，结束后自动发送文字。允许本次页面使用语音吗？'))return
+  if(!voiceApproved&&!confirm('开启后，说完稍停即发送，回复后自动继续收音。浏览器可能将语音交给识别服务处理，模型调用可能消耗余额。点击结束对话或离开页面即可停止。'))return
   voiceApproved=true
+  call={Recognition,account,empty:0}
+  listen(call)
+ }
+ function listen(session){
+  if(!session||session!==call)return
+  if(!active||sending||document.hidden||!form.isConnected||account!==session.account)return resetVoice()
   try{
-   const rec=recognizer=new Recognition()
+   const rec=recognizer=new session.Recognition()
    rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true
    voiceStatus('正在启动…')
    rec.onstart=()=>{
@@ -2474,22 +2480,46 @@ function speakLines(text,paint,limit=14){
     voiceStatus('录制中')
     voiceTimeout=setTimeout(()=>{if(rec===recognizer)stopTalk.click()},45000)
    }
-   let transcript=''
-   rec.onresult=e=>{if(rec!==recognizer)return;transcript=Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join('').trim().slice(0,500)}
-   rec.onerror=()=>{if(rec===recognizer){useKeys(true);msg('无法识别，请检查麦克风和网络，或打字发送')}}
-   rec.onend=()=>{
+   let transcript='',started=Date.now()
+   rec.onresult=e=>{
     if(rec!==recognizer)return
-    resetVoice()
-    if(!active||document.hidden)return
-    if(!transcript)return msg('没听清，请再说一次')
-    input.value=transcript;input.oninput();form.requestSubmit()
-    if(input.value)useKeys(true)
+    const results=Array.from(e.results)
+    transcript=results.filter(x=>x.isFinal).map(x=>x[0].transcript).join('').trim().slice(0,500)
+    clearTimeout(quietTimer)
+    if(transcript&&results.every(x=>x.isFinal)){
+     quietTimer=setTimeout(()=>{if(rec===recognizer)stopTalk.click()},650)
+    }
+   }
+   rec.onspeechstart=()=>{if(rec===recognizer)clearTimeout(quietTimer)}
+   rec.onerror=e=>{
+    if(rec!==recognizer||e.error==='no-speech')return
+    useKeys(true);msg('无法识别，请检查麦克风和网络，或打字发送')
+   }
+   rec.onend=async()=>{
+    if(rec!==recognizer||session!==call)return
+    clearTimeout(quietTimer);clearTimeout(voiceTimeout)
+    recognizer=null
+    if(!active||document.hidden)return resetVoice()
+    if(!transcript){
+     if(Date.now()-started<1000&&++session.empty>=2){resetVoice();return msg('录音中断，请重试')}
+     voiceStatus('正在启动…')
+     voiceTimeout=setTimeout(()=>listen(session),250)
+     return
+    }
+    session.empty=0
+    voiceStatus('回复中…')
+    input.value=transcript;input.oninput()
+    try{
+     const sent=await submitTalk(session)
+     if(session!==call)return
+     if(sent!==true){useKeys(true);return}
+     listen(session)
+    }catch{if(session===call){resetVoice();msg('对话中断，请重试')}}
    }
    rec.start()
-   toggle.textContent='取消'
   }catch{useKeys(true);msg('无法打开麦克风，请检查浏览器权限')}
  }
- toggle.onclick=()=>recognizer?resetVoice():useKeys(form.classList.contains('byVoice'))
+ toggle.onclick=()=>call?resetVoice():useKeys(form.classList.contains('byVoice'))
  speechButton.onclick=talk
  on('chatOrb',()=>form.classList.contains('byVoice')?talk():input.focus())
  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetVoice()})
@@ -2586,12 +2616,13 @@ function speakLines(text,paint,limit=14){
   if(e.message==='filtered')return '服务未能回答这个问题，请换个说法。'
   return '无法连接对话服务，请检查网络连接后重新发送。'
  }
- el('sayForm').onsubmit=async e=>{
-  e.preventDefault()
+ el('sayForm').onsubmit=e=>{e.preventDefault();if(!call)return submitTalk()}
+ async function submitTalk(session){
   const q=input.value.trim().slice(0,500)
   if(!active||!q||sending||sfBusy)return
   if(panel==='log')show('')
   if(!sfReady&&!account.guest){await initialSF;if(!active||sending||input.value.trim()!==q)return}
+  if(session&&session!==call)return
   if(/(?:sk|pk)-[A-Za-z0-9_-]{16,}/.test(q))return alert('请在「对话服务」中填写密钥，勿作为消息发送。')
   if(editing)return alert('请先保存或取消档案修改。')
   if(/密码|验证码|银行卡号|身份证号|密钥/.test(q)&&/\d{4,}|[a-zA-Z0-9]{8,}/.test(q))return alert('请先移除敏感信息。')
@@ -2612,12 +2643,12 @@ function speakLines(text,paint,limit=14){
    if(weather){a='天气服务暂时无法连接，请稍后重试。';failed=true;weatherPending=weather}
    else if(learned)a='记下了，已更新你的'+learned+'。'
    else if(/^(你好|嗨|早上好|晚上好|hello)[呀啊！!。]*$/i.test(q))a=greeting(book)
-   else{a=online?chatProblem(e):'当前可查询和更新记忆。自由对话请先在下方「对话服务」中配置密钥并选择模型。';failed=true}
+   else{a=online?chatProblem(e):'当前可查询和更新记忆。自由对话请先在上方「对话服务」中配置密钥并选择模型。';failed=true}
   }
   if(failed&&!input.value){input.value=q;useKeys(true)}
   const latest=state()
   const ok=persistTalk({...latest,turns:latest.turns.map(m=>m.id===id?{...m,a,failed}:m)})
-  speechButton.disabled=false;speechButton.textContent='点击说话'
+  speechButton.disabled=false;speechButton.textContent='开始对话'
   sending=false;el('talkModel').disabled=el('chatService').disabled=false;mode.inert=false;el('chatProfile').inert=false;el('clearChat').disabled=false
   orb.classList.remove('thinking')
   reply(a,q,ok&&learned?'已记住 · '+learned+'  ›':'')
@@ -2625,6 +2656,7 @@ function speakLines(text,paint,limit=14){
   if(panel==='log')history()
   if(panel==='bio')bio()
   input.oninput()
+  return !!ok&&!failed
  }
  return {init:()=>{paint();enter(window.localStorage.getItem(pref)==='personal',true)},refresh,
   get active(){return active},get safe(){return !editing&&!sending},
