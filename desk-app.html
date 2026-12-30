@@ -25,26 +25,26 @@
 @media(max-width:800px){.two{grid-template-columns:1fr}#nav{order:3;width:100%}#nav button{flex:1;min-width:0}header nav{margin-left:auto}header small{display:none}header nav button,header nav a{font-size:12px;padding:7px}#cards{display:flex;overflow:auto}#cards button{min-width:240px}.panel{padding:14px}#project{margin-top:8px}#stage .orb{width:175px;height:175px}}
  
 .orb{position:relative;width:204px;height:204px;margin:44px auto;flex-shrink:0;border-radius:50%;background:transparent;animation:drift 6.7s ease-in-out infinite}
-.orb .soul,.orb .veil,.orb .glint,.orb .orbit,.orb .focus,.orb .spark,.orb .signal{position:absolute;pointer-events:none}
-.orb .soul{left:0;top:0;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 47% 47%,#102680 0%,#2639cf 32%,transparent 63%),radial-gradient(ellipse at 18% 67%,#39fff2,transparent 53%),radial-gradient(ellipse at 78% 84%,#ffb0ff,transparent 49%),linear-gradient(140deg,#bcffff,#247bff 36%,#763aff 73%,#eedfff);box-shadow:inset 0 0 7px 2px #ffffffcf,0 14px 34px #414ff840,0 0 0 5px #ffffff61;animation:fluid 7.3s ease-in-out infinite}
-.orb .veil{left:-12%;top:-8%;width:124%;height:115%;border-radius:44% 56% 65% 35%;box-shadow:inset 0 12px 18px #cfffff,inset 0 -18px 14px #fcafffb0;border:1px solid #ffffffb0;animation:swirl 9s linear infinite}
-.orb .echo{left:3%;top:5%;width:94%;height:90%;border-radius:64% 36% 48% 52%;box-shadow:inset 1px 9px 14px #90fffba3,inset -4px -8px 15px #cf9eff82;border-color:#ffffff42;animation:swirl 13s linear infinite reverse}
-.orb .glint{left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 24% 11% at 33% 12%,#ffffffd9,transparent),radial-gradient(ellipse 30% 12% at 56% 92%,#ebffffcc,transparent);transform:rotate(-19deg)}
-.orb .orbit{left:-10%;top:-10%;width:120%;height:120%;animation:swirl 19s linear infinite}
-.orb .spark{left:11%;top:11%;width:9%;height:9%;background:radial-gradient(ellipse 20% 50%,white 36%,#78aeff 65%,transparent),radial-gradient(ellipse 50% 20%,white 36%,#78aeff 65%,transparent);animation:wink 3.1s ease-in-out infinite}
-.orb .second{left:82%;top:80%;width:12%;height:12%;animation-delay:-1.7s}
-.orb .focus{top:0;left:0;width:100%;height:100%;transition:transform .32s ease-out}
-.orb .gaze{position:absolute;left:30%;top:35%;width:40%;height:25%;display:flex;justify-content:space-between;animation:notice 10.4s ease-in-out infinite}
-.orb .eye{width:25%;height:100%;border-radius:99px;background:linear-gradient(white 54%,#aaffff);box-shadow:0 0 9px #78f9ff,0 0 19px #71deff85;animation:blink 7.9s ease-in-out infinite}
-.orb .signal{top:63%;left:34%;width:32%;height:12%;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .4s}
-.orb .bar{width:10%;height:90%;border-radius:20px;background:#aaffff;box-shadow:0 0 6px #69fcff}
-.orb.hot .signal{opacity:1}
-.orb.hot .gaze{top:30%;animation:listen 5.2s ease-in-out infinite}
-.orb.hot .veil{animation-duration:4.9s}
-.orb.still,.orb.still .veil,.orb.still .orbit,.orb.still .spark,.orb.still .soul,.orb.still .gaze,.orb.still .eye{animation:none}
-.orb.still .eye{transform:scaleY(.18)}.orb.still{opacity:.78}
-.orb.thinking .gaze{animation:ponder 2.8s ease-in-out infinite}
-.orb.thinking .orbit{animation-duration:3s}
+.orb .zl-soul,.orb .zl-veil,.orb .zl-glint,.orb .zl-orbit,.orb .zl-focus,.orb .zl-spark,.orb .zl-signal{position:absolute;pointer-events:none}
+.orb .zl-soul{left:0;top:0;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 47% 47%,#102680 0%,#2639cf 32%,transparent 63%),radial-gradient(ellipse at 18% 67%,#39fff2,transparent 53%),radial-gradient(ellipse at 78% 84%,#ffb0ff,transparent 49%),linear-gradient(140deg,#bcffff,#247bff 36%,#763aff 73%,#eedfff);box-shadow:inset 0 0 7px 2px #ffffffcf,0 14px 34px #414ff840,0 0 0 5px #ffffff61;animation:fluid 7.3s ease-in-out infinite}
+.orb .zl-veil{left:-12%;top:-8%;width:124%;height:115%;border-radius:44% 56% 65% 35%;box-shadow:inset 0 12px 18px #cfffff,inset 0 -18px 14px #fcafffb0;animation:swirl 9s linear infinite}
+.orb .zl-echo{left:3%;top:5%;width:94%;height:90%;border-radius:64% 36% 48% 52%;box-shadow:inset 1px 9px 14px #90fffba3,inset -4px -8px 15px #cf9eff82;border-color:#ffffff42;animation:swirl 13s linear infinite reverse}
+.orb .zl-glint{left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 24% 11% at 33% 12%,#ffffffd9,transparent),radial-gradient(ellipse 30% 12% at 56% 92%,#ebffffcc,transparent);transform:rotate(-19deg)}
+.orb .zl-orbit{left:-10%;top:-10%;width:120%;height:120%;animation:swirl 19s linear infinite}
+.orb .zl-spark{left:11%;top:11%;width:9%;height:9%;background:radial-gradient(ellipse 20% 50%,white 36%,#78aeff 65%,transparent),radial-gradient(ellipse 50% 20%,white 36%,#78aeff 65%,transparent);animation:wink 3.1s ease-in-out infinite}
+.orb .zl-second{left:82%;top:80%;width:12%;height:12%;animation-delay:-1.7s}
+.orb .zl-focus{top:0;left:0;width:100%;height:100%;transition:transform .32s ease-out}
+.orb .zl-gaze{position:absolute;left:30%;top:35%;width:40%;height:25%;display:flex;justify-content:space-between;animation:notice 10.4s ease-in-out infinite}
+.orb .zl-eye{width:25%;height:100%;border-radius:99px;background:linear-gradient(white 54%,#aaffff);box-shadow:0 0 9px #78f9ff,0 0 19px #71deff85;animation:blink 7.9s ease-in-out infinite}
+.orb .zl-signal{top:63%;left:34%;width:32%;height:12%;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .4s}
+.orb .zl-bar{width:10%;height:90%;border-radius:20px;background:#aaffff;box-shadow:0 0 6px #69fcff}
+.orb.hot .zl-signal{opacity:1}
+.orb.hot .zl-gaze{top:30%;animation:listen 5.2s ease-in-out infinite}
+.orb.hot .zl-veil{animation-duration:4.9s}
+.orb.still,.orb.still .zl-veil,.orb.still .zl-orbit,.orb.still .zl-spark,.orb.still .zl-soul,.orb.still .zl-gaze,.orb.still .zl-eye{animation:none}
+.orb.still .zl-eye{transform:scaleY(.18)}.orb.still{opacity:.78}
+.orb.thinking .zl-gaze{animation:ponder 2.8s ease-in-out infinite}
+.orb.thinking .zl-orbit{animation-duration:3s}
 .progress .orb{display:inline-block;vertical-align:middle;width:38px;height:38px;margin:0 16px 0 0}
 @keyframes drift{0%,100%{transform:translateY(2%) rotate(-3deg)}31%{transform:translateY(-4%) rotate(3deg)}52%{transform:translateY(-1%) rotate(1deg)}72%{transform:translateY(-3%) rotate(-5deg)}}
 @keyframes fluid{0%,100%{border-radius:51% 49% 48% 52% / 51% 53% 47% 49%}50%{border-radius:47% 53% 55% 45% / 55% 46% 54% 45%}}
@@ -54,7 +54,7 @@
 @keyframes blink{0%,23%,26%,67%,70%,72%,75%,100%{transform:scaleY(1)}24.5%,68.5%,73.5%{transform:scaleY(.07)}}
 @keyframes listen{0%,100%{transform:rotate(-8deg) translateX(-6%)}38%,62%{transform:rotate(6deg) translateX(5%) scaleY(1.09)}}
 @keyframes ponder{0%,100%{transform:translate(-18%,-32%)}50%{transform:translate(20%,-25%)}}
-@media(prefers-reduced-motion:reduce){.orb,.orb .soul,.orb .veil,.orb .orbit,.orb .eye,.orb .gaze,.orb .spark,.orb.hot .bar,.orb.hot .gaze,.orb.thinking .gaze{animation:none}}
+@media(prefers-reduced-motion:reduce){.orb,.orb .zl-soul,.orb .zl-veil,.orb .zl-orbit,.orb .zl-eye,.orb .zl-gaze,.orb .zl-spark,.orb.hot .zl-bar,.orb.hot .zl-gaze,.orb.thinking .zl-gaze{animation:none}}
 
 
 :root{color-scheme:light}body{color:#172342;background:#f6f8fd}header{background:#fff;border-color:#e6ebf5}header b:before,#draft,#percent{color:#2954fa}header nav>*{background:transparent;color:#52617c}button,a,#list button{background:#edf2ff;color:#254dcc}button:hover,a:hover{filter:brightness(.96);background:#e1eaff}
@@ -90,66 +90,62 @@ body.locked>:not(#gate){display:none!important}
 #cards button small{grid-column:2;grid-row:1/3;color:#2754ec;background:#eff4ff;border-radius:10px;padding:4px 9px}
 @media(max-width:540px){#project>.row h2{font-size:17px}#project>.row select,#project #create{padding:8px;font-size:13px}#launch .cue{font-size:12px}#project #cards button{padding:14px}#project #launch{padding:0 6%}}
 
-.orb .focus{transition:transform .48s cubic-bezier(.18,.85,.29,1)}
-.orb.tracking .focus{transition:transform .13s ease-out}
-.orb.tracking .gaze{animation:none;transform:scaleY(1.06)}
-@media(prefers-reduced-motion:reduce){.orb .focus,.orb.tracking .focus{transform:none!important;transition:none}}
-.orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye{animation:none!important}
+.orb .zl-focus{transition:transform .48s cubic-bezier(.18,.85,.29,1)}
+.orb.tracking .zl-focus{transition:transform .13s ease-out}
+.orb.tracking .zl-gaze{animation:none;transform:scaleY(1.06)}
+@media(prefers-reduced-motion:reduce){.orb .zl-focus,.orb.tracking .zl-focus{transform:none!important;transition:none}}
+.orb.living,.living .zl-soul,.living .zl-veil,.living .zl-orbit,.living .zl-spark,.living .zl-gaze,.living .zl-eye{animation:none!important}
 .living{transform:var(--ofloat,none);transition:transform var(--ofloatTime,2s) ease-in-out}
-.living .soul{border-radius:var(--oshape,50%);transition:border-radius var(--ofloatTime,2s) ease-in-out,transform .12s ease-out}
-.living .veil{transform:var(--oflow,none);transition:transform var(--oflowTime,2s) cubic-bezier(.32,.14,.65,.91)}
-.living .echo{transform:var(--owave,none);transition-duration:var(--owaveTime,3s)}
-.living .aurora{position:absolute;left:4%;top:4%;width:92%;height:92%;overflow:hidden;border-radius:50%;pointer-events:none;opacity:var(--oshine,.6);transition:opacity var(--olightTime,2s) ease-in-out}
-.living .aurora:before,.living .aurora:after{content:"";position:absolute;left:-17%;top:-17%;width:134%;height:134%;transition-property:transform,border-radius;transition-timing-function:cubic-bezier(.36,.08,.58,.97)}
-.living .aurora:before{background:radial-gradient(ellipse 77% 57% at 33% 23%,transparent 54%,#33ddff18 68%,#39eeff80 83%,#69faff38 92%,transparent 100%);transform:var(--olight,none);border-radius:var(--oflowCurve,50%);transition-duration:var(--olightTime,2s),var(--oflowTime,2s)}
-.living .aurora:after{background:radial-gradient(ellipse 65% 78% at 81% 73%,transparent 52%,#746fff24 67%,#ba88ff70 81%,#609dff2b 91%,transparent 100%);transform:var(--owave,none);border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s)}
-.living.still .aurora{opacity:.18}
-@media(prefers-reduced-motion:reduce){.living .aurora:before,.living .aurora:after{transition:none!important;transform:none!important}}
-.living .orbit{transform:var(--ostar,none);transition:transform var(--ostarTime,3s) ease-in-out}
-.living .spark{opacity:var(--ospark,.8);transition:opacity 1s}
-.living .second{opacity:calc(1.16 - var(--ospark,.8))}
-.living .gaze{transform:var(--olook,none);transition:transform var(--olookTime,.3s) cubic-bezier(.24,.88,.34,1.09)}
-.living.tracking .gaze{transform:none;transition-duration:.14s}
-.living .eye{transform:scaleY(var(--olid,1));transition:transform .08s ease-in-out}
-.living.still,.living.still .gaze{transform:none}
-.living.still .eye{transform:scaleY(.18)}
-@media(prefers-reduced-motion:reduce){.orb.living,.living .soul,.living .veil,.living .orbit,.living .spark,.living .gaze,.living .eye,.living .aurora{transition:none!important;transform:none!important;opacity:1}.living .soul{border-radius:50%}}
-.orb.living .orbit,.orb.living .veil,.orb.living .glint{display:none}
-.orb.living .soul{overflow:visible;background:radial-gradient(circle at 50% 45%,#172369 15%,#3943b9 49%,#6768fc 63%,#ffffffba 72%);box-shadow:0 12px 34px #4858f22e,inset 0 0 9px #fff9}
-.living .aura{position:absolute;inset:-4%;border-radius:50%;pointer-events:none;transition:transform .42s}
-.living .plume{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:38% 62% 61% 39% / 55% 42% 58% 45%;background:radial-gradient(ellipse at 47% 52%,transparent 44%,#11ecff88 59%,#91ffff 70%,transparent 76%);box-shadow:inset 2px 3px 5px #fff9;transform:var(--oflow);transition:transform var(--oflowTime) ease-in-out;mix-blend-mode:screen}
-.living .petal{background:radial-gradient(ellipse at 51% 46%,transparent 41%,#d135fda1 59%,#fcacf9 70%);transform:var(--owave);transition-duration:var(--owaveTime);border-radius:65% 35% 53% 47% / 44% 56% 36% 64%}
-.living .focus{z-index:1}
-.living .eye{width:22%;height:90%;box-shadow:0 0 9px #6effff}
-.living.hot .aura{transform:scale(1.11)}
-.living.still .aura{opacity:.35;transform:scale(.85)}
-.living.thinking .aura{transform:scale(.7)}
-.living .plume{mix-blend-mode:normal;background:radial-gradient(ellipse at 51% 53%,transparent 48%,#00cfff66 59%,#51faff 68%,#c0ffff 76%);box-shadow:inset 0 0 3px #76eaff}
-.living .petal{background:radial-gradient(ellipse at 54% 45%,transparent 47%,#9655ff66 58%,#ec85ff 70%,#ffe0f7 78%);box-shadow:inset 0 0 3px #dfafff}
-.living .aura{transition:transform .45s cubic-bezier(.24,.88,.34,1.25)}
-.living .aura:after{content:"";position:absolute;inset:5%;border-radius:45% 55% 65% 35%;border-top:2px solid #ffffffbc;border-bottom:1px solid #ffffffab;transform:var(--olight);transition:transform var(--olightTime) ease-in-out}
-.living .plume{border-radius:var(--oflowCurve,50%);transition:transform var(--oflowTime,1s) cubic-bezier(.34,.15,.64,.93),border-radius var(--oflowTime,1s) ease-in-out;box-shadow:inset 0 2px 5px #baffff9e,0 0 11px #38dbff42}
-.living .petal{border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s);box-shadow:inset 0 -3px 6px #fbdfff99,0 0 13px #8b56ff36}
-.living .aura:before{content:"";position:absolute;left:2%;top:4%;width:96%;height:92%;border-radius:var(--owaveCurve,50%);transform:var(--owave);background:radial-gradient(ellipse at 43% 58%,transparent 50%,#8effe799 64%,#81fffabc 69%,transparent 74%);transition:transform var(--owaveTime,2s),border-radius var(--oflowTime,1s)}
-.living .aura:after{border-radius:var(--oflowCurve,50%);transition:transform var(--olightTime,2s),border-radius var(--owaveTime,2s)}
-.living .signal{z-index:2}
-.living.hot .aura{transform:scale(var(--pulse,1.09))}
-.living.hot .eye{height:78%}
-.living.thinking .soul{transform:scale(.86)}
-.living.thinking .aura{transform:scale(.82);opacity:.42}
-.living.thinking .orbit{display:block;transform:var(--ostar);transition-duration:var(--ostarTime)}
-.living.thinking .spark{background:#81caff;box-shadow:0 0 10px #4a90ff;border-radius:50%;opacity:1}
-.living.still .aura{transform:scale(.86);opacity:.3}
-@media(prefers-reduced-motion:reduce){.living .aura,.living .plume,.living .aura:before,.living .aura:after{transition:none!important;transform:none!important}}
+.living .zl-soul{border-radius:var(--oshape,50%);transition:border-radius var(--ofloatTime,2s) ease-in-out,transform .12s ease-out}
+.living .zl-veil{transform:var(--oflow,none);transition:transform var(--oflowTime,2s) cubic-bezier(.32,.14,.65,.91)}
+.living .zl-echo{transform:var(--owave,none);transition-duration:var(--owaveTime,3s)}
+.living .zl-aurora{position:absolute;left:4%;top:4%;width:92%;height:92%;overflow:hidden;border-radius:50%;pointer-events:none;opacity:var(--oshine,.6);transition:opacity var(--olightTime,2s) ease-in-out}
+.living .zl-aurora:before,.living .zl-aurora:after{content:"";position:absolute;left:-17%;top:-17%;width:134%;height:134%;transition-property:transform,border-radius;transition-timing-function:cubic-bezier(.36,.08,.58,.97)}
+.living .zl-aurora:before{background:radial-gradient(ellipse 77% 57% at 33% 23%,transparent 54%,#33ddff18 68%,#39eeff80 83%,#69faff38 92%,transparent 100%);transform:var(--olight,none);border-radius:var(--oflowCurve,50%);transition-duration:var(--olightTime,2s),var(--oflowTime,2s)}
+.living .zl-aurora:after{background:radial-gradient(ellipse 65% 78% at 81% 73%,transparent 52%,#746fff24 67%,#ba88ff70 81%,#609dff2b 91%,transparent 100%);transform:var(--owave,none);border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s)}
+.living.still .zl-aurora{opacity:.18}
+@media(prefers-reduced-motion:reduce){.living .zl-aurora:before,.living .zl-aurora:after{transition:none!important;transform:none!important}}
+.living .zl-orbit{transform:var(--ostar,none);transition:transform var(--ostarTime,3s) ease-in-out}
+.living .zl-spark{opacity:var(--ospark,.8);transition:opacity 1s}
+.living .zl-second{opacity:calc(1.16 - var(--ospark,.8))}
+.living .zl-gaze{transform:var(--olook,none);transition:transform var(--olookTime,.3s) cubic-bezier(.24,.88,.34,1.09)}
+.living.tracking .zl-gaze{transform:none;transition-duration:.14s}
+.living .zl-eye{transform:scaleY(var(--olid,1));transition:transform .08s ease-in-out}
+.living.still,.living.still .zl-gaze{transform:none}
+.living.still .zl-eye{transform:scaleY(.18)}
+@media(prefers-reduced-motion:reduce){.orb.living,.living .zl-soul,.living .zl-veil,.living .zl-orbit,.living .zl-spark,.living .zl-gaze,.living .zl-eye,.living .zl-aurora{transition:none!important;transform:none!important;opacity:1}.living .zl-soul{border-radius:50%}}
+.orb.living .zl-orbit,.orb.living .zl-veil,.orb.living .zl-glint{display:none}
+.orb.living .zl-soul{overflow:visible;background:radial-gradient(circle at 50% 45%,#172369 15%,#3943b9 49%,#6768fc 63%,#ffffffba 72%);box-shadow:0 12px 34px #4858f22e,inset 0 0 9px #fff9}
+.living .zl-aura{position:absolute;inset:-4%;border-radius:50%;pointer-events:none;transition:transform .42s}
+.living .zl-plume{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:38% 62% 61% 39% / 55% 42% 58% 45%;background:radial-gradient(ellipse at 47% 52%,transparent 44%,#11ecff88 59%,#91ffff 70%,transparent 76%);box-shadow:inset 2px 3px 5px #fff9;transform:var(--oflow);transition:transform var(--oflowTime) ease-in-out;mix-blend-mode:screen}
+.living .zl-petal{background:radial-gradient(ellipse at 51% 46%,transparent 41%,#d135fda1 59%,#fcacf9 70%);transform:var(--owave);transition-duration:var(--owaveTime);border-radius:65% 35% 53% 47% / 44% 56% 36% 64%}
+.living .zl-focus{z-index:1}
+.living .zl-eye{width:22%;height:90%;box-shadow:0 0 9px #6effff}
+.living.hot .zl-aura{transform:scale(1.11)}
+.living.still .zl-aura{opacity:.35;transform:scale(.85)}
+.living.thinking .zl-aura{transform:scale(.7)}
+.living .zl-plume{mix-blend-mode:normal;background:radial-gradient(ellipse at 51% 53%,transparent 48%,#00cfff66 59%,#51faff 68%,#c0ffff 76%);box-shadow:inset 0 0 3px #76eaff}
+.living .zl-petal{background:radial-gradient(ellipse at 54% 45%,transparent 47%,#9655ff66 58%,#ec85ff 70%,#ffe0f7 78%);box-shadow:inset 0 0 3px #dfafff}
+.living .zl-aura{transition:transform .45s cubic-bezier(.24,.88,.34,1.25)}
+.living .zl-plume{border-radius:var(--oflowCurve,50%);transition:transform var(--oflowTime,1s) cubic-bezier(.34,.15,.64,.93),border-radius var(--oflowTime,1s) ease-in-out;box-shadow:inset 0 2px 5px #baffff9e,0 0 11px #38dbff42}
+.living .zl-petal{border-radius:var(--owaveCurve,50%);transition-duration:var(--owaveTime,2s);box-shadow:inset 0 -3px 6px #fbdfff99,0 0 13px #8b56ff36}
+.living .zl-aura:before{content:"";position:absolute;left:2%;top:4%;width:96%;height:92%;border-radius:var(--owaveCurve,50%);transform:var(--owave);background:radial-gradient(ellipse at 43% 58%,transparent 50%,#8effe799 64%,#81fffabc 69%,transparent 74%);transition:transform var(--owaveTime,2s),border-radius var(--oflowTime,1s)}
+.living .zl-signal{z-index:2}
+.living.hot .zl-aura{transform:scale(var(--pulse,1.09))}
+.living.hot .zl-eye{height:78%}
+.living.thinking .zl-soul{transform:scale(.86)}
+.living.thinking .zl-aura{transform:scale(.82);opacity:.42}
+.living.thinking .zl-orbit{display:block;transform:var(--ostar);transition-duration:var(--ostarTime)}
+.living.thinking .zl-spark{background:#81caff;box-shadow:0 0 10px #4a90ff;border-radius:50%;opacity:1}
+.living.still .zl-aura{transform:scale(.86);opacity:.3}
+@media(prefers-reduced-motion:reduce){.living .zl-aura,.living .zl-plume,.living .zl-aura:before,.living .zl-aura:after{transition:none!important;transform:none!important}}
 .orb.living.hot{transform:none}
-.orb.living .signal,.orb.living.tracking.hot .signal{left:25%;top:63%;width:50%;height:20%;display:flex;align-items:center;justify-content:space-between;pointer-events:none;border-radius:0;transform:none;overflow:visible}
-.orb.living .signal .bar{position:static;flex:0 0 3.8%;width:3.8%;height:8%;min-height:2px;border:0;margin:0;padding:0;border-radius:99px;box-shadow:0 0 3px #6cf6ff88;background:#ccffff;animation:none;transform:none;transition:height 58ms linear}
-.orb.living .signal .bar:nth-child(n+11){background:#ecdbff}
-@media(prefers-reduced-motion:reduce){.orb.living .signal .bar{transition:none}}
-.orb.living.hot .gaze{top:24%}
-.living .plume:before{content:"";position:absolute;left:12%;top:1%;width:74%;height:87%;border-radius:50%;border-top:3px solid #ffffffaa;filter:blur(1px);transform:rotate(32deg)}
-.living .petal:before{border-color:#ffc8fbab;transform:rotate(-44deg)}
-@media(prefers-reduced-motion:reduce){.orb.living.hot .signal .bar{animation:none}}
+.orb.living .zl-signal,.orb.living.tracking.hot .zl-signal{left:25%;top:63%;width:50%;height:20%;display:flex;align-items:center;justify-content:space-between;pointer-events:none;border-radius:0;transform:none;overflow:visible}
+.orb.living .zl-signal .zl-bar{position:static;flex:0 0 3.8%;width:3.8%;height:8%;min-height:2px;border:0;margin:0;padding:0;border-radius:99px;box-shadow:0 0 3px #6cf6ff88;background:#ccffff;animation:none;transform:none;transition:height 58ms linear}
+.orb.living .zl-signal .zl-bar:nth-child(n+11){background:#ecdbff}
+@media(prefers-reduced-motion:reduce){.orb.living .zl-signal .zl-bar{transition:none}}
+.orb.living.hot .zl-gaze{top:24%}
+@media(prefers-reduced-motion:reduce){.orb.living.hot .zl-signal .zl-bar{animation:none}}
 #profile{max-width:620px;padding:22px 16px;margin:auto}
 .identityCard,.roster,#profile #preferences,#identityForm{background:white;border:1px solid #e6ebf7;padding:20px;border-radius:22px;margin:0 0 14px}
 .identityCard{display:flex;gap:14px;align-items:center;background:linear-gradient(122deg,#effaff,#eeedff)}
@@ -439,42 +435,42 @@ body.inPersonal header nav{display:none}
 @media(max-width:980px){#chatPanel{position:absolute;inset:0 0 0 auto;width:min(440px,100%);z-index:8;box-shadow:-10px 0 50px #192e541a;background:white}#pcCompanion{padding:12px 16px}#personalNav{gap:0}#personalNav button{padding:8px;font-size:13px}#modeBrand{gap:4px}#modeBrand b,.chatFoot span:last-child{display:none}}
 @media(max-height:620px){#talkCenter{gap:5px}#personalDesk #pcCompanion #chatOrb{width:18vh;margin-bottom:4px}#answerText{max-height:20vh;font-size:16px}#pcCompanion{padding-block:6px}}
 
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora{border-radius:50%;transition-property:transform,opacity}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .plume,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora:before{border-radius:47% 53% 48% 52%;transition-property:transform}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .petal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aura:before,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .aurora:after{border-radius:54% 46% 53% 47%;transition-property:transform}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .soul{left:4%;top:4%;width:92%;height:92%;background:radial-gradient(circle at 48% 48%,var(--core) 12%,var(--edge) 56%,var(--light) 75%);box-shadow:0 6px 18px #4858f22e,inset 0 0 10px var(--light)}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .gaze{left:29%;width:41%;top:32%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle.hot .gaze{top:24%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .plume{background:radial-gradient(ellipse at 48% 52%,transparent 43%,var(--light) 69%,white 79%);opacity:.83}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .petal{background:radial-gradient(ellipse at 54% 45%,transparent 46%,var(--accent) 69%,white 79%);opacity:.8}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .eye{box-shadow:0 0 5px var(--light),0 0 12px #81faff80}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aura,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aurora{border-radius:50%;transition-property:transform,opacity}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-plume,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aurora:before{border-radius:47% 53% 48% 52%;transition-property:transform}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-petal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aura:before,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-aurora:after{border-radius:54% 46% 53% 47%;transition-property:transform}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-soul{left:4%;top:4%;width:92%;height:92%;background:radial-gradient(circle at 48% 48%,var(--core) 12%,var(--edge) 56%,var(--light) 75%);box-shadow:0 6px 18px #4858f22e,inset 0 0 10px var(--light)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-gaze{left:29%;width:41%;top:32%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle.hot .zl-gaze{top:24%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-plume{background:radial-gradient(ellipse at 48% 52%,transparent 43%,var(--light) 69%,white 79%);opacity:.83}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-petal{background:radial-gradient(ellipse at 54% 45%,transparent 46%,var(--accent) 69%,white 79%);opacity:.8}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-circle .zl-eye{box-shadow:0 0 5px var(--light),0 0 12px #81faff80}
 /* Separate sibling planes. Only the face clips its own internal light. */
-:is(#chatOrb,#launch,#stage,#styleScene) .orb .film{display:none;pointer-events:none;position:absolute}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .zl-film{display:none;pointer-events:none;position:absolute}
 :is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex){overflow:visible;filter:drop-shadow(0 3px 6px #394d9c38)}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .film,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .soul{
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-film,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-soul{
  display:block;box-shadow:none;border-radius:0;
  -webkit-clip-path:var(--outline);clip-path:var(--outline);
  transition:clip-path var(--obodyTime,560ms) linear,transform var(--obodyTime,560ms) linear
 }
-:is(#chatOrb,#launch,#stage,#styleScene) .orb .farFilm{inset:-1%;transform:var(--farFilm,rotate(30deg));background:linear-gradient(143deg,var(--light) 12%,var(--edge) 55%,var(--accent));opacity:.70}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb .midFilm{inset:1%;transform:var(--midFilm,rotate(-17deg));background:linear-gradient(35deg,var(--light),var(--edge) 52%,var(--accent) 90%);opacity:.78}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb .nearFilm{inset:3%;transform:var(--nearFilm,rotate(9deg));background:linear-gradient(145deg,var(--accent),var(--light) 62%,var(--edge));opacity:.84}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb .film:before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#ffffffa6,transparent 28%,transparent 74%,#ffffff66)}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .soul{
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .zl-farFilm{inset:-1%;transform:var(--farFilm,rotate(30deg));background:linear-gradient(143deg,var(--light) 12%,var(--edge) 55%,var(--accent));opacity:.70}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .zl-midFilm{inset:1%;transform:var(--midFilm,rotate(-17deg));background:linear-gradient(35deg,var(--light),var(--edge) 52%,var(--accent) 90%);opacity:.78}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .zl-nearFilm{inset:3%;transform:var(--nearFilm,rotate(9deg));background:linear-gradient(145deg,var(--accent),var(--light) 62%,var(--edge));opacity:.84}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb .zl-film:before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#ffffffa6,transparent 28%,transparent 74%,#ffffff66)}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-soul{
  left:7%;top:7%;width:86%;height:86%;overflow:hidden;
  background:radial-gradient(ellipse at 48% 47%,var(--core) 13%,var(--edge) 54%,var(--light) 77%)
 }
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .aura{inset:-13%;opacity:.74}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .plume{opacity:.74}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .plume:before{display:none}
-@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .film{transition:none;transform:none}}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .focus{z-index:3}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .focus{left:23%;top:23%;width:54%;height:54%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .gaze{left:27%;width:46%;height:30%;top:38%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.hot .gaze,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.still .gaze{top:31%;left:30%;width:40%;height:25%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .signal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.tracking.hot .signal{left:32%;width:36%;top:56%;height:14%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-hex .focus{inset:8%;width:84%;height:84%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .soul{transform:none}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-aura{inset:-13%;opacity:.74}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-plume{opacity:.74}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-aura:after,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-plume:before{display:none}
+@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living:is(.form-square,.form-star,.form-hex) .zl-film{transition:none;transform:none}}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .zl-focus{z-index:3}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .zl-focus{left:23%;top:23%;width:54%;height:54%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .zl-gaze{left:27%;width:46%;height:30%;top:38%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.hot .zl-gaze,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.still .zl-gaze{top:31%;left:30%;width:40%;height:25%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .zl-signal,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star.tracking.hot .zl-signal{left:32%;width:36%;top:56%;height:14%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-hex .zl-focus{inset:8%;width:84%;height:84%}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .zl-soul{transform:none}
 :is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament{position:absolute;z-index:5;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;top:var(--crest,6%);transition:top var(--obodyTime,560ms) linear,transform var(--obodyTime,560ms) linear;transform-origin:50% 88%}
 .ornament.gala{width:55%;height:46%;left:36%;transform:translateY(-63%) rotate(calc(14deg + var(--bank,0deg)))}
 .ornament.silk{width:74%;height:51%;left:11%;transform:translateY(-44%) rotate(calc(-7deg + var(--bank,0deg)))}
@@ -486,9 +482,9 @@ body.inPersonal header nav{display:none}
 :is(#chatOrb,#launch,#stage,#styleScene) .orb.living.form-star .ornament.shades{left:21%;top:39%;width:58%;height:26%}
 :is(#chatOrb,#launch,#stage,#styleScene) .orb.living.hot .ornament.shades{top:20%}
 :is(#chatOrb,#launch,#stage,#styleScene) .orb.living.hot.form-star .ornament.shades{top:30%}
-:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .orbit{display:none}
+:is(#chatOrb,#launch,#stage,#styleScene) .orb.living.thinking .zl-orbit{display:none}
 
-@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .zl-soul,:is(#chatOrb,#launch,#stage,#styleScene) .orb.living .ornament{transition:none}}
 /* Ornaments */
 .ornament.gala{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20130%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22i%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23514999%22%2F%3E%3Cstop%20offset%3D%220.167%22%20stop-color%3D%22%2387dff8%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23efffff%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%238581df%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23e4c8fa%22%2F%3E%3Cstop%20offset%3D%220.833%22%20stop-color%3D%22%23f6ffff%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%235271bf%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22n%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23111d48%22%2F%3E%3Cstop%20offset%3D%220.250%22%20stop-color%3D%22%23324582%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23162557%22%2F%3E%3Cstop%20offset%3D%220.750%22%20stop-color%3D%22%23445a94%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%230b1133%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23639efa%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23d2fafa%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23a696ff%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%236462ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%22104%22%20rx%3D%2276%22%20ry%3D%2219%22%20fill%3D%22%23142152%22%20opacity%3D%22.38%22%2F%3E%3Cpath%20d%3D%22M4%2098Q10%2078%2080%2078T156%2098V103Q155%20120%2080%20120T4%20103Z%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2298%22%20rx%3D%2276%22%20ry%3D%2218%22%20fill%3D%22url%28%23n%29%22%20stroke%3D%22url%28%23i%29%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M27%2022Q39%2069%2034%2095Q80%20111%20126%2095Q121%2069%20133%2022Z%22%20fill%3D%22url%28%23n%29%22%20stroke%3D%22url%28%23i%29%22%20stroke-width%3D%222%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2222%22%20rx%3D%2253%22%20ry%3D%2213%22%20fill%3D%22url%28%23i%29%22%2F%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%2222%22%20rx%3D%2249%22%20ry%3D%2210%22%20fill%3D%22%23252c5e%22%2F%3E%3Cpath%20d%3D%22M39%2034L47%2071L60%2074L56%2037Z%22%20fill%3D%22%23b7d9ff%22%20opacity%3D%22.24%22%2F%3E%3Cpath%20d%3D%22M34%2075Q80%2089%20126%2075L126%2094Q80%20110%2034%2094Z%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%23ffffffaa%22%2F%3E%3Cpath%20d%3D%22M102%2059L106%2079L123%2084L106%2089L102%20107L97%2089L82%2084L97%2079Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23ccfaff%22%2F%3E%3Cpath%20d%3D%22M130%201L132%2012L143%2015L132%2018L130%2030L127%2018L116%2015L127%2012Z%22%20fill%3D%22%23f2ffff%22%2F%3E%3C%2Fsvg%3E")}
 .ornament.silk{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20135%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23640b22%22%2F%3E%3Cstop%20offset%3D%220.250%22%20stop-color%3D%22%23ba112c%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23fe4f40%22%2F%3E%3Cstop%20offset%3D%220.750%22%20stop-color%3D%22%23c71123%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%2378091d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22g%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23885019%22%2F%3E%3Cstop%20offset%3D%220.167%22%20stop-color%3D%22%23f4bc59%22%2F%3E%3Cstop%20offset%3D%220.333%22%20stop-color%3D%22%23fff9cf%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%23b97923%22%2F%3E%3Cstop%20offset%3D%220.667%22%20stop-color%3D%22%23f8d574%22%2F%3E%3Cstop%20offset%3D%220.833%22%20stop-color%3D%22%23fffada%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%23bd7315%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22j%22%20cx%3D%22.34%22%20cy%3D%22.24%22%20r%3D%22.78%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23a4ffdf%22%2F%3E%3Cstop%20offset%3D%22.78%22%20stop-color%3D%22%23128d8a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23074152%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22band%22%20%3E%3Cstop%20offset%3D%220.000%22%20stop-color%3D%22%23481020%22%2F%3E%3Cstop%20offset%3D%220.500%22%20stop-color%3D%22%2385232e%22%2F%3E%3Cstop%20offset%3D%221.000%22%20stop-color%3D%22%234e0d1a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2298%22%20cy%3D%2291%22%20rx%3D%2287%22%20ry%3D%2219%22%20fill%3D%22%233e122e%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M15%2083Q18%2025%2097%2020Q176%2023%20181%2083Z%22%20fill%3D%22url%28%23r%29%22%2F%3E%3Cpath%20d%3D%22M97%2021Q51%2024%2046%2080M97%2021Q128%2027%20139%2079M97%2021Q75%2042%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23ffcb65%22%20stroke-width%3D%222%22%20opacity%3D%22.74%22%2F%3E%3Cpath%20d%3D%22M12%2076Q92%2054%20184%2076L181%20100Q100%2082%2014%20100Z%22%20fill%3D%22url%28%23band%29%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M20%2085Q93%2066%20175%2085%22%20stroke%3D%22%23e6a44c%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2217%22%20r%3D%2213%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cellipse%20cx%3D%2297%22%20cy%3D%2210%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23fff3c6%22%2F%3E%3Cpath%20d%3D%22M96%2056L121%2077L96%20101L70%2077Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2278%22%20r%3D%2213%22%20fill%3D%22url%28%23j%29%22%20stroke%3D%22%23fff0a9%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M176%2087Q188%2092%20188%20106%22%20stroke%3D%22%23ecba63%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M188%20102L198%20130L176%20129Z%22%20fill%3D%22url%28%23r%29%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22104%22%20r%3D%226%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E")}
@@ -580,13 +576,21 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 #personalDesk #sayForm #sendPersonal{width:48px;padding:0}
 #personalDesk #sayForm.byVoice #sendPersonal,#personalDesk #sayForm:not(.byVoice) #speakNow{display:none}
 #personalDesk #talkTop #chatService,#personalDesk #talkTop #talkModel,#personalNav button{height:44px;min-height:44px;box-sizing:border-box;padding-block:0}
+
+/* Orb-only paint boundary. Keep keyboard focus on the host and ornaments independent. */
+.orb.living{isolation:isolate;border:0!important;caret-color:transparent;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.orb.living .zl-soul,.orb.living .zl-focus,.orb.living .zl-eye,.orb.living .zl-veil,.orb.living .zl-aurora,.orb.living .zl-aura,.orb.living .zl-plume,.orb.living .zl-glint,.orb.living .zl-gaze,.orb.living .zl-signal,.orb.living .zl-bar,.orb.living .zl-film,.orb.living .zl-orbit,.orb.living .zl-spark,
+.orb.living .zl-film:before,.orb.living .zl-aura:before,.orb.living .zl-aurora:before,.orb.living .zl-aurora:after{
+ border:0!important;outline:0!important;text-decoration:none!important;caret-color:transparent!important
+}
+.orb.living .zl-aura:after,.orb.living .zl-plume:before,.orb.living .zl-plume:after,.orb.living .zl-eye:before,.orb.living .zl-eye:after{content:none!important;display:none!important}
 </style>
 <header><div id="modeBrand"><b>智灵伴析</b><div id="modeSwitch" role="group" aria-label="切换模式"><button type="button" id="workMode" aria-pressed="true">工作</button><button type="button" id="personalMode" aria-pressed="false">个人</button></div></div><div hidden id="personalNav"><button id="stylePersonal">外观</button><button id="openBio">个人档案</button><button id="openLog">会话记录</button></div><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">服务设置</button></nav></header>
 <div id="personalDesk" hidden>
  <div id="pcCompanion">
   <div id="talkTop"><button type="button" id="chatService">对话服务</button><select hidden id="talkModel" aria-label="切换对话模型"></select></div>
   <div id="talkCenter">
-   <button id="chatOrb" aria-label="聚焦对话输入"><div class="orb living form-circle"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="film farFilm"></div><div class="film midFilm"></div><div class="film nearFilm"></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus" ><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div></div></div></button>
+   <button id="chatOrb" aria-label="聚焦对话输入"><div class="orb living form-circle"><div class="zl-orbit"><div class="zl-spark"></div><div class="zl-spark zl-second"></div></div><div class="zl-film zl-farFilm"></div><div class="zl-film zl-midFilm"></div><div class="zl-film zl-nearFilm"></div><div class="zl-soul"><div class="zl-aura"><div class="zl-plume"></div><div class="zl-plume zl-petal"></div></div><div class="zl-aurora"></div><div class="zl-veil"></div><div class="zl-veil zl-echo"></div><div class="zl-glint"></div><div class="zl-focus" ><div class="zl-gaze"><div class="zl-eye"></div><div class="zl-eye"></div></div></div></div></div></button>
    <div id="lastAsk" hidden></div>
    <div id="answerText" aria-live="polite"></div>
    <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#587297" hidden>天气数据 · Open-Meteo</a><button id="memoryNotice" hidden></button>
@@ -606,7 +610,7 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
  </div>
 </div>
 
-<div hidden id="convertStatus" role="status"></div><section id="project"><div id="transfers" hidden></div><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div></div></div></button><button id="autoText" aria-pressed="false">自动接收小程序转写 · 关</button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
+<div hidden id="convertStatus" role="status"></div><section id="project"><div id="transfers" hidden></div><button id="launch"><div class="launchCopy"><div class="intro">开始访谈</div><div class="cue">录音、转写、提炼需求</div><div class="enter">进入录音</div></div><div class="orb living"><div class="zl-orbit"><div class="zl-spark"></div><div class="zl-spark zl-second"></div></div><div class="zl-soul"><div class="zl-aura"><div class="zl-plume"></div><div class="zl-plume zl-petal"></div></div><div class="zl-aurora"></div><div class="zl-veil"></div><div class="zl-veil zl-echo"></div><div class="zl-glint"></div><div class="zl-focus"><div class="zl-gaze"><div class="zl-eye"></div><div class="zl-eye"></div></div></div></div></div></button><button id="autoText" aria-pressed="false">自动接收小程序转写 · 关</button><button hidden id="resumeProject"></button><button id="returnHome">所有项目</button><div class="row"><h2 class="wide">我的项目</h2><select id="bucket" style="width:auto"><option>进行中</option><option>已归档</option><option>回收站</option></select><button id="create">新建项目</button></div><div id="cards"></div>
 <details id="radar"><summary>需求雷达 <span>跨访谈分析</span></summary>
 <div class="rRow"><small id="rMeta"></small><button id="rDemo">看示例</button></div>
 <form id="rFind" class="rRow"><input id="rInput" maxlength="60" placeholder="输入主题或同义词，用空格分开"><button class="go">分析</button></form>
@@ -615,7 +619,7 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 <div class="panel"><small>项目进展</small><h3 id="team"></h3><div id="log"></div><div class="row"><input id="note" class="wide" placeholder="记录决策、阻塞或下一步" maxlength="500"><button id="post">更新</button></div><button class="go" id="capture">录制新访谈</button></div></div><article id="flow" style="margin-top:16px"><div class="row"><h2 class="wide">项目推进</h2><small id="version"></small></div>
 <div id="steps" class="row"></div><div id="panel" style="margin-top:16px"></div></article>
 </section>
-<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="orbit"><div class="spark"></div><div class="spark second"></div></div><div class="soul"><div class="aura"><div class="plume"></div><div class="plume petal"></div></div><div class="aurora"></div><div class="veil"></div><div class="veil echo"></div><div class="glint"></div><div class="focus"><div class="gaze"><div class="eye"></div><div class="eye"></div></div></div><div class="signal"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
+<section id="stage" hidden><small>访谈录音</small><h2>记录一次对话</h2><select id="target"></select><div class="orb living" id="ball"><div class="zl-orbit"><div class="zl-spark"></div><div class="zl-spark zl-second"></div></div><div class="zl-soul"><div class="zl-aura"><div class="zl-plume"></div><div class="zl-plume zl-petal"></div></div><div class="zl-aurora"></div><div class="zl-veil"></div><div class="zl-veil zl-echo"></div><div class="zl-glint"></div><div class="zl-focus"><div class="zl-gaze"><div class="zl-eye"></div><div class="zl-eye"></div></div></div><div class="zl-signal"><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div><div class="zl-bar"></div></div></div></div><div id="clock">00:00</div><div id="pinBar" hidden><div id="pinButtons"></div><small aria-live="polite" id="markState"></small></div><div id="controls"></div><p>每次录音独立保存。请先征得参与者同意。</p><button id="view">查看访谈与结果</button></section>
 <section id="profile" hidden>
 <div class="identityCard">
 <button id="myPhoto" class="idBadge" aria-label="编辑头像"></button>
@@ -1849,14 +1853,14 @@ function follow(){
   const r=orb.getBoundingClientRect()
   if(!r.width||r.bottom<0||r.top>innerHeight)continue
   orb.classList.add('tracking')
-  orb.querySelector('.focus').style.transform=lookAt(point.x,point.y,r)
+  orb.querySelector('.zl-focus').style.transform=lookAt(point.x,point.y,r)
  }
 }
 function relax(){
  point=null;clearTimeout(relaxTimer)
  for(const orb of eyes){
   orb.classList.remove('tracking')
-  orb.querySelector('.focus').style.transform=''
+  orb.querySelector('.zl-focus').style.transform=''
  }
 }
 function track(e){
@@ -1899,7 +1903,7 @@ function voiceLevels(){
  }
 }
 function watchVolume(stream,mr){
- const signal=el('ball').querySelector('.signal'),bars=Array.from(signal.children),levels=voiceLevels()
+ const signal=el('ball').querySelector('.zl-signal'),bars=Array.from(signal.children),levels=voiceLevels()
  let ctx,frame,source,closed=false,last=0
  function paint(samples){
   const values=levels(samples)
@@ -2187,11 +2191,11 @@ function contour(form,t,seed=0){
   const f=shape(source.orbShape),s=skin(source.skin)
   for(const item of shapes)target.classList.toggle('form-'+item.id,item.id===f)
   target.dataset.skin=s.id
-  if(!target.querySelector('.film')){
+  if(!target.querySelector('.zl-film')){
    for(const name of ['farFilm','midFilm','nearFilm']){
     const film=document.createElement('div')
-    film.className='film '+name
-    target.querySelector('.soul').before(film)
+    film.className='zl-film zl-'+name
+    target.querySelector('.zl-soul').before(film)
    }
   }
   target.style.cssText=s.paint+contour(f,0,seed)
