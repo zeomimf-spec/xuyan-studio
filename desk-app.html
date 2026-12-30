@@ -1,5 +1,12 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.17.0-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
+#sayForm.byVoice .sayField,#sayForm.byVoice #sendPersonal,#sayForm.byVoice .chatFoot span:last-child,#sayForm:not(.byVoice) #speakNow{display:none}
+#sayForm.byVoice .composer{max-width:390px;margin:auto;padding:7px;border-radius:36px}
+#speakNow{flex:1;border-radius:26px;background:linear-gradient(120deg,#176ff8,#4644ef);color:white;height:48px;font-size:16px}
+#toggleInput{flex:none;color:#2352ab;background:#edf4ff;border-radius:25px;min-height:40px;padding:0 14px}
+#answerText[role=button]{cursor:pointer}
+#answerText[role=button]:after{content:"查看完整对话";display:block;color:#536e99;font:13px system-ui;margin-top:10px}
+</style><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#20243a;font:15px/1.6 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#fff;padding:16px 4%;border-bottom:1px solid #e7e8ef}b{font-size:19px}header b:before{content:'❚❙❘';color:#6355ce;margin-right:12px}small,a,#msg{font-size:13px;color:#696d86}button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;border:0;padding:9px 14px;border-radius:11px;background:#eff0fa;color:#50499a;text-decoration:none;font-weight:550}button:hover{filter:brightness(.96)}button:disabled{opacity:.55}.go{background:#594ac9;color:white}main{max-width:1550px;margin:24px auto;display:grid;grid-template-columns:245px 1fr 1fr;gap:18px;padding:0 3%}article,aside,dialog{min-width:0;background:white;border:1px solid #e8e9f0;border-radius:21px;padding:20px;box-shadow:0 6px 25px #24266205}dialog{width:min(440px,95vw);color:inherit}dialog::backdrop{background:#13123066}h3{margin:0 0 16px}textarea,input,select{width:100%;padding:12px;border:1px solid #e5e6ef;border-radius:12px;background:#fafbfe;outline-color:#6655cc}textarea{line-height:1.85;resize:vertical;height:50vh;margin:14px 0}#title{padding:8px 0;font-weight:bold;font-size:22px;background:white;border:0}#list{max-height:58vh;overflow:auto}#list button{display:block;text-align:left;width:100%;background:white;color:#323249;margin-top:6px;overflow-wrap:anywhere}#list .sel{background:#efedff;color:#594ac9}#list small{display:block;font-weight:400}#msg{max-width:1550px;margin:16px auto -10px;padding:0 4%;color:#595191}#rec{background:#ffedea;color:#b02b37}#doc{height:57vh;background:#fff}audio{width:100%}#draft{color:#685aca}#status{overflow-wrap:anywhere}#add{width:100%;margin-bottom:14px}header nav{margin-left:auto}.row{margin-top:10px}#danger{color:#a03946;background:white}#folder{width:auto;margin:9px 0;font-size:14px}#pairCode{letter-spacing:1px}#busy{color:#b52d43}#links{margin-top:18px}
 @media(max-width:1030px){main{grid-template-columns:215px 1fr}#result{grid-column:2}}@media(max-width:720px){main{display:block}article,aside{margin-bottom:12px;padding:15px}#list{display:flex;max-height:100px}#list button{min-width:150px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header nav{margin:0}button,a{padding:8px 10px;font-size:14px}#add,#search{width:48%;margin:0}textarea{height:36vh}#doc{height:45vh}#folder{padding:6px}}
 .hl-risk,.hl-key,.hl-num,.hl-ask{font-weight:700;border-radius:4px}
@@ -566,8 +573,8 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
    <div id="answerText" aria-live="polite"></div>
    <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#587297" hidden>天气数据 · Open-Meteo</a><button id="memoryNotice" hidden></button>
   </div>
-  <form id="sayForm">
-   <div class="composer"><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+  <form id="sayForm" class="byVoice">
+   <div class="composer"><button type="button" id="speakNow">点击说话</button><button type="button" id="toggleInput">打字</button><div class="sayField"><textarea rows="1" maxlength="500" id="sayInput" aria-label="消息" placeholder="和灵析聊聊，或告诉我你想记住的事…"></textarea><span aria-hidden="true" id="sayHint"></span></div><button type="submit" id="sendPersonal" aria-label="发送" disabled><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
    <div class="chatFoot"><button type="button" id="chatService">对话服务</button><select hidden id="talkModel" aria-label="切换对话模型"></select><span id="talkSync" role="status"></span><span>Enter 发送 · Shift + Enter 换行</span></div>
   </form>
  </div>
@@ -2284,10 +2291,42 @@ function contour(form,t,seed=0){
    setPhoto(avatar);identityText();msg('已保存个人信息')
   }
  })
+// Keep the full answer in history. Only animate the two most recent lines.
+function speakLines(text,paint,limit=14){
+ const lines=[]
+ for(const part of text.replace(/([。！？!?；])/g,"$1\n").split(/\n+/)){
+  let row='',width=0
+  for(const ch of part.trim()){
+   const w=ch.codePointAt(0)<128?.58:1
+   if(width+w>limit&&!/[，。！？、；：”」,.!?]/.test(ch)){lines.push(row);row='';width=0}
+   row+=ch;width+=w
+  }
+  if(row)lines.push(row)
+ }
+ let timer,i=0,j=0
+ function step(){
+  const chars=Array.from(lines[i])
+  j+=1
+  paint((i?lines[i-1]+'\n':'')+chars.slice(0,j).join(''))
+  let gap=52
+  if(j>=chars.length){if(++i===lines.length)return;j=0;gap=560}
+  timer=setTimeout(step,gap)
+  timer.unref?.()
+ }
+ if(lines.length)step()
+ return ()=>clearTimeout(timer)
+}
  function reply(text,question='',saved=''){
   el('weatherSource').hidden=true
   el('lastAsk').hidden=!question;el('lastAsk').textContent=question
-  el('answerText').textContent=text;el('answerText').scrollTop=0
+  stopText?.()
+  const output=el('answerText')
+  output.scrollTop=0
+  if(question&&!sending){
+   output.setAttribute('role','button');output.tabIndex=0
+  }else{output.removeAttribute('role');output.removeAttribute('tabindex')}
+  if(!question||sending||matchMedia('(prefers-reduced-motion: reduce)').matches)output.textContent=text
+  else stopText=speakLines(text,line=>output.textContent=line,innerWidth>700?24:13)
   el('memoryNotice').hidden=!saved;el('memoryNotice').textContent=saved
   lastReply=question
  }
@@ -2325,6 +2364,7 @@ function contour(form,t,seed=0){
  }
  function show(which){
   if(editing&&!confirm('放弃未保存的档案修改？'))return false
+  if(which)resetVoice()
   editing=false;panel=which
   el('panelName').textContent=which==='bio'?'个人档案':'会话记录'
   el('chatPanel').hidden=!which;el('chatPanel').scrollTop=0
@@ -2339,6 +2379,7 @@ function contour(form,t,seed=0){
   if(!initial&&active===on)return
   if(!initial&&(busy||stop||sending||!el('identityForm').hidden||!el('memberForm').hidden))return alert('请先结束录音、处理或编辑。')
   if(!show(''))return
+  resetVoice();stopText?.()
   active=on
   el('workMode').setAttribute('aria-pressed',String(!on));el('personalMode').setAttribute('aria-pressed',String(on))
   window.localStorage.setItem(pref,on?'personal':'work')
@@ -2364,7 +2405,58 @@ function contour(form,t,seed=0){
  on('openBio',()=>show(panel==='bio'?'':'bio'))
  on('memoryNotice',()=>show('bio'))
  on('closePersonal',()=>show(''));on('cancelBio',()=>{editing=false;show('')})
- on('chatOrb',()=>input.focus())
+ let recognizer=null,voiceApproved=false,voiceTimeout,stopText
+ const speechButton=el('speakNow'),toggle=el('toggleInput'),form=el('sayForm')
+ function resetVoice(){
+  clearTimeout(voiceTimeout)
+  const rec=recognizer
+  recognizer=null
+  speechButton.textContent='点击说话'
+  toggle.textContent=form.classList.contains('byVoice')?'打字':'语音'
+  if(rec)try{rec.abort()}catch{}
+ }
+ function useKeys(on){
+  resetVoice()
+  form.classList.toggle('byVoice',!on)
+  toggle.textContent=on?'语音':'打字'
+  if(on){fitMessage();input.focus()}
+ }
+ function talk(){
+  if(!active||sending||editing||sfBusy)return
+  if(recognizer){recognizer.stop();speechButton.textContent='正在识别…';return}
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(input.value.trim()){useKeys(true);return msg('请先发送或清空草稿')}
+  if(!Recognition){useKeys(true);return msg('此浏览器不支持语音，请使用键盘')}
+  if(!voiceApproved&&!confirm('浏览器可能将语音交给其识别服务处理，结束后自动发送文字。允许本次页面使用语音吗？'))return
+  voiceApproved=true
+  try{
+   const rec=recognizer=new Recognition()
+   rec.lang='zh-CN';rec.continuous=false;rec.interimResults=false
+   let transcript=''
+   rec.onresult=e=>{transcript=Array.from(e.results).map(x=>x[0].transcript).join('').trim().slice(0,500)}
+   rec.onerror=()=>{if(rec===recognizer){useKeys(true);msg('无法识别，请检查麦克风和网络，或打字发送')}}
+   rec.onend=()=>{
+    if(rec!==recognizer)return
+    resetVoice()
+    if(!active||document.hidden)return
+    if(!transcript)return msg('没听清，请再说一次')
+    input.value=transcript;input.oninput();form.requestSubmit()
+    if(input.value)useKeys(true)
+   }
+   rec.start()
+   speechButton.textContent='正在听 · 点击结束'
+   toggle.textContent='取消'
+   voiceTimeout=setTimeout(()=>{if(rec===recognizer)rec.stop()},45000)
+  }catch{useKeys(true);msg('无法打开麦克风，请检查浏览器权限')}
+ }
+ toggle.onclick=()=>recognizer?resetVoice():useKeys(form.classList.contains('byVoice'))
+ speechButton.onclick=talk
+ on('chatOrb',()=>form.classList.contains('byVoice')?talk():input.focus())
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)resetVoice()})
+ window.addEventListener('pagehide',resetVoice)
+ on('answerText',()=>{if(lastReply)show('log')})
+ el('answerText').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el('answerText').click()}}
+
  on('chatService',openKeys)
  on('clearChat',()=>{
   if(!sending&&confirm(account.guest?'清空本机体验会话？个人档案单独保留。':'清空当前账号的会话记录？个人档案将单独保留。')&&persistTalk({...state(),turns:[],clear:stamp()})){weatherPending=null;lastCity='';history();reply(greeting(book))}
@@ -2469,6 +2561,7 @@ function contour(form,t,seed=0){
   const learned=Object.keys(fields).filter(k=>value(p,k)!==value(old,k)).map(k=>fields[k]).join('、')
   const turn={id,q,at,a:'',failed:true}
   if(!persistTalk({...p,turns:trim([...p.turns,turn])}))return
+  speechButton.disabled=true;speechButton.textContent='正在思考…'
   sending=true;el('talkModel').disabled=el('chatService').disabled=true;input.value='';input.oninput();mode.inert=true
   el('chatProfile').inert=true;el('clearChat').disabled=true
   orb.classList.add('thinking');reply('正在思考…',q)
@@ -2480,9 +2573,10 @@ function contour(form,t,seed=0){
    else if(/^(你好|嗨|早上好|晚上好|hello)[呀啊！!。]*$/i.test(q))a=greeting(book)
    else{a=online?chatProblem(e):'当前可查询和更新记忆。自由对话请先在下方「对话服务」中配置密钥并选择模型。';failed=true}
   }
-  if(failed&&!input.value)input.value=q
+  if(failed&&!input.value){input.value=q;useKeys(true)}
   const latest=state()
   const ok=persistTalk({...latest,turns:latest.turns.map(m=>m.id===id?{...m,a,failed}:m)})
+  speechButton.disabled=false;speechButton.textContent='点击说话'
   sending=false;el('talkModel').disabled=el('chatService').disabled=false;mode.inert=false;el('chatProfile').inert=false;el('clearChat').disabled=false
   orb.classList.remove('thinking')
   reply(a,q,ok&&learned?'已记住 · '+learned+'  ›':'')
