@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.21.0-web"><title>智灵伴析 · 个人与工作空间</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.21.1-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
 #sayForm.byVoice .sayField,#sayForm.byVoice #sendPersonal,#sayForm.byVoice .chatFoot span:last-child,#sayForm:not(.byVoice) #speakNow{display:none}
 #sayForm.byVoice .composer{max-width:390px;margin:auto;padding:7px;border-radius:36px}
@@ -586,13 +586,17 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
 .orb.living .zl-aura:after,.orb.living .zl-plume:before,.orb.living .zl-plume:after,.orb.living .zl-eye:before,.orb.living .zl-eye:after{content:none!important;display:none!important}
 /* Desktop glass surfaces. Keep all paint outside the orb subtree. */
 body.locked,body.wideDesk,body.inPersonal{
- isolation:isolate;background:
- radial-gradient(ellipse at 7% 27%,#b4e8ff,transparent 48%),
- radial-gradient(ellipse at 90% 94%,#c9beff,transparent 46%),linear-gradient(125deg,#e7eaff,#f5faff 55%,#e8f6ff);
+ isolation:isolate;background:radial-gradient(ellipse at 55% 28%,#f3faff 0%,transparent 61%),linear-gradient(155deg,#c4e6ff,#dfF2ff 51%,#badcff);
  --rim:inset 0 1px 1px #fff,inset 0 -1px 1px #96a9e544,0 8px 30px #324a9620;
 }
 body.locked>#prism,body.wideDesk>#prism,body.inPersonal>#prism{display:block!important;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-#prism{display:none}
+#prism{display:none;overflow:hidden}
+#prism svg{position:absolute;inset:0;display:block;width:200%;height:100%;animation:zlTide 46s linear infinite}
+#prism svg:nth-child(2){animation-duration:63s;animation-delay:-20s}
+#prism svg:nth-child(3){animation-duration:38s;animation-delay:-13s}
+@keyframes zlTide{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){#prism svg{animation:none}}
+body:has(#tiles[open]) #prism svg,#prism[data-paused] svg{animation-play-state:paused}
 body.locked #gate,body.wideDesk header,body.inPersonal header,#personalDesk #chatPanel,#personalDesk .composer,#desktop #rail,#desktop :is(#editor,#inspector),body.wideDesk #stage:not([hidden]),body.wideDesk #profile>div:not([hidden]){
  background:linear-gradient(130deg,#ffffffda,#f6f9ffae);border:1px solid #ffffffd9;box-shadow:var(--rim);backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)
 }
@@ -3310,11 +3314,32 @@ function splitDesk(pad,accountId){
 }
 function mountGlass(){
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
- let near=null,mouse=[.48,.42],dirty=true
+ let near=null
+ const waves=document.createElement('div')
+ waves.id='prism';waves.setAttribute('aria-hidden','true')
+ // Two identical periods make each moving waterline wrap without a jump.
+ function tide(i,y,amp,tint,opacity){
+  const curl=' c 300 '+(-amp)+' 500 '+(-amp)+' 800 0 s 500 '+amp+' 800 0'
+  const line='M0 '+y+curl+curl
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('viewBox','0 0 3200 1000');svg.setAttribute('preserveAspectRatio','none')
+  const id='zlTideFill'+i
+  svg.innerHTML='<defs><linearGradient id="'+id+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+tint+'" stop-opacity="'+opacity+'"/><stop offset="1" stop-color="'+tint+'" stop-opacity="0"/></linearGradient></defs>'+
+   '<path d="'+line+' V1150 H0Z" fill="url(#'+id+')"/>'+
+   '<path d="'+line+'" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" fill="none"/>'+
+   '<path d="'+line+'" transform="translate(0,7)" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none"/>'
+  waves.append(svg)
+ }
+ tide(1,646,158,'#87c5fc',.45)
+ tide(2,765,119,'#ffffff',.78)
+ tide(3,836,93,'#74bafe',.48)
+ document.body.prepend(waves)
+ const pause=()=>waves.toggleAttribute('data-paused',document.hidden)
+ document.addEventListener('visibilitychange',pause);pause()
  const reset=()=>{if(near){near.style.removeProperty('--pullX');near.style.removeProperty('--pullY');near=null}}
  document.addEventListener('pointermove',e=>{
   if(reduce.matches||e.pointerType!=='mouse'||e.buttons){reset();return}
-  mouse=[e.clientX/innerWidth,e.clientY/innerHeight]
   const target=e.target.closest(':is(#pcNav,#nav,#rightNav,#personalNav,#pcTools,#cards,#list,#gate,#modeSwitch) button:not(:disabled)')
   if(target!==near)reset()
   if(target){
@@ -3323,98 +3348,10 @@ function mountGlass(){
    target.style.setProperty('--pullX',((e.clientX-b.left)/b.width-.5)*6+'px')
    target.style.setProperty('--pullY',((e.clientY-b.top)/b.height-.5)*4+'px')
   }
-  drawSoon()
  },{passive:true})
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget||near&&!near.contains(e.relatedTarget))reset()})
  window.addEventListener('blur',reset)
- const canvas=document.createElement('canvas')
- canvas.id='prism';canvas.setAttribute('aria-hidden','true')
- const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'})
- let frame=0,previous=0,px=.48,py=.42,paused=true
- function drawSoon(){if(!paused&&!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
- if(!gl)return
- const program=gl.createProgram()
- function attachGL(type,src){
-  const shader=gl.createShader(type)
-  gl.shaderSource(shader,src);gl.compileShader(shader)
-  gl.attachShader(program,shader);gl.deleteShader(shader)
- }
- attachGL(gl.VERTEX_SHADER,'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}')
- attachGL(gl.FRAGMENT_SHADER,`
- precision highp float;
- uniform vec2 size,light;
- uniform vec4 box;
- uniform float radius,strength;
- vec3 silk(vec2 uv){
-  float u=uv.x,v=uv.y;
-  float a=v-.58-.24*sin(4.5*u+light.x*.64)+.16*sin(6.*u+v*1.9+light.y*.5);
-  float b=u+v*.56-.23-light.x*.11;
-  vec3 col=mix(vec3(.89,.94,1.),vec3(.98,.97,1.),u);
-  col=mix(col,vec3(.38,.81,1.),.68*exp(-b*b*11.));
-  col=mix(col,vec3(.64,.55,1.),.65*exp(-a*a*12.)*u);
-  col+=vec3(.13,.12,.09)*exp(-abs(a)*19.);
-  col+=vec3(.12,.09,.06)*exp(-abs(b-.12)*17.);
-  col+=vec3(.06,.08,.08)*exp(-abs(a-.064)*100.);
-  col=mix(col,vec3(.98,.99,1.),.87*exp(-12.*dot(uv-.5,uv-.5)));
-  return mix(vec3(.94,.96,1.),col,strength);
- }
- void main(){
-  vec2 pt=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y),uv=pt/size;
-  vec2 p=pt-box.xy,q=abs(p)-box.zw+radius;
-  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
-  vec3 col=silk(uv);
-  if(radius>0. && d<0.){
-   vec2 n=sign(p)*normalize(max(q,vec2(.0001)));
-   float rim=exp(d*.094);
-   vec2 bend=n*rim*32./size;
-   vec3 lens=silk(uv-bend);
-   lens.r=silk(uv-1.33*bend).r;
-   lens.b=silk(uv-.68*bend).b;
-   float spec=abs(dot(n,normalize((light-uv)*size+.01)));
-   col=lens*.96+.04+rim*(spec*spec*.4-.11)+.26*exp(d*.62);
-  }
-  gl_FragColor=vec4(col,1.);
- }`)
- gl.linkProgram(program)
- if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return}
- gl.useProgram(program)
- const buf=gl.createBuffer(),attr=gl.getAttribLocation(program,'p')
- gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
- gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0)
- const u=name=>gl.getUniformLocation(program,name)
- const size=u('size'),light=u('light'),box=u('box'),radius=u('radius'),strength=u('strength')
- document.body.prepend(canvas)
- function draw(time){
-  frame=0
-  if(document.hidden||!canvas.clientWidth)return
-  if(!dirty&&time-previous<32){drawSoon();return}
-  previous=time
-  const w=innerWidth,h=innerHeight,s=Math.min(1,1500/w,1040/h)
-  if(canvas.width!==Math.round(w*s)||canvas.height!==Math.round(h*s)){
-   canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);gl.viewport(0,0,canvas.width,canvas.height)
-  }
-  if(reduce.matches){mouse=[.48,.42];reset()}
-  px+=(mouse[0]-px)*.18;py+=(mouse[1]-py)*.18
-  const gate=document.getElementById('gate'),personal=document.body.classList.contains('inPersonal')
-  const surface=gate||document.querySelector(personal?'#sayForm .composer':'#rail')
-  const r=surface?.getBoundingClientRect()
-  gl.uniform2f(size,canvas.width,canvas.height);gl.uniform2f(light,px,py)
-  gl.uniform1f(strength,gate||personal?1.:.48)
-  gl.uniform1f(radius,r?.width?Math.min(gate?32:personal?34:24,r.height/2)*s:0)
-  if(r)gl.uniform4f(box,(r.x+r.width/2)*s,(r.y+r.height/2)*s,r.width*s/2,r.height*s/2)
-  gl.drawArrays(gl.TRIANGLES,0,3)
-  dirty=false
-  if(Math.abs(mouse[0]-px)+Math.abs(mouse[1]-py)>.002)drawSoon()
- }
- const refresh=()=>{dirty=true;drawSoon()}
- const layout=new ResizeObserver(refresh)
- for(const el of document.querySelectorAll('#gate,#personalDesk,.composer,#pcCompanion,#project'))layout.observe(el)
- new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']})
- for(const event of ['resize','pageshow','scroll'])window.addEventListener(event,refresh,{passive:true})
- document.addEventListener('visibilitychange',refresh)
- reduce.addEventListener('change',refresh)
- canvas.addEventListener('webglcontextlost',()=>{paused=true;canvas.remove();layout.disconnect()})
- paused=false;refresh()
+ reduce.addEventListener('change',reset)
 }
 try{mountGlass()}catch{document.getElementById('prism')?.remove()}
 
