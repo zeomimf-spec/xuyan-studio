@@ -2050,12 +2050,77 @@ function learn(p,msg){
  }
  return next
 }
-function greeting(b){
- const p=read(b),h=new Date().getHours(),who=value(p,'alias')||(b.who!=='我'&&b.who)||''
- const hi=(h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+(who?'，'+who:'')+'。'
- const fact=['routine','hobby','habit','note'].map(k=>value(p,k).split('\n').pop()).find(t=>t&&t.length<45&&!/记录 · |今天|明天|下周|后天/.test(t))
- return hi+(fact?'上次你提到「'+fact+'」。今天想聊聊吗？':p.turns.length?'欢迎回来。今天过得怎么样？':'我是灵析。希望我怎么称呼你？')
+// Local calendar dates from Hong Kong Observatory Gregorian-Lunar conversion tables.
+// Each month packs two day numbers. Outside verified years use ordinary greetings.
+function welcome(b,key,now=new Date(),random=Math.random){
+ const dates={
+  2026:'520418520520521521723723723823722722',
+  2027:'520419621520621621723823823823722722',
+  2028:'620419520419520521622722722823722621',
+  2029:'520318520420521521722723723823722721',
+  2030:'520418520520521521723723723823722722'
+ }
+ const terms='小寒 大寒 立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至'.split(' ')
+ const lines='想喝点什么暖暖手|最近有什么让你心里一暖|想给春天开个什么头|最近在悄悄准备什么|有什么计划想重新启动|想把时间分给哪件喜欢的事|愿你今天过得安静从容|最近种下了什么小期待|夏天的第一件小事想做什么|最近哪件小事让你挺满足|手头的事想先聊哪一件|想怎么过这个长长的白天|想给自己安排点什么清凉|要不要聊点轻松的|这个夏天最想记住哪一刻|最近有什么新打算|这几天留意到秋意了吗|最近工作和生活还平衡吗|想聊点暖心的事吗|秋天还有什么想去做的|想给冬天添点什么仪式感|想听个短故事吗|这个冬天最期待什么|你那儿冬至吃什么'.split('|')
+ const m=now.getMonth(),d=now.getDate(),h=now.getHours(),t=+now
+ const pair=(dates[now.getFullYear()]||'').slice(m*3,m*3+3)
+ const i=pair&&[+pair[0],+pair.slice(1)].indexOf(d)
+ const term=pair&&i>=0?2*m+i:-1
+ const personal=b.personal||{},field=k=>personal.fields?.[k]?.text||''
+ const who=field('alias')||(b.who!=='我'&&b.who)||''
+ const turns=(personal.turns||[]).filter(x=>x.a&&!x.failed&&x.at<=t&&x.at>Math.max(personal.clear||0,personal.contextAfter||0)).slice().sort((a,b)=>b.at-a.at)
+ const recent=turns[0],items=[]
+ function offer(group,weight,...texts){texts.forEach((text,j)=>items.push({group,id:group+j,text,w:weight/texts.length}))}
+ const slot=h<6?0:h<11?1:h<14?2:h<18?3:4
+ const hi=['夜深了','早上好','午安','下午好','晚上好'][slot]
+ offer('time',3,...[
+  ['还没睡呀，想聊会儿吗？','夜深了，有什么想先放在我这儿？','这么晚了，我陪你慢慢说。'],
+  ['早呀，今天想先做哪件事？','新的一天，有什么小期待？','早上好，昨晚睡得怎么样？'],
+  ['午饭吃了什么好吃的？','午安，上午还顺利吗？','歇一会儿吧，想聊点什么？'],
+  ['下午好，今天有什么新发现？','忙到现在，有空喘口气了吗？','要不要一起理理手头的事？'],
+  ['今天有什么值得记住的小事？','晚上好，今天过得怎么样？','忙了一天，想聊点轻松的吗？']
+ ][slot])
+ offer('open',1,'嗨，我在。','想到什么就说吧，我听着。','今天想从哪儿聊起？')
+ if(!who&&!recent)offer('first',3,'你好，我是灵析。怎么称呼你？','很高兴见到你，想先聊点什么？')
+ if(term>=0)offer('term',14,'今天是'+terms[term]+'，'+lines[term]+(term===6?'。':'？'),terms[term]+'到了，今天有什么想记下来的？')
+ if(m===11&&d===31)offer('holiday',14,'今年的最后一天了，哪一刻最值得回味？','明年想继续做的一件事是什么？','跨年啦，想给明年的自己留句话吗？')
+ if(m===0&&d===1)offer('holiday',14,'新年好！今年最期待什么？','新年第一天，想怎么开场？','元旦快乐，要不要许个小心愿？')
+ if(now.getDay()===0||now.getDay()===6)offer('weekend',2,'周末好，今天想出门还是宅着？','周末了，想留点时间做什么？')
+ if(now.getDay()===1&&h<14)offer('monday',2,'新的一周，最想先搞定什么？','周一好，要一起排排这周的计划吗？')
+ // Reuse only a recent same-day weather result, never infer location from a profile.
+ for(const x of turns){
+  if(t-x.at>7200000||new Date(x.at).toDateString()!==now.toDateString())break
+  const hit=/^([\u4e00-\u9fff]{1,10})现在 (-?\d{1,2})°C(?:，(晴间多云|晴|多云|阴|有雾|毛毛雨|有雨|有雪|阵雨|阵雪|雷雨))?。今天 /.exec(x.a)
+  if(!hit)continue
+  const [,city,temp,sky='']=hit
+  const hint=/雨/.test(sky)?'出门记得带伞。':/雪/.test(sky)?'出门留意脚下。':+temp<=5?'出门多穿一件吧。':+temp>=30?'别忘了补水。':'今天有出门的计划吗？'
+  offer('weather',9,'上次查到'+city+' '+temp+'°C，'+hint,'刚查过'+city+'的天气，'+(sky?sky+'，':'')+'你今天打算怎么过？')
+  break
+ }
+ // Match safe topics only. Never interpolate conversation text or profile notes.
+ const topics=['骑行','跑步','旅行','摄影','读书','电影','音乐','咖啡','健身','做饭','爬山','产品设计','原型','小程序','演讲','面试','英语','学习计划','周末计划']
+ const topic=s=>topics.find(x=>s.includes(x))
+ const safe=s=>!/密码|密钥|隐私|别提|不要提|不想|不喜欢|忘掉|生病|受伤|医院|分手|去世|难过|失业|账号|身份证|验证码/.test(s)
+ const q=recent&&t-recent.at<7*86400000?recent.q||'':''
+ const last=q&&safe(q)&&topic(q)
+ if(last)offer('chat',8,'上回聊到'+last+'，后来怎么样了？','还想接着聊'+last+'吗？','关于'+last+'，有新想法了吗？')
+ const hobby=field('hobby').split('\n').pop()
+ const interest=safe(hobby)&&topic(hobby)
+ if(interest&&!last&&safe(q))offer('hobby',3,'最近有空聊聊'+interest+'吗？','说到'+interest+'，最近有什么新发现？')
+ let prev=[]
+ const k=key+'hello-v1'
+ try{const raw=typeof wx==='undefined'?JSON.parse(window.localStorage.getItem(k)):wx.getStorageSync(k);if(Array.isArray(raw))prev=raw}catch{}
+ const fresh=items.filter(x=>!prev.includes(x.id))
+ const other=fresh.filter(x=>!prev[0]?.startsWith(x.group))
+ const pool=other.length?other:fresh.length?fresh:items
+ let pick=random()*pool.reduce((a,x)=>a+x.w,0)
+ const chosen=pool.find(x=>(pick-=x.w)<0)||pool[0]
+ try{const ids=[chosen.id,...prev.slice(0,4)];if(typeof wx==='undefined')window.localStorage.setItem(k,JSON.stringify(ids));else wx.setStorageSync(k,ids)}catch{}
+ const name=who?who+'，':''
+ const prefix=['time','first','open','holiday','monday','weekend'].includes(chosen.group)?'':hi+(who?'，':'！')
+ return (prefix&&who?prefix+who+'！':prefix+name)+chosen.text+(chosen.group==='weather'&&typeof wx!=='undefined'?'\n天气数据 · Open-Meteo':'')
 }
+function greeting(b){return welcome(b,'zl8:'+account.uid+':')}
 function recall(p,q){
  if(!/我叫什|我是谁|怎么称呼我|我的|我有什|我喜欢什|我平时|你记得|还记得|我的名字|有哪些安排/.test(q))return ''
  const key=/名字|我叫什|称呼/.test(q)?'alias':/喜欢|爱好|兴趣/.test(q)?'hobby':/工作习惯|工作偏好/.test(q)?'habit':/安排|日程/.test(q)?'routine':null
@@ -2340,7 +2405,7 @@ function speakLines(text,paint,limit=14){
  return ()=>clearTimeout(timer)
 }
  function reply(text,question='',saved=''){
-  el('weatherSource').hidden=true
+  el('weatherSource').hidden=!(!question&&/上次查到|刚查过/.test(text))
   el('lastAsk').hidden=!question;el('lastAsk').textContent=question
   stopText?.()
   const output=el('answerText')
@@ -2419,7 +2484,7 @@ function speakLines(text,paint,limit=14){
  function refresh(){
   paint()
   if(!active)return
-  if(!sessionStart&&!lastReply)reply(greeting(book))
+  if(!sessionStart&&!lastReply&&!el('answerText').textContent)reply(greeting(book))
   if(panel==='log')history()
   if(panel==='bio'&&!editing)bio()
  }
