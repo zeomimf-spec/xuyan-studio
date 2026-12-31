@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.17.0-web"><title>智灵伴析 · 个人与工作空间</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.21.0-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
 #sayForm.byVoice .sayField,#sayForm.byVoice #sendPersonal,#sayForm.byVoice .chatFoot span:last-child,#sayForm:not(.byVoice) #speakNow{display:none}
 #sayForm.byVoice .composer{max-width:390px;margin:auto;padding:7px;border-radius:36px}
@@ -584,6 +584,102 @@ body.guestDesk #profile #logout{background:#245cef;color:white;min-width:160px;b
  border:0!important;outline:0!important;text-decoration:none!important;caret-color:transparent!important
 }
 .orb.living .zl-aura:after,.orb.living .zl-plume:before,.orb.living .zl-plume:after,.orb.living .zl-eye:before,.orb.living .zl-eye:after{content:none!important;display:none!important}
+/* Desktop glass surfaces. Keep all paint outside the orb subtree. */
+body.locked,body.wideDesk,body.inPersonal{
+ isolation:isolate;background:
+ radial-gradient(ellipse at 7% 27%,#b4e8ff,transparent 48%),
+ radial-gradient(ellipse at 90% 94%,#c9beff,transparent 46%),linear-gradient(125deg,#e7eaff,#f5faff 55%,#e8f6ff);
+ --rim:inset 0 1px 1px #fff,inset 0 -1px 1px #96a9e544,0 8px 30px #324a9620;
+}
+body.locked>#prism,body.wideDesk>#prism,body.inPersonal>#prism{display:block!important;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#prism{display:none}
+body.locked #gate,body.wideDesk header,body.inPersonal header,#personalDesk #chatPanel,#personalDesk .composer,#desktop #rail,#desktop :is(#editor,#inspector),body.wideDesk #stage:not([hidden]),body.wideDesk #profile>div:not([hidden]){
+ background:linear-gradient(130deg,#ffffffda,#f6f9ffae);border:1px solid #ffffffd9;box-shadow:var(--rim);backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)
+}
+body.locked #gate{border-radius:32px;background:linear-gradient(140deg,#ffffffae,#ffffff78);backdrop-filter:blur(6px);box-shadow:0 26px 64px #36489023,inset 1px 1px 2px #fff}
+body.locked #gate input,body.locked #gate #tryGuest{border-radius:16px;background:#ffffffad;box-shadow:inset 0 1px 4px #3f57a511;border:1px solid #a9bbe27a}
+body.locked #gate #tryGuest{color:#1647bc;background:#eaf2ffcc}
+body.locked #gate p{color:#425477;line-height:1.65}
+body.locked #gate #feedback{color:#ad2144}
+body.inPersonal #personalDesk{background:transparent}
+body.inPersonal #answerText{color:#142751;text-shadow:0 1px 10px #fff}
+body.inPersonal #chatPanel{background:#f8fbfff0}
+#personalDesk .composer{background:#ffffffb8;backdrop-filter:blur(6px)}
+#personalDesk .composer:focus-within{border-color:#769aff;box-shadow:0 0 0 4px #568eff21,var(--rim)}
+#personalDesk #talkTop :is(#chatService,#talkModel){border:1px solid #fffd;border-radius:24px;background:#ffffff9e;box-shadow:var(--rim);padding-inline:20px}
+#personalDesk #sayForm #speakNow:not(.holding,.discard),#desktop #pcTools #launch,body.locked #gate #unlock{
+ background:linear-gradient(165deg,#589aff 0%,#215cf1 42%,#5740e8);border:1px solid #6394ff;color:white;box-shadow:inset 0 2px 3px #ffffff6b,0 5px 14px #2c53de38
+}
+body.wideDesk header,body.inPersonal header{box-sizing:border-box;border-width:0 0 1px;background:#ffffff8f;box-shadow:0 3px 20px #5160b10a}
+body.wideDesk header #nav,#desktop #pcNav,#modeSwitch,#desktop #rightNav{border:0;background:#d3def985;box-shadow:inset 0 1px 3px #4861891f,0 1px 1px white;border-radius:28px}
+#modeSwitch:before{background:linear-gradient(130deg,white,#ffffffb5);box-shadow:var(--rim);transition:transform .37s cubic-bezier(.25,1.5,.5,1)}
+@media(min-width:980px){
+ body.wideDesk header #nav,#desktop #pcNav{height:auto;gap:3px;padding:4px;width:max-content;align-self:center}
+ #desktop #pcNav{align-self:flex-start;max-width:100%;margin:0 0 16px;overflow:auto}
+ body.wideDesk header #nav button,#desktop #pcNav button{justify-content:center;padding:0 15px;min-width:0;height:36px;min-height:36px;border:0;border-radius:24px;white-space:nowrap;color:#415678}
+ body.wideDesk header #nav button.navon,#desktop #pcNav button[aria-selected=true],#desktop #rightNav button[aria-pressed=true],#desktop #rail #cards button.chosen,#desktop #list button.sel{background:linear-gradient(135deg,#fff,#ffffffad);box-shadow:inset 0 1px 1px white,0 2px 8px #3750a21a;color:#124dcc}
+ body.wideDesk #desktop{padding:14px;gap:16px;box-sizing:border-box}
+ #desktop #pcArea{padding:0 2px 0 0}
+ #desktop #rail,#desktop #editor,#desktop #inspector,body.wideDesk #stage:not([hidden]){border-radius:24px}
+ #desktop #editor,#desktop #inspector{background:#ffffffdc}
+ #desktop #editor :is(#raw,#title),#desktop #inspector #result #doc{background:transparent}
+ #desktop #pcHead{min-height:60px;padding-bottom:10px}
+ #desktop #pcTools button,#desktop #pcTools #launch,#desktop #rightNav button{border-radius:22px}
+ #desktop #pcTools button{height:40px}
+ #desktop #rightNav{padding:4px}
+ #desktop #pad{position:relative;grid-template-columns:minmax(0,1fr) 18px minmax(295px,0.61fr);gap:0}
+ #desktop #inspector{grid-column:3;grid-row:1}
+ #desktop #editor{grid-column:1;grid-row:1}
+ #deskDivider{grid-area:1/2;cursor:col-resize;touch-action:none;display:grid;place-items:center;user-select:none}
+ #deskDivider:before{content:"";height:48px;width:5px;border-radius:10px;background:#617db986;box-shadow:0 1px 1px white;transition:height .2s,background .2s}
+ #deskDivider:is(:hover,:focus-visible,.snap):before{height:72px;background:#2766ef;box-shadow:0 0 12px #387fff70}
+ #deskDivider:focus-visible{outline:2px solid #387fff;border-radius:15px}
+ #deskDivider.snap:after{content:attr(aria-valuetext);position:absolute;top:10%;z-index:4;white-space:nowrap;background:#163876e6;color:white;border-radius:20px;padding:6px 14px;pointer-events:none}
+ body.wideDesk #msg{background:#ffffff96;backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine){
+ :is(#pcNav,#nav,#rightNav,#personalNav,#pcTools,#cards,#list,#gate,#modeSwitch) button{transition:translate .24s ease-out,box-shadow .25s,background-color .22s;translate:var(--pullX,0px) var(--pullY,0px)}
+ body.wideDesk header #nav button:hover,#desktop #pcNav button:hover,#desktop #rail #cards button:hover,#desktop #list button:hover{background-color:#ffffffbf;color:#184dcd;box-shadow:0 4px 14px #324f9921}
+}
+@media(prefers-reduced-motion:reduce){#modeSwitch:before,#deskDivider:before{transition:none}}
+#desktop #pcTools #openTiles{display:flex;gap:8px;align-items:center;background:linear-gradient(115deg,#182340,#272047);color:#edfaff;box-shadow:inset 0 0 0 1px #827de1,0 4px 12px #34317726}
+#openTiles:before{content:"";width:6px;height:6px;border-radius:2px;background:#64f5ff;box-shadow:8px 0 #b692ff,0 8px #60e5b7,8px 8px #ffab78;margin:0 9px 8px 0}
+dialog#tiles{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;color:#ecf3ff;background:radial-gradient(ellipse at 0 5%,#112537,transparent 54%),radial-gradient(ellipse at 100% 20%,#211535,transparent 48%),radial-gradient(ellipse at 52% 120%,#281828,transparent 48%),#080d17;font:14px/1.5 system-ui;color-scheme:dark}
+#tiles[open]{display:flex;flex-direction:column}
+#tiles *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#344059 transparent}
+#tiles button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0;min-height:32px;padding:6px 13px;background:#ffffff0a;color:#dce8ff;font:500 13px/1.45 system-ui;border:1px solid #ffffff17;border-radius:11px;box-shadow:none;cursor:pointer}
+#tiles button:hover{background:#ffffff16;color:white}
+#tiles button:focus-visible{outline:2px solid #88eaff;outline-offset:-2px}
+#tiles .mtTop{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 3%;border-bottom:1px solid #ffffff0f;background:#0a101d70}
+#tiles .mtTop strong{font-size:17px;letter-spacing:1px}
+#tiles .mtHint{font-size:13px;color:#a8b6ce;margin-right:auto}
+#tiles .mtSpace{flex:1;position:relative;min-height:490px;overflow:hidden;background:radial-gradient(#859fca27 .85px,transparent 1px) center/24px 24px}
+#tiles .mtWorld{position:absolute;top:50%;left:50%;width:1160px;height:620px;transform:translate(-50%,-50%) scale(var(--fit,1))}
+#tiles .mtFrame{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#tiles .mtTile{position:absolute;display:flex;flex-direction:column;border-radius:19px;background:linear-gradient(145deg,#1b2031,#101520 70%);border:1px solid #ffffff1c;box-shadow:inset 0 1px #ffffff0c,0 6px 18px #0004;overflow:hidden;margin:0;padding:0;text-align:left}
+#tiles .mtTile.dragging{z-index:4;box-shadow:0 18px 40px #0008,inset 0 1px #ffffff28}
+#tiles button.mtGrip{width:100%;flex:none;min-height:42px;padding:0 13px;border:0;border-radius:0;background:linear-gradient(100deg,#ffffff08,#ffffff03);border-bottom:1px solid #ffffff0c;cursor:grab;color:white;touch-action:none;user-select:none;font-weight:600;letter-spacing:.6px}
+#tiles .mtGrip:before{content:"";width:13px;height:12px;background:radial-gradient(circle,#828da4 1px,transparent 1.5px) 0 0/5px 5px}
+#tiles button.mtGrip:active{cursor:grabbing;transform:none!important}
+#tiles .mtGrip:after{content:attr(data-state);margin-left:auto;background:#8edfff13;color:#b3e9ff;padding:2px 8px;font-size:11px;border:1px solid #88def928;border-radius:7px}
+#tiles .mtTile.dragging .mtGrip:after{background:var(--c);color:#081120}
+#tiles .mtGrip i{width:7px;height:7px;background:var(--c);border-radius:50%;box-shadow:0 0 10px var(--c)}
+#tiles .mtMain{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+#tiles .mtMain>button{flex:none;justify-content:flex-start;text-align:left;width:100%;min-height:36px}
+#tiles .mtMain button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+#tiles .mtMain button em{font:12px ui-monospace,monospace;color:var(--c);white-space:nowrap}
+#tiles .mtMain button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 13%,transparent);border-color:color-mix(in srgb,var(--c) 44%,transparent);color:white}
+#tiles .mtMain small{font-size:13px;color:#a6b6d0}
+#tiles .mtCore{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse,#12283d,#070b16 75%);border-radius:12px}
+#tiles .mtCore canvas{width:100%;height:100%;display:block}
+#tiles .mtCore span{position:absolute;bottom:10px;left:12px;max-width:calc(100% - 24px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px;color:#beeaff;text-shadow:0 1px 4px black}
+#tiles .mtMain button.mtRecord{justify-content:center;color:#a5f5ff;background:#19415793;border-color:#6feaff55}
+#tiles .mtMain button.mtRecord:before{content:"";background:#6feaff;width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px #6feaff}
+#tiles .mtGraph{width:100%;height:110px;flex:1;background:#090d17;border-radius:12px}
+#tiles .mtGrid{display:flex;gap:5px}
+#tiles .mtGrid button{flex:1;flex-direction:column;gap:1px;font-size:12px;padding:4px;color:#bfcbe0}
+#tiles .mtGrid b{color:var(--c);font-size:15px}
+@media(max-width:800px){#tiles .mtHint{display:none}#tiles .mtTop strong{margin-right:auto}}
 </style>
 <header><div id="modeBrand"><b>智灵伴析</b><div id="modeSwitch" role="group" aria-label="切换模式"><button type="button" id="workMode" aria-pressed="true">工作</button><button type="button" id="personalMode" aria-pressed="false">个人</button></div></div><div hidden id="personalNav"><button id="stylePersonal">外观</button><button id="openBio">个人档案</button><button id="openLog">会话记录</button></div><div id="nav"><button id="projects">项目</button><button id="record">录音</button><button id="me">我的</button></div><nav><button hidden id="sync">配对</button><button id="ai">服务设置</button></nav></header>
 <div id="personalDesk" hidden>
@@ -2766,7 +2862,7 @@ const cloud=account.guest?{
  },
  meta(v){if(v)return window.localStorage.setItem(metaKey,JSON.stringify(v));return JSON.parse(window.localStorage.getItem(metaKey)||'null')||{dirty:!!stamp}},
  status:s=>{syncStatus.textContent=s;el('talkSync').textContent=s},
- safe:()=>!busy&&!document.hidden&&(personalUI.active?personalUI.safe:((!el('project').hidden&&(el('desktop')?deskSection==='notes'&&!document.activeElement?.matches('input,textarea,select')&&el('followForm').hidden&&!field('search')&&!field('note'):!el('project').classList.contains('opened')))||(!el('profile').hidden&&el('identityForm').hidden&&el('memberForm').hidden)))&&!document.querySelector('dialog[open]'),
+ safe:()=>!busy&&!el('tiles')&&!document.hidden&&(personalUI.active?personalUI.safe:((!el('project').hidden&&(el('desktop')?deskSection==='notes'&&!document.activeElement?.matches('input,textarea,select')&&el('followForm').hidden&&!field('search')&&!field('note'):!el('project').classList.contains('opened')))||(!el('profile').hidden&&el('identityForm').hidden&&el('memberForm').hidden)))&&!document.querySelector('dialog[open]'),
  local:()=>({book,items}),
  write(doc,first){
   syncing=true
@@ -2822,10 +2918,237 @@ function pcState(){
  for(const id of ['pc-radar','pc-follow'])el(id).disabled=!!g?.folder
  if(g?.folder&&['radar','follow'].includes(deskSection))pcTab('notes')
 }
+// Interactive overview. All content is read from the active workspace on demand.
+function openTiles(){
+ if(!g||busy||document.getElementById('tiles'))return
+ const dialog=node('dialog','',document.body);dialog.id='tiles';dialog.setAttribute('aria-label','磁吸画布')
+ const make=(parent,cls,text='',tag='div')=>{const v=node(tag,text,parent);v.className=cls;return v}
+ const action=(parent,label,fn)=>{const b=node('button',label,parent);b.type='button';b.onclick=fn;return b}
+ const top=make(dialog,'mtTop')
+ node('strong','磁吸画布',top)
+ const hint=make(top,'mtHint','拖动卡片顶部，靠近边缘自动吸附')
+ action(top,'恢复布局',()=>{tiles.forEach((v,i)=>[v.x,v.y]=defaults[i]);render();persistLayout()})
+ action(top,'返回工作台',()=>dialog.close())
+ const space=make(dialog,'mtSpace'),world=make(space,'mtWorld'),frame=make(world,'mtFrame','','canvas')
+ const W=1160,H=620,storeKey='zl8:'+account.uid+':tiles-v1'
+ frame.width=W;frame.height=H
+ const defaults=[[57,67,282,233],[347,67,356,297],[347,372,318,195],[785,69,304,240],[760,353,310,235]]
+ const names=['项目','灵动球','访谈','重点','项目脉络'],codes=['HUB','CORE','LOG','PRISM','MAP'],colors=['#bb87ff','#74ddff','#53f5c0','#ff688e','#ffc263']
+ const tiles=defaults.map(([x,y,w,h],i)=>{
+  const card=make(world,'mtTile'),grip=make(card,'mtGrip','','button')
+  card.style.cssText='width:'+w+'px;height:'+h+'px;--c:'+colors[i]
+  node('i','',grip);node('span',codes[i]+' / '+names[i],grip)
+  grip.title='拖动或使用方向键移动，按住 Shift 微调'
+  const main=make(card,'mtMain')
+  return {x,y,w,h,card,main,grip,rgb:colors[i].slice(1).match(/../g).map(a=>parseInt(a,16))}
+ })
+ const others=v=>tiles.filter(o=>o!==v)
+ const overlap=(v,o)=>v.x<o.x+o.w+6&&o.x<v.x+v.w+6&&v.y<o.y+o.h+6&&o.y<v.y+v.h+6
+ const valid=v=>v.x>=18&&v.y>=18&&v.x+v.w<=W-18&&v.y+v.h<=H-18&&!others(v).some(o=>overlap(v,o))
+ const persistLayout=()=>{try{window.localStorage.setItem(storeKey,JSON.stringify(tiles.map(v=>[v.x,v.y])))}catch{}}
+ try{
+  const layout=JSON.parse(window.localStorage.getItem(storeKey))
+  if(layout?.length===5&&layout.every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))){
+   tiles.forEach((v,i)=>[v.x,v.y]=layout[i])
+   if(!tiles.every(valid))tiles.forEach((v,i)=>[v.x,v.y]=defaults[i])
+  }
+ }catch{}
+ let fit=1,held=null,paintId=0,hover=null
+ function syncScale(){
+  fit=Math.min(space.clientWidth/W,space.clientHeight/H,1.45)
+  world.style.setProperty('--fit',fit)
+ }
+ const obs=new ResizeObserver(syncScale)
+ obs.observe(space)
+ // Distance field for rounded rectangles. Smooth union creates fluid bridges.
+ const ctx=frame.getContext('2d'),buf=ctx.createImageData(W,H),pixels=buf.data
+ const field=new Float32Array(W*H),owner=new Uint8Array(W*H)
+ function shell(){
+  paintId=0;field.fill(40);pixels.fill(0)
+  const r=27
+  tiles.forEach(({x,y,w,h},j)=>{
+   for(let py=Math.max(0,y-34);py<Math.min(H,y+h+34);py++){
+    const dy=Math.abs(py-y-h/2)-h/2+r
+    for(let px=Math.max(0,x-34),k=py*W+px;px<Math.min(W,x+w+34);px++,k++){
+     const dx=Math.abs(px-x-w/2)-w/2+r
+     if(dx<-r+3&&dy<-r+3)continue
+     const a=Math.max(dx,0),b=Math.max(dy,0)
+     const d=Math.sqrt(a*a+b*b)+Math.min(Math.max(dx,dy),0)-r-9,old=field[k]
+     if(d<old)owner[k]=j
+     const blend=Math.max(0,21-Math.abs(old-d))
+     field[k]=Math.min(d,old)-blend*blend/84
+    }
+   }
+  })
+  for(let k=0;k<field.length;k++){
+   const d=field[k]
+   if(d>24||d< -18)continue
+   const v=tiles[owner[k]],rgb=v.rgb,m=Math.abs(d)
+   const line=Math.max(0,1-m*.84),hot=v===hover||v===held?.v
+   const spec=Math.max(0,1-Math.abs((k%W-v.x)/v.w-.24)*5)
+   const i=k*4
+   for(let j=0;j<3;j++)pixels[i+j]=rgb[j]+(255-rgb[j])*line*(.33+spec*.6)
+   pixels[i+3]=Math.max(0,Math.min(1,(24-d)/11))*Math.min(255,(line*210+65/(1+m*.32)+(d<0?18:0))*(hot?1.55:1))
+  }
+  ctx.putImageData(buf,0,0)
+  if(held){
+   const v=held.v
+   ctx.save();ctx.setLineDash([4,6]);ctx.strokeStyle=valid(v)?colors[tiles.indexOf(v)]+'99':'#ff627e'
+   ctx.beginPath()
+   for(const x of [v.x,v.x+v.w]){ctx.moveTo(x,Math.max(0,v.y-44));ctx.lineTo(x,v.y+v.h+44)}
+   for(const y of [v.y,v.y+v.h]){ctx.moveTo(v.x-44,y);ctx.lineTo(v.x+v.w+44,y)}
+   ctx.stroke();ctx.restore()
+  }
+ }
+ function render(){
+  for(const v of tiles){
+   v.card.style.transform='translate('+v.x+'px,'+v.y+'px)'
+   const joined=others(v).some(o=>overlap({...v,x:v.x-6,y:v.y-6,w:v.w+12,h:v.h+12},o))
+   v.grip.dataset.state=held?.v===v&&!valid(v)?'位置冲突':joined?'已吸附':'独立'
+  }
+  if(!paintId)paintId=requestAnimationFrame(shell)
+ }
+ function place(v,x,y,snap){
+  const clamp=(z,limit)=>Math.round(Math.max(18,Math.min(z,limit-18)))
+  v.x=clamp(x,W-v.w);v.y=clamp(y,H-v.h)
+  if(snap){
+   let dx=23,dy=23
+   for(const o of others(v)){
+    if(Math.min(o.y+o.h,v.y+v.h)-Math.max(o.y,v.y)>-15){
+     for(const dest of [o.x-v.w-8,o.x+o.w+8])if(Math.abs(dest-v.x)<Math.abs(dx))dx=dest-v.x
+    }
+    if(Math.min(o.x+o.w,v.x+v.w)-Math.max(o.x,v.x)>-15){
+     for(const dest of [o.y-v.h-8,o.y+o.h+8])if(Math.abs(dest-v.y)<Math.abs(dy))dy=dest-v.y
+    }
+   }
+   if(dx!==23)v.x=clamp(v.x+dx,W-v.w)
+   if(dy!==23)v.y=clamp(v.y+dy,H-v.h)
+   for(const o of others(v)){
+    if(dx!==23&&Math.abs(v.y-o.y)<12)v.y=o.y
+    if(dy!==23&&Math.abs(v.x-o.x)<12)v.x=o.x
+   }
+  }
+  render()
+ }
+ for(const v of tiles){
+  const h=v.grip
+  h.onpointerdown=e=>{
+   if(held||e.button!==0)return
+   fit=world.getBoundingClientRect().width/W
+   held={v,id:e.pointerId,x:v.x,y:v.y,mx:e.clientX,my:e.clientY}
+   h.setPointerCapture(e.pointerId);v.card.classList.add('dragging')
+  }
+  h.onpointermove=e=>{
+   if(held?.id!==e.pointerId||v!==held.v)return
+   place(v,held.x+(e.clientX-held.mx)/fit,held.y+(e.clientY-held.my)/fit,!e.shiftKey)
+  }
+  h.onpointerup=h.onpointercancel=h.onlostpointercapture=e=>{
+   if(held?.id!==e.pointerId||held.v!==v)return
+   if(e.type==='pointerup')h.onpointermove(e)
+   if(!valid(v)||e.type!=='pointerup'){v.x=held.x;v.y=held.y}
+   held=null;v.card.classList.remove('dragging');render();persistLayout()
+  }
+  h.onkeydown=e=>{
+   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+   if(!dir||held)return
+   e.preventDefault()
+   const {x,y}=v,s=e.shiftKey?2:26
+   place(v,x+dir[0]*s,y+dir[1]*s,!e.shiftKey)
+   if(!valid(v)){v.x=x;v.y=y;render()}else persistLayout()
+  }
+  v.card.onpointerenter=()=>{hover=v;render()}
+  v.card.onpointerleave=()=>{hover=null;render()}
+ }
+ render()
+ const [projects,center,logs,keys,map]=tiles.map(v=>v.main)
+ const core=make(center,'mtCore'),disk=make(core,'','','canvas'),caption=node('span','',core)
+ disk.width=660;disk.height=370
+ const brush=disk.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+ let angle=0,last=0,anim=0,lean=0,turn=0
+ const particles=Array.from({length:164},(_,j)=>[Math.acos(1-2*(j+.5)/164),j*2.39996,Math.random()*6.28])
+ function orbit(t){
+  if(t-last>=32||!last||reduce.matches){
+   angle+=reduce.matches?0:Math.min(t-last,55)*.00067;last=t
+   brush.clearRect(0,0,660,370);brush.save();brush.translate(330,178)
+   const radial=brush.createRadialGradient(-30,-35,6,0,0,127)
+   radial.addColorStop(0,'#183464');radial.addColorStop(.62,'#152647');radial.addColorStop(.86,'#14356e');radial.addColorStop(1,'#06cdfb08')
+   brush.fillStyle=radial;brush.fillRect(-148,-148,296,296)
+   brush.globalCompositeOperation='lighter'
+   const tilt=.46+lean+.24*Math.cos(angle)
+   for(const [a,b,c] of particles){
+    const r=134+22*Math.sin(3*a+angle*2+c),y=r*Math.cos(a)
+    for(let n=0;n<7;n++){
+     const theta=b+angle+turn+.53*Math.sin(3*a+angle)-n*.042
+     const x=r*Math.sin(a)*Math.cos(theta),z=r*Math.sin(a)*Math.sin(theta)
+     const Y=y*Math.cos(tilt)-z*Math.sin(tilt),Z=z*Math.cos(tilt)+y*Math.sin(tilt),k=450/(525-Z)
+     brush.globalAlpha=(1-n/7)*(.22+.36*(Z/150+1))
+     brush.fillStyle=['#9a92ff','#3cecd3','#80b5ff','#b18afb'][Math.floor(c*2)%4]
+     brush.beginPath();brush.arc(x*k,(Y+n*1.25*Math.sin(c))*k,(3.4-n*.35)*k,0,Math.PI*2);brush.fill()
+    }
+   }
+   brush.fillStyle='#a9ffff';brush.globalAlpha=.95;brush.shadowBlur=16;brush.shadowColor='#42eaff'
+   for(const x of [-31,31]){brush.beginPath();brush.roundRect(x-8+turn*14,lean*22-32,16,46,8);brush.fill()}
+   brush.restore()
+  }
+  if(!reduce.matches&&dialog.open)anim=requestAnimationFrame(orbit)
+ }
+ core.onpointermove=e=>{if(!reduce.matches){const r=core.getBoundingClientRect();turn=(e.clientX-r.x)/r.width-.5;lean=(e.clientY-r.y)/r.height-.5}}
+ core.onpointerleave=()=>{turn=lean=0}
+ const run=()=>{cancelAnimationFrame(anim);if(!document.hidden)orbit(performance.now())}
+ function exit(fn){dialog.close();fn()}
+ const rec=action(center,'进入录音',()=>exit(()=>el('record').click()));rec.className='mtRecord'
+ function row(parent,label,value,fn,selected){
+  const b=action(parent,'',fn);b.title=label
+  node('span',label,b);node('em',value,b)
+  if(selected!=null)b.setAttribute('aria-pressed',String(selected))
+  return b
+ }
+ function content(){
+  for(const area of [projects,logs,keys,map])area.replaceChildren()
+  if(!g)return
+  caption.textContent=g.name
+  rec.disabled=!!g.folder
+  for(const group of groups.filter(z=>z.folder===g.folder)){
+   row(projects,group.name,(group.pct||0)+'%',()=>{if(group!==g){choose(group);content()}},group===g)
+  }
+  const list=items.filter(x=>x.group===g.id&&!x.folder).sort((a,b)=>b.time-a.time)
+  for(const item of list)row(logs,item.title||'未命名访谈',item.raw.length+' 字',()=>{select(item);content()},item===p)
+  if(!list.length)node('small','暂无进行中的访谈',logs)
+  if(p&&p.group===g.id&&!p.folder){
+   const parts=highlights(p.raw),labels={risk:'风险',ask:'待确认',key:'行动',num:'数字'}
+   let index=0
+   for(const part of parts){
+    const pos=index;index+=part.t.length
+    if(!part.k)continue
+    row(keys,part.t,labels[part.k],()=>exit(()=>{pcTab('notes');el('raw').focus();el('raw').setSelectionRange(pos,pos+part.t.length)}))
+   }
+   if(!keys.children.length)node('small','添加访谈原文后，这里会显示关键内容。',keys)
+   row(logs,'打开当前访谈','↗',()=>exit(()=>pcTab('notes')))
+  }
+  if(!keys.children.length)node('small','选择一条进行中的访谈查看重点。',keys)
+  const graph=make(map,'mtGraph','','canvas');graph.width=540;graph.height=208
+  const c=graph.getContext('2d')
+  c.font='21px system-ui';c.textAlign='center'
+  for(const [i,x,y,title] of [[0,75,71,'项目'],[2,210,146,'访谈'],[3,462,74,'重点'],[4,366,143,'草稿'],[1,254,51,'录音']]){
+   c.strokeStyle=colors[i]+'a0';c.lineWidth=2;c.beginPath();c.moveTo(210,146);c.lineTo(x,y);c.stroke()
+   c.shadowBlur=18;c.shadowColor=c.fillStyle=colors[i];c.beginPath();c.arc(x,y,9,0,7);c.fill()
+   c.shadowBlur=0;c.fillStyle='#d8e6ff';c.fillText(title,x,y>100?y+36:y-21)
+  }
+  const metrics=make(map,'mtGrid')
+  for(const [title,count,id] of [['访谈',list.length,'pc-notes'],['草稿',list.filter(x=>x.doc).length,'side-document'],['进度',(g.pct||0)+'%','pc-progress']]){
+   const button=action(metrics,title,()=>exit(()=>el(id).click()))
+   node('b',String(count),button)
+  }
+ }
+ dialog.onclose=()=>{cancelAnimationFrame(anim);cancelAnimationFrame(paintId);obs.disconnect();reduce.removeEventListener('change',run);document.removeEventListener('visibilitychange',run);dialog.remove()}
+ dialog.showModal();syncScale();content();reduce.addEventListener('change',run);document.addEventListener('visibilitychange',run);run()
+}
+
 function desktopLayout(){
  const project=el('project')
  if(!!el('desktop')===wideScreen.matches)return
  if(!wideScreen.matches){
+  el('pad')?.releaseSplit?.()
   for(const [element,marker] of deskRestore.reverse())marker.replaceWith(element)
   deskRestore=[];el('desktop').remove();document.body.classList.remove('wideDesk');el('search').placeholder='搜索访谈'
   document.querySelectorAll('.paneOff').forEach(v=>v.classList.remove('paneOff'))
@@ -2851,6 +3174,7 @@ function desktopLayout(){
  const head=part('div','pcHead',area)
  part('strong','crumb',head)
  const tools=part('div','pcTools',head)
+ const tilesBtn=part('button','openTiles',tools);tilesBtn.textContent='磁吸画布';tilesBtn.onclick=openTiles
  const importBtn=node('button','导入音频',tools)
  importBtn.onclick=()=>{if(!busy){pcTab('notes');el('file').click()}}
  move(tools,'launch')
@@ -2863,6 +3187,7 @@ function desktopLayout(){
  }
  move(area,'transfers')
  const pad=part('div','pad',area),edit=part('div','editor',pad),inspector=part('div','inspector',pad)
+ splitDesk(pad,account.uid)
  move(edit,el('raw').closest('article'))
  const right=part('div','rightNav',inspector)
  const overview=part('div','overview',inspector)
@@ -2920,6 +3245,179 @@ on('logout',async()=>{
  location.reload()
 })
 }
+// Snap the two reading panes without moving their DOM or disturbing editor state.
+function splitDesk(pad,accountId){
+ const bar=document.createElement('div'),key='zl8:'+accountId+':layout'
+ bar.id='deskDivider';bar.tabIndex=0;bar.role='separator'
+ bar.setAttribute('aria-orientation','vertical')
+ bar.setAttribute('aria-label','调整访谈与结果宽度')
+ bar.setAttribute('aria-controls','editor inspector')
+ bar.title='拖动调整分栏，双击恢复默认。也可使用左右方向键'
+ pad.append(bar)
+ let ratio=62,start,held=null,offset,origin,previousTap
+ try{ratio=Number(window.localStorage.getItem(key))||62}catch{}
+ const width=()=>pad.clientWidth-18
+ function resize(n){
+  const w=width()
+  if(w<600)return
+  const min=Math.max(32,Math.ceil(31000/w)),max=Math.min(74,100-Math.ceil(29500/w))
+  ratio=Math.max(min,Math.min(max,Math.round(n)))
+  pad.style.gridTemplateColumns='minmax(0,'+ratio+'fr) 18px minmax(0,'+(100-ratio)+'fr)'
+  for(const [prop,v] of Object.entries({min,max,now:ratio,text:ratio+'% · '+(100-ratio)+'%'}))bar.setAttribute('aria-value'+prop,v)
+ }
+ function save(){try{window.localStorage.setItem(key,String(ratio))}catch{}}
+ bar.onpointerdown=e=>{
+  if(e.button||held!==null)return
+  e.preventDefault();origin=e.clientX;bar.focus({preventScroll:true});start=ratio;held=e.pointerId;offset=e.clientX-bar.getBoundingClientRect().left
+  window.addEventListener('pointermove',move,true)
+  window.addEventListener('pointerup',finish,true)
+  window.addEventListener('pointercancel',finish,true)
+  window.addEventListener('blur',cancel)
+  document.body.style.userSelect='none'
+ }
+ function move(e){
+  if(held!==e.pointerId||Math.abs(e.clientX-origin)<3)return
+  const n=(e.clientX-offset-pad.getBoundingClientRect().left)*100/width()
+  const snap=[38,50,62].find(v=>Math.abs(n-v)<2.6)
+  resize(snap||n);bar.classList.toggle('snap',ratio===snap)
+ }
+ function cancel(){if(held!==null)finish({pointerId:held,type:'pointercancel'})}
+ function finish(e){
+  if(e.pointerId!==held)return
+  window.removeEventListener('pointermove',move,true)
+  window.removeEventListener('pointerup',finish,true)
+  window.removeEventListener('pointercancel',finish,true)
+  window.removeEventListener('blur',cancel)
+  document.body.style.removeProperty('user-select')
+  if(e.type==='pointerup'){
+   if(Math.abs(e.clientX-origin)<3){
+    const now=performance.now()
+    if(previousTap&&now-previousTap.t<440&&Math.abs(previousTap.x-origin)<8){resize(62);previousTap=null}
+    else {resize(start);previousTap={t:now,x:origin}}
+   }else{previousTap=null;move(e)}
+  }
+  held=null;bar.classList.remove('snap')
+  if(e.type==='pointerup')save();else resize(start)
+ }
+ bar.ondblclick=e=>{if(Math.abs(e.clientX-origin)<3){previousTap=null;resize(62);save()}}
+ bar.onkeydown=e=>{
+  const v={ArrowLeft:ratio-2,ArrowRight:ratio+2,Home:0,End:100,Enter:62}[e.key]
+  if(v!=null){e.preventDefault();resize(v);save()}
+ }
+ const obs=new ResizeObserver(()=>resize(ratio))
+ obs.observe(pad);resize(ratio)
+ pad.releaseSplit=()=>{cancel();obs.disconnect()}
+}
+function mountGlass(){
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+ let near=null,mouse=[.48,.42],dirty=true
+ const reset=()=>{if(near){near.style.removeProperty('--pullX');near.style.removeProperty('--pullY');near=null}}
+ document.addEventListener('pointermove',e=>{
+  if(reduce.matches||e.pointerType!=='mouse'||e.buttons){reset();return}
+  mouse=[e.clientX/innerWidth,e.clientY/innerHeight]
+  const target=e.target.closest(':is(#pcNav,#nav,#rightNav,#personalNav,#pcTools,#cards,#list,#gate,#modeSwitch) button:not(:disabled)')
+  if(target!==near)reset()
+  if(target){
+   near=target
+   const b=target.getBoundingClientRect()
+   target.style.setProperty('--pullX',((e.clientX-b.left)/b.width-.5)*6+'px')
+   target.style.setProperty('--pullY',((e.clientY-b.top)/b.height-.5)*4+'px')
+  }
+  drawSoon()
+ },{passive:true})
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget||near&&!near.contains(e.relatedTarget))reset()})
+ window.addEventListener('blur',reset)
+ const canvas=document.createElement('canvas')
+ canvas.id='prism';canvas.setAttribute('aria-hidden','true')
+ const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'})
+ let frame=0,previous=0,px=.48,py=.42,paused=true
+ function drawSoon(){if(!paused&&!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
+ if(!gl)return
+ const program=gl.createProgram()
+ function attachGL(type,src){
+  const shader=gl.createShader(type)
+  gl.shaderSource(shader,src);gl.compileShader(shader)
+  gl.attachShader(program,shader);gl.deleteShader(shader)
+ }
+ attachGL(gl.VERTEX_SHADER,'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}')
+ attachGL(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ uniform vec2 size,light;
+ uniform vec4 box;
+ uniform float radius,strength;
+ vec3 silk(vec2 uv){
+  float u=uv.x,v=uv.y;
+  float a=v-.58-.24*sin(4.5*u+light.x*.64)+.16*sin(6.*u+v*1.9+light.y*.5);
+  float b=u+v*.56-.23-light.x*.11;
+  vec3 col=mix(vec3(.89,.94,1.),vec3(.98,.97,1.),u);
+  col=mix(col,vec3(.38,.81,1.),.68*exp(-b*b*11.));
+  col=mix(col,vec3(.64,.55,1.),.65*exp(-a*a*12.)*u);
+  col+=vec3(.13,.12,.09)*exp(-abs(a)*19.);
+  col+=vec3(.12,.09,.06)*exp(-abs(b-.12)*17.);
+  col+=vec3(.06,.08,.08)*exp(-abs(a-.064)*100.);
+  col=mix(col,vec3(.98,.99,1.),.87*exp(-12.*dot(uv-.5,uv-.5)));
+  return mix(vec3(.94,.96,1.),col,strength);
+ }
+ void main(){
+  vec2 pt=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y),uv=pt/size;
+  vec2 p=pt-box.xy,q=abs(p)-box.zw+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  vec3 col=silk(uv);
+  if(radius>0. && d<0.){
+   vec2 n=sign(p)*normalize(max(q,vec2(.0001)));
+   float rim=exp(d*.094);
+   vec2 bend=n*rim*32./size;
+   vec3 lens=silk(uv-bend);
+   lens.r=silk(uv-1.33*bend).r;
+   lens.b=silk(uv-.68*bend).b;
+   float spec=abs(dot(n,normalize((light-uv)*size+.01)));
+   col=lens*.96+.04+rim*(spec*spec*.4-.11)+.26*exp(d*.62);
+  }
+  gl_FragColor=vec4(col,1.);
+ }`)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return}
+ gl.useProgram(program)
+ const buf=gl.createBuffer(),attr=gl.getAttribLocation(program,'p')
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+ gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0)
+ const u=name=>gl.getUniformLocation(program,name)
+ const size=u('size'),light=u('light'),box=u('box'),radius=u('radius'),strength=u('strength')
+ document.body.prepend(canvas)
+ function draw(time){
+  frame=0
+  if(document.hidden||!canvas.clientWidth)return
+  if(!dirty&&time-previous<32){drawSoon();return}
+  previous=time
+  const w=innerWidth,h=innerHeight,s=Math.min(1,1500/w,1040/h)
+  if(canvas.width!==Math.round(w*s)||canvas.height!==Math.round(h*s)){
+   canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);gl.viewport(0,0,canvas.width,canvas.height)
+  }
+  if(reduce.matches){mouse=[.48,.42];reset()}
+  px+=(mouse[0]-px)*.18;py+=(mouse[1]-py)*.18
+  const gate=document.getElementById('gate'),personal=document.body.classList.contains('inPersonal')
+  const surface=gate||document.querySelector(personal?'#sayForm .composer':'#rail')
+  const r=surface?.getBoundingClientRect()
+  gl.uniform2f(size,canvas.width,canvas.height);gl.uniform2f(light,px,py)
+  gl.uniform1f(strength,gate||personal?1.:.48)
+  gl.uniform1f(radius,r?.width?Math.min(gate?32:personal?34:24,r.height/2)*s:0)
+  if(r)gl.uniform4f(box,(r.x+r.width/2)*s,(r.y+r.height/2)*s,r.width*s/2,r.height*s/2)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+  dirty=false
+  if(Math.abs(mouse[0]-px)+Math.abs(mouse[1]-py)>.002)drawSoon()
+ }
+ const refresh=()=>{dirty=true;drawSoon()}
+ const layout=new ResizeObserver(refresh)
+ for(const el of document.querySelectorAll('#gate,#personalDesk,.composer,#pcCompanion,#project'))layout.observe(el)
+ new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']})
+ for(const event of ['resize','pageshow','scroll'])window.addEventListener(event,refresh,{passive:true})
+ document.addEventListener('visibilitychange',refresh)
+ reduce.addEventListener('change',refresh)
+ canvas.addEventListener('webglcontextlost',()=>{paused=true;canvas.remove();layout.disconnect()})
+ paused=false;refresh()
+}
+try{mountGlass()}catch{document.getElementById('prism')?.remove()}
+
 resume()
 </script></body></html>
 
