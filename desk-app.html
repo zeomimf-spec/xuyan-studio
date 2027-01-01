@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.21.1-web"><title>智灵伴析 · 个人与工作空间</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="build" content="0.21.2-web"><title>智灵伴析 · 个人与工作空间</title>
 <style>
 #sayForm.byVoice .sayField,#sayForm.byVoice #sendPersonal,#sayForm.byVoice .chatFoot span:last-child,#sayForm:not(.byVoice) #speakNow{display:none}
 #sayForm.byVoice .composer{max-width:390px;margin:auto;padding:7px;border-radius:36px}
@@ -591,12 +591,7 @@ body.locked,body.wideDesk,body.inPersonal{
 }
 body.locked>#prism,body.wideDesk>#prism,body.inPersonal>#prism{display:block!important;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 #prism{display:none;overflow:hidden}
-#prism svg{position:absolute;inset:0;display:block;width:200%;height:100%;animation:zlTide 46s linear infinite}
-#prism svg:nth-child(2){animation-duration:63s;animation-delay:-20s}
-#prism svg:nth-child(3){animation-duration:38s;animation-delay:-13s}
-@keyframes zlTide{to{transform:translate3d(-50%,0,0)}}
-@media(prefers-reduced-motion:reduce){#prism svg{animation:none}}
-body:has(#tiles[open]) #prism svg,#prism[data-paused] svg{animation-play-state:paused}
+#prism svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 body.locked #gate,body.wideDesk header,body.inPersonal header,#personalDesk #chatPanel,#personalDesk .composer,#desktop #rail,#desktop :is(#editor,#inspector),body.wideDesk #stage:not([hidden]),body.wideDesk #profile>div:not([hidden]){
  background:linear-gradient(130deg,#ffffffda,#f6f9ffae);border:1px solid #ffffffd9;box-shadow:var(--rim);backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)
 }
@@ -3317,26 +3312,73 @@ function mountGlass(){
  let near=null
  const waves=document.createElement('div')
  waves.id='prism';waves.setAttribute('aria-hidden','true')
- // Two identical periods make each moving waterline wrap without a jump.
- function tide(i,y,amp,tint,opacity){
-  const curl=' c 300 '+(-amp)+' 500 '+(-amp)+' 800 0 s 500 '+amp+' 800 0'
-  const line='M0 '+y+curl+curl
-  const ns='http://www.w3.org/2000/svg'
-  const svg=document.createElementNS(ns,'svg')
-  svg.setAttribute('viewBox','0 0 3200 1000');svg.setAttribute('preserveAspectRatio','none')
-  const id='zlTideFill'+i
-  svg.innerHTML='<defs><linearGradient id="'+id+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+tint+'" stop-opacity="'+opacity+'"/><stop offset="1" stop-color="'+tint+'" stop-opacity="0"/></linearGradient></defs>'+
-   '<path d="'+line+' V1150 H0Z" fill="url(#'+id+')"/>'+
-   '<path d="'+line+'" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" fill="none"/>'+
-   '<path d="'+line+'" transform="translate(0,7)" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none"/>'
-  waves.append(svg)
+ // Each current drifts between independent random targets. Only advance visible time.
+ const between=(lo,hi)=>lo+(hi-lo)*Math.random()
+ function drift(lo,hi){
+  const pick=()=>between(lo,hi)
+  let from=pick(),to=pick(),span=between(4,12),elapsed=0
+  return dt=>{
+   elapsed+=dt
+   if(elapsed>=span){elapsed-=span;span=between(4,12);from=to;to=pick()}
+   const a=elapsed/span
+   return from+(to-from)*a*a*(3-2*a)
+  }
  }
- tide(1,646,158,'#87c5fc',.45)
- tide(2,765,119,'#ffffff',.78)
- tide(3,836,93,'#74bafe',.48)
+ function current(freq,velocity,weight){
+  let phase=between(0,2*Math.PI)
+  const speed=drift(velocity*.45,velocity*1.6),amp=drift(.48,1.06),scale=drift(.84,1.16)
+  return dt=>{
+   phase+=speed(dt)*dt
+   const height=weight*amp(dt),k=freq*scale(dt)
+   return x=>height*Math.sin(k*x+phase)
+  }
+ }
+ function tide(i,y,amp,tint,opacity){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 1600 1000');svg.setAttribute('preserveAspectRatio','none')
+  const id='zlTideFill'+i
+  svg.innerHTML='<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" y1="'+(y-amp)+'" y2="1100" x1="0" x2="0"><stop stop-color="'+tint+'" stop-opacity="'+opacity+'"/><stop offset="1" stop-color="'+tint+'" stop-opacity="0"/></linearGradient></defs>'+
+   '<path fill="url(#'+id+')"/><path stroke="#fff" stroke-opacity=".61" stroke-width="1.6" fill="none"/>'+
+   '<path transform="translate(0,7)" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none"/>'
+  waves.append(svg)
+  const [fill,edge,shine]=svg.querySelectorAll('path')
+  const roll=current(between(4.8,7.6),[0,.21,.16,.25][i],.75)
+  const swell=current(between(8,12),-.24,.32),ripple=current(between(14,19),.33,.12)
+  const level=drift(-23,23)
+  return dt=>{
+   const a=roll(dt),b=swell(dt),c=ripple(dt),baseline=y+level(dt)
+   const at=x=>baseline+amp*(a(x)+b(x)+c(x))
+   // Quadratic segments join halfway between controls, keeping tangents continuous.
+   let prev=at(-.025),path='M0 '+((prev+at(.025))/2).toFixed(2)
+   for(let j=0;j<20;j++){
+    const mid=at((j+.5)/20),next=at((j+1.5)/20)
+    path+=' Q'+(80*j+40)+' '+mid.toFixed(2)+' '+(80*j+80)+' '+((mid+next)/2).toFixed(2)
+   }
+   fill.setAttribute('d',path+' V1150 H0Z')
+   edge.setAttribute('d',path);shine.setAttribute('d',path)
+  }
+ }
+ const layers=[tide(1,634,148,'#87c5fc',.56),tide(2,747,123,'#ffffff',.9),tide(3,829,102,'#74bafe',.62)]
  document.body.prepend(waves)
- const pause=()=>waves.toggleAttribute('data-paused',document.hidden)
- document.addEventListener('visibilitychange',pause);pause()
+ let frame=0,last=0
+ function paint(now){
+  if(!last||now-last>=32){
+   const dt=last?Math.min(now-last,64)/1000:0
+   last=now
+   for(const render of layers)render(dt)
+  }
+  frame=requestAnimationFrame(paint)
+ }
+ function syncTide(){
+  cancelAnimationFrame(frame);last=0
+  if(!document.hidden&&!reduce.matches&&waves.clientWidth&&!document.querySelector('#tiles[open]'))frame=requestAnimationFrame(paint)
+ }
+ for(const render of layers)render(0)
+ document.addEventListener('visibilitychange',syncTide)
+ reduce.addEventListener('change',syncTide)
+ new ResizeObserver(syncTide).observe(waves)
+ new MutationObserver(syncTide).observe(document.body,{childList:true})
+ syncTide()
  const reset=()=>{if(near){near.style.removeProperty('--pullX');near.style.removeProperty('--pullY');near=null}}
  document.addEventListener('pointermove',e=>{
   if(reduce.matches||e.pointerType!=='mouse'||e.buttons){reset();return}
